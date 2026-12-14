@@ -1,0 +1,490 @@
+{
+  "startedAt": "2026-12-14T02:18:17.0694078\u002B00:00",
+  "hostOs": "Ubuntu 24.04.5 LTS",
+  "dotnet": "10.0.16",
+  "authSuccess": [
+    {
+      "at": "2026-12-14T02:18:18.5698017\u002B00:00",
+      "runtimeVersion": "0.1.0",
+      "configuration": "A",
+      "instanceId": "dd1966f9abaa3203bdb0be09cd39588c",
+      "gameVersion": "3.0.2",
+      "gameCommit": "5b36fe2",
+      "platform": "Browser",
+      "origin": "http://127.0.0.1:8017",
+      "deploymentAssociation": "unknown (no deployment in this desktop run)"
+    },
+    {
+      "at": "2026-12-14T02:18:21.7508510\u002B00:00",
+      "runtimeVersion": "0.1.0",
+      "configuration": "A",
+      "instanceId": "ec4f1fc9d7308c143a936147c396967d",
+      "gameVersion": "3.0.2",
+      "gameCommit": "5b36fe2",
+      "platform": "Browser",
+      "origin": "http://127.0.0.1:8017",
+      "deploymentAssociation": "MATCH"
+    },
+    {
+      "at": "2026-12-14T02:18:39.8627084\u002B00:00",
+      "runtimeVersion": "0.1.0",
+      "configuration": "A",
+      "instanceId": "1d36e82627855fd060906489eef9cc09",
+      "gameVersion": "3.0.2",
+      "gameCommit": "5b36fe2",
+      "platform": "Browser",
+      "origin": "http://127.0.0.1:8017",
+      "deploymentAssociation": "MATCH"
+    },
+    {
+      "at": "2026-12-14T02:18:42.4050922\u002B00:00",
+      "runtimeVersion": "0.1.0",
+      "configuration": "B",
+      "instanceId": "f8876e5db7539a960df0e31d8c324a68",
+      "gameVersion": "3.0.2",
+      "gameCommit": "5b36fe2",
+      "platform": "Browser",
+      "origin": "http://127.0.0.1:8017",
+      "deploymentAssociation": "MATCH"
+    },
+    {
+      "at": "2026-12-14T02:19:30.3671604\u002B00:00",
+      "runtimeVersion": "0.1.0",
+      "configuration": "B",
+      "instanceId": "f8876e5db7539a960df0e31d8c324a68",
+      "gameVersion": "3.0.2",
+      "gameCommit": "5b36fe2",
+      "platform": "Browser",
+      "origin": "http://127.0.0.1:8017",
+      "deploymentAssociation": "MATCH"
+    },
+    {
+      "at": "2026-12-14T02:19:32.1617886\u002B00:00",
+      "runtimeVersion": "0.1.0",
+      "configuration": "A",
+      "instanceId": "28f2560e0b4d75271fab60662aef6b5f",
+      "gameVersion": "3.0.2",
+      "gameCommit": "5b36fe2",
+      "platform": "Browser",
+      "origin": "http://127.0.0.1:8017",
+      "deploymentAssociation": "MATCH"
+    },
+    {
+      "at": "2026-12-14T02:19:38.5178910\u002B00:00",
+      "runtimeVersion": "0.1.0",
+      "configuration": "A",
+      "instanceId": "7f4b67c82527f2c6b96198d000e5fd04",
+      "gameVersion": "3.0.2",
+      "gameCommit": "5b36fe2",
+      "platform": "Browser",
+      "origin": "http://127.0.0.1:8017",
+      "deploymentAssociation": "MATCH"
+    }
+  ],
+  "remoteApi.connected": true,
+  "remove": {
+    "removed": 7,
+    "kept": 1
+  },
+  "unrelatedAfter": {
+    "count": 1,
+    "contentDigest": "e62a7b4624627e0f",
+    "metadataDigest": "7353c08d05fe763d"
+  },
+  "unrelatedBefore": {
+    "count": 1,
+    "contentDigest": "e62a7b4624627e0f",
+    "metadataDigest": "7353c08d05fe763d"
+  },
+  "deploy": {
+    "deploymentId": "3cc92de033d066b9",
+    "pushed": 7,
+    "verified": 7,
+    "mismatched": [],
+    "refused": []
+  },
+  "recovery": [
+    {
+      "afterSeconds": 0.78,
+      "sameInstance": false
+    },
+    {
+      "afterSeconds": 17.4,
+      "sameInstance": false
+    },
+    {
+      "afterSeconds": 1.82,
+      "sameInstance": false
+    },
+    {
+      "afterSeconds": 0.76,
+      "sameInstance": true
+    },
+    {
+      "afterSeconds": 1.73,
+      "sameInstance": false
+    },
+    {
+      "afterSeconds": 0.79,
+      "sameInstance": false
+    }
+  ],
+  "authFailure": [
+    {
+      "at": "2026-12-14T02:18:23.2171552\u002B00:00",
+      "reason": "invalid credential"
+    },
+    {
+      "at": "2026-12-14T02:18:24.4758977\u002B00:00",
+      "reason": "invalid credential"
+    },
+    {
+      "at": "2026-12-14T02:18:27.4854436\u002B00:00",
+      "reason": "invalid credential"
+    }
+  ],
+  "commands": [
+    {
+      "name": "ping",
+      "id": "8d2c1800fd8b5328",
+      "status": "Ok",
+      "duplicate": false,
+      "elapsedMs": 4,
+      "errorCode": null
+    },
+    {
+      "name": "telemetry.now",
+      "id": "4a881f7e0163d121",
+      "status": "Ok",
+      "duplicate": false,
+      "elapsedMs": 3,
+      "errorCode": null
+    },
+    {
+      "name": "log.write",
+      "id": "e97e177a911af976",
+      "status": "Ok",
+      "duplicate": false,
+      "elapsedMs": 1,
+      "errorCode": null
+    },
+    {
+      "name": "worker.start",
+      "id": "addc616fc4120d7b",
+      "status": "Ok",
+      "duplicate": false,
+      "elapsedMs": 9,
+      "errorCode": null
+    },
+    {
+      "name": "worker.start",
+      "id": "4b60bab81fba3ada",
+      "status": "Ok",
+      "duplicate": false,
+      "elapsedMs": 4002,
+      "errorCode": null
+    },
+    {
+      "name": "hack",
+      "id": "e8a7c0827929146e",
+      "status": "Rejected",
+      "duplicate": false,
+      "elapsedMs": 2,
+      "errorCode": "unsupported_command"
+    },
+    {
+      "name": "worker.start",
+      "id": "907bdcdb53f41dcb",
+      "status": "Rejected",
+      "duplicate": false,
+      "elapsedMs": 2,
+      "errorCode": "invalid_args"
+    },
+    {
+      "name": "log.write",
+      "id": "334611479c5fb110",
+      "status": "Ok",
+      "duplicate": false,
+      "elapsedMs": 1,
+      "errorCode": null
+    },
+    {
+      "name": "worker.start",
+      "id": "856d7206054bab7d",
+      "status": "TimedOut",
+      "duplicate": false,
+      "elapsedMs": 2052,
+      "errorCode": "timeout"
+    },
+    {
+      "name": "worker.start",
+      "id": "d6c22a4d6817c484",
+      "status": "Failed",
+      "duplicate": false,
+      "elapsedMs": 1,
+      "errorCode": "launch_failed"
+    },
+    {
+      "name": "worker.start",
+      "id": "52f640adc2cacd93",
+      "status": "Ok",
+      "duplicate": false,
+      "elapsedMs": 3002,
+      "errorCode": null
+    },
+    {
+      "name": "worker.start",
+      "id": "1250478160cb5943",
+      "status": "Ok",
+      "duplicate": false,
+      "elapsedMs": 3002,
+      "errorCode": null
+    },
+    {
+      "name": "worker.start",
+      "id": "90a7b9626194aad9",
+      "status": "Ok",
+      "duplicate": false,
+      "elapsedMs": 3002,
+      "errorCode": null
+    }
+  ],
+  "duplicateResults": [
+    {
+      "id": "334611479c5fb110",
+      "status": "ok"
+    }
+  ],
+  "lateResults": [
+    {
+      "id": "856d7206054bab7d",
+      "status": "ok"
+    }
+  ],
+  "resetDetected": [
+    {
+      "from": "1:1797214629608:1797214629608",
+      "to": "1:1797214629608:1797214777731"
+    }
+  ],
+  "unrelatedCheck": {
+    "count": 1,
+    "contentDigest": "e62a7b4624627e0f",
+    "metadataDigest": "7353c08d05fe763d",
+    "contentUnchanged": true,
+    "metadataUnchanged": true
+  },
+  "list": [
+    "synthnode-proto/player-notes.txt"
+  ],
+  "telemetryCount": 17,
+  "telemetryFirst": {
+    "collectedBy": "runtime",
+    "bitNode": 1,
+    "lastAugReset": 1797214629608,
+    "lastNodeReset": 1797214629608,
+    "money": 1262,
+    "hackingLevel": 1,
+    "homeMaxRam": 8,
+    "homeUsedRam": 3.85,
+    "runtimeInstanceId": "dd1966f9abaa3203bdb0be09cd39588c",
+    "runtimeUptimeMs": 53113,
+    "configuration": "A",
+    "collectionMs": 0
+  },
+  "telemetryLast": {
+    "collectedBy": "runtime",
+    "bitNode": 1,
+    "lastAugReset": 1797214777731,
+    "lastNodeReset": 1797214629608,
+    "money": 1262,
+    "hackingLevel": 1,
+    "homeMaxRam": 8,
+    "homeUsedRam": 3.85,
+    "runtimeInstanceId": "7f4b67c82527f2c6b96198d000e5fd04",
+    "runtimeUptimeMs": 8,
+    "configuration": "A",
+    "collectionMs": 0
+  },
+  "eventLog": [
+    "2026-12-14T02:18:17.0602987\u002B00:00 [pairing] loaded pairing key fp=837e9572f84a821b (key itself is never logged)",
+    "2026-12-14T02:18:17.2083795\u002B00:00 [host] Remote API endpoint ws://127.0.0.1:12525  (in game: Options \u003E Remote API, hostname 127.0.0.1, port 12525)",
+    "2026-12-14T02:18:17.2086888\u002B00:00 [host] Runtime endpoint    ws://127.0.0.1:12526/runtime",
+    "2026-12-14T02:18:18.5507263\u002B00:00 [runtime] transport connected (origin http://127.0.0.1:8017); challenge issued",
+    "2026-12-14T02:18:18.5696800\u002B00:00 [auth] runtime AUTHENTICATED: synthnode-proto-runtime 0.1.0 config A instance dd1966f9abaa3203bdb0be09cd39588c pid 1",
+    "2026-12-14T02:18:18.5697824\u002B00:00 [auth] game 3.0.2 commit 5b36fe2 platform Browser; protocol 1; deployment association unknown (no deployment in this desktop run)",
+    "2026-12-14T02:18:18.5718003\u002B00:00 [telemetry] #13 by runtime: money 1262.00 hack 1 home RAM 3.85/8.00 GB BN 1 uptime 53113 ms collect 0 ms",
+    "2026-12-14T02:18:19.4054290\u002B00:00 [remoteapi] game connected to Remote API endpoint (origin http://127.0.0.1:8017)",
+    "2026-12-14T02:18:20.4317216\u002B00:00 [remove] deleted synthnode-proto/agent-reset.js",
+    "2026-12-14T02:18:20.4334901\u002B00:00 [remove] deleted synthnode-proto/agent-telemetry.js",
+    "2026-12-14T02:18:20.4367118\u002B00:00 [remove] deleted synthnode-proto/lib.js",
+    "2026-12-14T02:18:20.4378315\u002B00:00 [remove] deleted synthnode-proto/pairing.txt",
+    "2026-12-14T02:18:20.4383928\u002B00:00 [remove] ERROR kept synthnode-proto/player-notes.txt: no ownership marker",
+    "2026-12-14T02:18:20.4404860\u002B00:00 [remove] ERROR kept synthnode-proto/runtime-a.js: Cannot delete a script that is currently running!",
+    "2026-12-14T02:18:20.4416840\u002B00:00 [remove] deleted synthnode-proto/runtime-b.js",
+    "2026-12-14T02:18:20.4428786\u002B00:00 [remove] deleted synthnode-proto/worker.js",
+    "2026-12-14T02:18:20.4635201\u002B00:00 [remove] removed 6, kept 2; unrelated files now 1 (content digest e62a7b4624627e0f)",
+    "2026-12-14T02:18:20.4639634\u002B00:00 [console] done remove",
+    "2026-12-14T02:18:20.5147806\u002B00:00 [deploy] unrelated files on home before deploy: 1 (content digest e62a7b4624627e0f, metadata digest 7353c08d05fe763d)",
+    "2026-12-14T02:18:20.5222971\u002B00:00 [deploy] pushed synthnode-proto/agent-reset.js (576 chars, sha256 b206d2afd1f7)",
+    "2026-12-14T02:18:20.5233840\u002B00:00 [deploy] pushed synthnode-proto/agent-telemetry.js (644 chars, sha256 a2c21f57c450)",
+    "2026-12-14T02:18:20.5263368\u002B00:00 [deploy] pushed synthnode-proto/lib.js (20874 chars, sha256 4f8b4e2edbdd)",
+    "2026-12-14T02:18:20.5274781\u002B00:00 [deploy] pushed synthnode-proto/runtime-a.js (1053 chars, sha256 ef6d045bd8dc)",
+    "2026-12-14T02:18:20.5280391\u002B00:00 [deploy] pushed synthnode-proto/runtime-b.js (1690 chars, sha256 870a22970a61)",
+    "2026-12-14T02:18:20.5285430\u002B00:00 [deploy] pushed synthnode-proto/worker.js (614 chars, sha256 a02019cbc7f0)",
+    "2026-12-14T02:18:20.5289688\u002B00:00 [deploy] pushed synthnode-proto/pairing.txt (pairing credential; contents not logged)",
+    "2026-12-14T02:18:20.5356459\u002B00:00 [verify] 7/7 files retrieved and matched by SHA-256",
+    "2026-12-14T02:18:20.5361257\u002B00:00 [deploy] deployment f2a890fabc46e59d: pushed 7, verified 7, mismatched 0, refused 0",
+    "2026-12-14T02:18:20.5364439\u002B00:00 [console] done deploy",
+    "2026-12-14T02:18:20.9688694\u002B00:00 [runtime] connection 9fe4424c151eb52090771499 closed (code 1000, runtime exiting)",
+    "2026-12-14T02:18:20.9689591\u002B00:00 [recovery] authenticated runtime connection lost; waiting for the runtime to reconnect",
+    "2026-12-14T02:18:21.7465173\u002B00:00 [runtime] transport connected (origin http://127.0.0.1:8017); challenge issued",
+    "2026-12-14T02:18:21.7501416\u002B00:00 [auth] runtime AUTHENTICATED: synthnode-proto-runtime 0.1.0 config A instance ec4f1fc9d7308c143a936147c396967d pid 7",
+    "2026-12-14T02:18:21.7502089\u002B00:00 [auth] game 3.0.2 commit 5b36fe2 platform Browser; protocol 1; deployment association MATCH",
+    "2026-12-14T02:18:21.7503009\u002B00:00 [recovery] runtime re-authenticated 0.8 s after connection loss (new runtime instance: runtime restart)",
+    "2026-12-14T02:18:21.7516566\u002B00:00 [telemetry] #1 by runtime: money 1262.00 hack 1 home RAM 3.85/8.00 GB BN 1 uptime 8 ms collect 0 ms",
+    "2026-12-14T02:18:22.4586285\u002B00:00 [pairing] pairing key rotated; new fp=9fe9a055372b6c2b. Old credential is now rejected.",
+    "2026-12-14T02:18:22.4590398\u002B00:00 [runtime] connection 8980e94c1d337d81d7dd8cd1 closed (code 4001, pairing key rotated)",
+    "2026-12-14T02:18:22.4590830\u002B00:00 [recovery] authenticated runtime connection lost; waiting for the runtime to reconnect",
+    "2026-12-14T02:18:22.4591002\u002B00:00 [console] done rotate-key",
+    "2026-12-14T02:18:23.2149693\u002B00:00 [runtime] transport connected (origin http://127.0.0.1:8017); challenge issued",
+    "2026-12-14T02:18:23.2170573\u002B00:00 [auth] ERROR runtime authentication REJECTED on connection a4c641086d9bcd3b40398033: invalid credential",
+    "2026-12-14T02:18:23.2172338\u002B00:00 [runtime] connection a4c641086d9bcd3b40398033 closed (code 4001, authentication failed)",
+    "2026-12-14T02:18:24.4738287\u002B00:00 [runtime] transport connected (origin http://127.0.0.1:8017); challenge issued",
+    "2026-12-14T02:18:24.4757392\u002B00:00 [auth] ERROR runtime authentication REJECTED on connection 28f7d2acb1d329baf473dca4: invalid credential",
+    "2026-12-14T02:18:24.4759283\u002B00:00 [runtime] connection 28f7d2acb1d329baf473dca4 closed (code 4001, authentication failed)",
+    "2026-12-14T02:18:27.4820414\u002B00:00 [runtime] transport connected (origin http://127.0.0.1:8017); challenge issued",
+    "2026-12-14T02:18:27.4854139\u002B00:00 [auth] ERROR runtime authentication REJECTED on connection c9fd41822a636c2116f827a4: invalid credential",
+    "2026-12-14T02:18:27.4854739\u002B00:00 [runtime] connection c9fd41822a636c2116f827a4 closed (code 4001, authentication failed)",
+    "2026-12-14T02:18:39.0101966\u002B00:00 [deploy] unrelated files on home before deploy: 1 (content digest e62a7b4624627e0f, metadata digest 7353c08d05fe763d)",
+    "2026-12-14T02:18:39.0168742\u002B00:00 [deploy] pushed synthnode-proto/agent-reset.js (576 chars, sha256 b206d2afd1f7)",
+    "2026-12-14T02:18:39.0179004\u002B00:00 [deploy] pushed synthnode-proto/agent-telemetry.js (644 chars, sha256 a2c21f57c450)",
+    "2026-12-14T02:18:39.0206236\u002B00:00 [deploy] pushed synthnode-proto/lib.js (20874 chars, sha256 4f8b4e2edbdd)",
+    "2026-12-14T02:18:39.0219641\u002B00:00 [deploy] pushed synthnode-proto/runtime-a.js (1053 chars, sha256 ef6d045bd8dc)",
+    "2026-12-14T02:18:39.0232324\u002B00:00 [deploy] pushed synthnode-proto/runtime-b.js (1690 chars, sha256 870a22970a61)",
+    "2026-12-14T02:18:39.0242859\u002B00:00 [deploy] pushed synthnode-proto/worker.js (614 chars, sha256 a02019cbc7f0)",
+    "2026-12-14T02:18:39.0255112\u002B00:00 [deploy] pushed synthnode-proto/pairing.txt (pairing credential; contents not logged)",
+    "2026-12-14T02:18:39.0306956\u002B00:00 [verify] 7/7 files retrieved and matched by SHA-256",
+    "2026-12-14T02:18:39.0307288\u002B00:00 [deploy] deployment 3cc92de033d066b9: pushed 7, verified 7, mismatched 0, refused 0",
+    "2026-12-14T02:18:39.0307816\u002B00:00 [console] done deploy",
+    "2026-12-14T02:18:39.8578234\u002B00:00 [runtime] transport connected (origin http://127.0.0.1:8017); challenge issued",
+    "2026-12-14T02:18:39.8625987\u002B00:00 [auth] runtime AUTHENTICATED: synthnode-proto-runtime 0.1.0 config A instance 1d36e82627855fd060906489eef9cc09 pid 8",
+    "2026-12-14T02:18:39.8626515\u002B00:00 [auth] game 3.0.2 commit 5b36fe2 platform Browser; protocol 1; deployment association MATCH",
+    "2026-12-14T02:18:39.8626710\u002B00:00 [recovery] runtime re-authenticated 17.4 s after connection loss (new runtime instance: runtime restart)",
+    "2026-12-14T02:18:39.8638201\u002B00:00 [telemetry] #1 by runtime: money 1262.00 hack 1 home RAM 3.85/8.00 GB BN 1 uptime 9 ms collect 0 ms",
+    "2026-12-14T02:18:40.5855580\u002B00:00 [runtime] connection bc96f00b0ea86fb60b09d07e closed (code 1000, runtime exiting)",
+    "2026-12-14T02:18:40.5856864\u002B00:00 [recovery] authenticated runtime connection lost; waiting for the runtime to reconnect",
+    "2026-12-14T02:18:42.4031819\u002B00:00 [runtime] transport connected (origin http://127.0.0.1:8017); challenge issued",
+    "2026-12-14T02:18:42.4050369\u002B00:00 [auth] runtime AUTHENTICATED: synthnode-proto-runtime 0.1.0 config B instance f8876e5db7539a960df0e31d8c324a68 pid 9",
+    "2026-12-14T02:18:42.4050492\u002B00:00 [auth] game 3.0.2 commit 5b36fe2 platform Browser; protocol 1; deployment association MATCH",
+    "2026-12-14T02:18:42.4050655\u002B00:00 [recovery] runtime re-authenticated 1.8 s after connection loss (new runtime instance: runtime restart)",
+    "2026-12-14T02:18:42.4163800\u002B00:00 [telemetry] #1 by agent: money 1262.00 hack 1 home RAM 4.45/8.00 GB BN 1 uptime 17 ms collect 10 ms",
+    "2026-12-14T02:18:47.4241617\u002B00:00 [telemetry] #2 by agent: money 1262.00 hack 1 home RAM 4.45/8.00 GB BN 1 uptime 5025 ms collect 0 ms",
+    "2026-12-14T02:18:47.5228556\u002B00:00 [console] 1 more telemetry messages: ready",
+    "2026-12-14T02:18:47.5228973\u002B00:00 [console] done wait-telemetry",
+    "2026-12-14T02:18:48.2561482\u002B00:00 [cmd] -\u003E ping id=8d2c1800fd8b5328 args={} timeout 5 s",
+    "2026-12-14T02:18:48.2564184\u002B00:00 [console] done ping",
+    "2026-12-14T02:18:48.2612628\u002B00:00 [cmd] \u003C- ping id=8d2c1800fd8b5328 OK in 4 ms {\u0022pong\u0022:true,\u0022runtimeTime\u0022:1797214728256,\u0022instanceId\u0022:\u0022f8876e5db7539a960df0e31d8c324a68\u0022}",
+    "2026-12-14T02:18:49.3557291\u002B00:00 [console] done sleep",
+    "2026-12-14T02:18:49.3578814\u002B00:00 [cmd] -\u003E telemetry.now id=4a881f7e0163d121 args={} timeout 10 s",
+    "2026-12-14T02:18:49.3579708\u002B00:00 [console] done telemetry",
+    "2026-12-14T02:18:49.3604670\u002B00:00 [telemetry] #3 by agent: money 1262.00 hack 1 home RAM 4.45/8.00 GB BN 1 uptime 6961 ms collect 1 ms",
+    "2026-12-14T02:18:49.3608141\u002B00:00 [cmd] \u003C- telemetry.now id=4a881f7e0163d121 OK in 3 ms {\u0022telemetrySeq\u0022:3}",
+    "2026-12-14T02:18:51.4567055\u002B00:00 [console] done sleep",
+    "2026-12-14T02:18:51.4659867\u002B00:00 [cmd] -\u003E log.write id=e97e177a911af976 args={\u0022text\u0022:\u0022hello from the SynthNode desktop prototype (config B)\u0022} timeout 5 s",
+    "2026-12-14T02:18:51.4660338\u002B00:00 [console] done log",
+    "2026-12-14T02:18:51.4673910\u002B00:00 [cmd] \u003C- log.write id=e97e177a911af976 OK in 1 ms {\u0022logged\u0022:true}",
+    "2026-12-14T02:18:51.5667092\u002B00:00 [cmd] -\u003E worker.start id=addc616fc4120d7b args={\u0022n\u0022:100000,\u0022delayMs\u0022:0} timeout 15 s",
+    "2026-12-14T02:18:51.5667491\u002B00:00 [console] done worker",
+    "2026-12-14T02:18:51.5759069\u002B00:00 [cmd] \u003C- worker.start id=addc616fc4120d7b OK in 9 ms {\u0022jobId\u0022:\u002260a6f197bf7075cf\u0022,\u0022pid\u0022:14,\u0022total\u0022:5000050000,\u0022elapsedMs\u0022:1}",
+    "2026-12-14T02:18:52.5779479\u002B00:00 [telemetry] #4 by agent: money 1262.00 hack 1 home RAM 4.45/8.00 GB BN 1 uptime 10179 ms collect 1 ms",
+    "2026-12-14T02:18:53.6658392\u002B00:00 [console] done sleep",
+    "2026-12-14T02:18:53.6740912\u002B00:00 [cmd] -\u003E worker.start id=4b60bab81fba3ada args={\u0022n\u0022:10,\u0022delayMs\u0022:4000} timeout 15 s",
+    "2026-12-14T02:18:53.6741377\u002B00:00 [console] done worker",
+    "2026-12-14T02:18:57.6764050\u002B00:00 [cmd] \u003C- worker.start id=4b60bab81fba3ada OK in 4002 ms {\u0022jobId\u0022:\u0022e478f8b74b8539a3\u0022,\u0022pid\u0022:16,\u0022total\u0022:55,\u0022elapsedMs\u0022:4000}",
+    "2026-12-14T02:18:57.6765633\u002B00:00 [telemetry] #5 by agent: money 1262.00 hack 1 home RAM 4.45/8.00 GB BN 1 uptime 15278 ms collect 1 ms",
+    "2026-12-14T02:19:00.7309003\u002B00:00 [console] done sleep",
+    "2026-12-14T02:19:00.7504921\u002B00:00 [cmd] -\u003E hack id=e8a7c0827929146e args={} timeout 5 s",
+    "2026-12-14T02:19:00.7505285\u002B00:00 [console] done cmd",
+    "2026-12-14T02:19:00.7525475\u002B00:00 [cmd] ERROR \u003C- hack id=e8a7c0827929146e REJECTED in 2 ms unsupported_command: command is not in the allowlist",
+    "2026-12-14T02:19:00.8518007\u002B00:00 [cmd] -\u003E worker.start id=907bdcdb53f41dcb args={\u0022n\u0022:-5} timeout 5 s",
+    "2026-12-14T02:19:00.8518475\u002B00:00 [console] done cmd",
+    "2026-12-14T02:19:00.8526652\u002B00:00 [cmd] ERROR \u003C- worker.start id=907bdcdb53f41dcb REJECTED in 2 ms invalid_args: n must be an integer 1-10000000",
+    "2026-12-14T02:19:00.9517990\u002B00:00 [cmd] -\u003E log.write id=334611479c5fb110 args={\u0022text\u0022:\u0022dup-test\u0022} timeout 5 s",
+    "2026-12-14T02:19:00.9518388\u002B00:00 [console] done cmd",
+    "2026-12-14T02:19:00.9527455\u002B00:00 [cmd] \u003C- log.write id=334611479c5fb110 OK in 1 ms {\u0022logged\u0022:true}",
+    "2026-12-14T02:19:01.0530180\u002B00:00 [cmd] -\u003E RESEND of log.write id=334611479c5fb110 (duplicate)",
+    "2026-12-14T02:19:01.0530556\u002B00:00 [console] done dup",
+    "2026-12-14T02:19:01.0538696\u002B00:00 [cmd] duplicate acknowledged for completed command 334611479c5fb110: runtime returned its cached result (status ok) without re-executing",
+    "2026-12-14T02:19:02.1552174\u002B00:00 [console] done sleep",
+    "2026-12-14T02:19:02.1560100\u002B00:00 [cmd] -\u003E worker.start id=856d7206054bab7d args={\u0022n\u0022:10,\u0022delayMs\u0022:6000} timeout 2 s",
+    "2026-12-14T02:19:02.1560649\u002B00:00 [console] done worker",
+    "2026-12-14T02:19:02.9088969\u002B00:00 [telemetry] #6 by agent: money 1262.00 hack 1 home RAM 6.05/8.00 GB BN 1 uptime 20510 ms collect 1 ms",
+    "2026-12-14T02:19:04.2082463\u002B00:00 [cmd] ERROR \u003C- worker.start id=856d7206054bab7d TIMEDOUT in 2052 ms timeout: no result before deadline",
+    "2026-12-14T02:19:04.2082590\u002B00:00 [cmd] ERROR worker.start id=856d7206054bab7d TIMED OUT after 2 s",
+    "2026-12-14T02:19:07.9642247\u002B00:00 [telemetry] #7 by agent: money 1262.00 hack 1 home RAM 6.05/8.00 GB BN 1 uptime 25565 ms collect 0 ms",
+    "2026-12-14T02:19:08.1579745\u002B00:00 [cmd] late result for already timed-out/completed command 856d7206054bab7d (status ok) ignored",
+    "2026-12-14T02:19:10.2561163\u002B00:00 [console] done sleep",
+    "2026-12-14T02:19:10.2810271\u002B00:00 [cmd] -\u003E worker.start id=52f640adc2cacd93 args={\u0022n\u0022:10,\u0022delayMs\u0022:3000} timeout 10 s",
+    "2026-12-14T02:19:10.2810646\u002B00:00 [console] done worker",
+    "2026-12-14T02:19:10.3809478\u002B00:00 [cmd] -\u003E worker.start id=1250478160cb5943 args={\u0022n\u0022:10,\u0022delayMs\u0022:3000} timeout 10 s",
+    "2026-12-14T02:19:10.3809876\u002B00:00 [console] done worker",
+    "2026-12-14T02:19:10.4812502\u002B00:00 [cmd] -\u003E worker.start id=90a7b9626194aad9 args={\u0022n\u0022:10,\u0022delayMs\u0022:3000} timeout 10 s",
+    "2026-12-14T02:19:10.4812867\u002B00:00 [console] done worker",
+    "2026-12-14T02:19:10.5812856\u002B00:00 [cmd] -\u003E worker.start id=d6c22a4d6817c484 args={\u0022n\u0022:10,\u0022delayMs\u0022:3000} timeout 10 s",
+    "2026-12-14T02:19:10.5813462\u002B00:00 [console] done worker",
+    "2026-12-14T02:19:10.5823960\u002B00:00 [cmd] ERROR \u003C- worker.start id=d6c22a4d6817c484 FAILED in 1 ms launch_failed: worker could not be started (insufficient RAM or missing script)",
+    "2026-12-14T02:19:13.2830340\u002B00:00 [cmd] \u003C- worker.start id=52f640adc2cacd93 OK in 3002 ms {\u0022jobId\u0022:\u002208ba1d1a3b4d1cc6\u0022,\u0022pid\u0022:21,\u0022total\u0022:55,\u0022elapsedMs\u0022:3001}",
+    "2026-12-14T02:19:13.3828210\u002B00:00 [cmd] \u003C- worker.start id=1250478160cb5943 OK in 3002 ms {\u0022jobId\u0022:\u002216fe9d92e459908b\u0022,\u0022pid\u0022:22,\u0022total\u0022:55,\u0022elapsedMs\u0022:3001}",
+    "2026-12-14T02:19:13.4829965\u002B00:00 [cmd] \u003C- worker.start id=90a7b9626194aad9 OK in 3002 ms {\u0022jobId\u0022:\u002289951940e56b364b\u0022,\u0022pid\u0022:23,\u0022total\u0022:55,\u0022elapsedMs\u0022:3001}",
+    "2026-12-14T02:19:15.6815911\u002B00:00 [console] done sleep",
+    "2026-12-14T02:19:18.2100724\u002B00:00 [telemetry] #8 by agent: money 1262.00 hack 1 home RAM 4.45/8.00 GB BN 1 uptime 35811 ms collect 0 ms",
+    "2026-12-14T02:19:23.2137771\u002B00:00 [telemetry] #9 by agent: money 1262.00 hack 1 home RAM 4.45/8.00 GB BN 1 uptime 40815 ms collect 1 ms",
+    "2026-12-14T02:19:28.4607947\u002B00:00 [telemetry] #10 by agent: money 1262.00 hack 1 home RAM 4.45/8.00 GB BN 1 uptime 46061 ms collect 0 ms",
+    "2026-12-14T02:19:28.5345288\u002B00:00 [console] 3 more telemetry messages: ready",
+    "2026-12-14T02:19:28.5345793\u002B00:00 [console] done wait-telemetry",
+    "2026-12-14T02:19:29.6079443\u002B00:00 [recovery] dropping runtime connection from the desktop side",
+    "2026-12-14T02:19:29.6080207\u002B00:00 [runtime] connection d86882f7b6d0e8f0f834314d closed (code 1012, desktop-initiated drop for reconnection test)",
+    "2026-12-14T02:19:29.6080254\u002B00:00 [recovery] authenticated runtime connection lost; waiting for the runtime to reconnect",
+    "2026-12-14T02:19:29.6080274\u002B00:00 [console] done drop",
+    "2026-12-14T02:19:30.3643619\u002B00:00 [runtime] transport connected (origin http://127.0.0.1:8017); challenge issued",
+    "2026-12-14T02:19:30.3661392\u002B00:00 [auth] runtime AUTHENTICATED: synthnode-proto-runtime 0.1.0 config B instance f8876e5db7539a960df0e31d8c324a68 pid 9",
+    "2026-12-14T02:19:30.3661543\u002B00:00 [auth] game 3.0.2 commit 5b36fe2 platform Browser; protocol 1; deployment association MATCH",
+    "2026-12-14T02:19:30.3661664\u002B00:00 [recovery] runtime re-authenticated 0.8 s after connection loss (same runtime instance: reconnection)",
+    "2026-12-14T02:19:30.3672510\u002B00:00 [telemetry] #11 by agent: money 1262.00 hack 1 home RAM 4.45/8.00 GB BN 1 uptime 47968 ms collect 0 ms",
+    "2026-12-14T02:19:30.4337705\u002B00:00 [runtime] connection b62b1a152e532ee868ed5979 closed (code 1000, runtime exiting)",
+    "2026-12-14T02:19:30.4337937\u002B00:00 [recovery] authenticated runtime connection lost; waiting for the runtime to reconnect",
+    "2026-12-14T02:19:32.1601792\u002B00:00 [runtime] transport connected (origin http://127.0.0.1:8017); challenge issued",
+    "2026-12-14T02:19:32.1616470\u002B00:00 [auth] runtime AUTHENTICATED: synthnode-proto-runtime 0.1.0 config A instance 28f2560e0b4d75271fab60662aef6b5f pid 28",
+    "2026-12-14T02:19:32.1616563\u002B00:00 [auth] game 3.0.2 commit 5b36fe2 platform Browser; protocol 1; deployment association MATCH",
+    "2026-12-14T02:19:32.1617658\u002B00:00 [recovery] runtime re-authenticated 1.7 s after connection loss (new runtime instance: runtime restart)",
+    "2026-12-14T02:19:32.1622215\u002B00:00 [telemetry] #1 by runtime: money 1262.00 hack 1 home RAM 3.85/8.00 GB BN 1 uptime 4 ms collect 1 ms",
+    "2026-12-14T02:19:37.1679839\u002B00:00 [telemetry] #2 by runtime: money 1262.00 hack 1 home RAM 3.85/8.00 GB BN 1 uptime 5009 ms collect 0 ms",
+    "2026-12-14T02:19:37.1842235\u002B00:00 [console] 1 more telemetry messages: ready",
+    "2026-12-14T02:19:37.1842620\u002B00:00 [console] done wait-telemetry",
+    "2026-12-14T02:19:37.7317967\u002B00:00 [runtime] connection 663036d7e6a3bf541973668a closed (code 1000, runtime exiting)",
+    "2026-12-14T02:19:37.7318213\u002B00:00 [recovery] authenticated runtime connection lost; waiting for the runtime to reconnect",
+    "2026-12-14T02:19:38.5128686\u002B00:00 [runtime] transport connected (origin http://127.0.0.1:8017); challenge issued",
+    "2026-12-14T02:19:38.5177535\u002B00:00 [auth] runtime AUTHENTICATED: synthnode-proto-runtime 0.1.0 config A instance 7f4b67c82527f2c6b96198d000e5fd04 pid 1",
+    "2026-12-14T02:19:38.5177627\u002B00:00 [auth] game 3.0.2 commit 5b36fe2 platform Browser; protocol 1; deployment association MATCH",
+    "2026-12-14T02:19:38.5178755\u002B00:00 [recovery] runtime re-authenticated 0.8 s after connection loss (new runtime instance: runtime restart)",
+    "2026-12-14T02:19:38.5184035\u002B00:00 [telemetry] #1 by runtime: money 1262.00 hack 1 home RAM 3.85/8.00 GB BN 1 uptime 8 ms collect 0 ms",
+    "2026-12-14T02:19:38.5184237\u002B00:00 [reset] GAME RESET / SESSION CHANGE detected: 1:1797214629608:1797214629608 -\u003E 1:1797214629608:1797214777731",
+    "2026-12-14T02:19:39.2362423\u002B00:00 [runtime] connection 12eed2d67e1e8fc110c0ca38 closed (code 1000, runtime exiting)",
+    "2026-12-14T02:19:39.2362589\u002B00:00 [recovery] authenticated runtime connection lost; waiting for the runtime to reconnect",
+    "2026-12-14T02:19:40.9505281\u002B00:00 [preserve] unrelated files: 1; contents UNCHANGED, metadata unchanged since first deploy",
+    "2026-12-14T02:19:40.9505731\u002B00:00 [console] done preserve",
+    "2026-12-14T02:19:41.0502998\u002B00:00 [remove] deleted synthnode-proto/agent-reset.js",
+    "2026-12-14T02:19:41.0511500\u002B00:00 [remove] deleted synthnode-proto/agent-telemetry.js",
+    "2026-12-14T02:19:41.0522407\u002B00:00 [remove] deleted synthnode-proto/lib.js",
+    "2026-12-14T02:19:41.0528093\u002B00:00 [remove] deleted synthnode-proto/pairing.txt",
+    "2026-12-14T02:19:41.0531772\u002B00:00 [remove] ERROR kept synthnode-proto/player-notes.txt: no ownership marker",
+    "2026-12-14T02:19:41.0540497\u002B00:00 [remove] deleted synthnode-proto/runtime-a.js",
+    "2026-12-14T02:19:41.0549359\u002B00:00 [remove] deleted synthnode-proto/runtime-b.js",
+    "2026-12-14T02:19:41.0560063\u002B00:00 [remove] deleted synthnode-proto/worker.js",
+    "2026-12-14T02:19:41.0568418\u002B00:00 [remove] removed 7, kept 1; unrelated files now 1 (content digest e62a7b4624627e0f)",
+    "2026-12-14T02:19:41.0568582\u002B00:00 [console] done remove",
+    "2026-12-14T02:19:41.1512236\u002B00:00 [list] prototype-owned files on home (1): synthnode-proto/player-notes.txt",
+    "2026-12-14T02:19:41.1515512\u002B00:00 [console] done list"
+  ]
+}

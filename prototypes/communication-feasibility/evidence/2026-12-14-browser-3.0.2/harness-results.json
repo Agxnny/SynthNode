@@ -1,0 +1,23 @@
+{
+  "gameBanner": "Bitburner v3.0.2 (5b36fe2)",
+  "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.88 Safari/537.36",
+  "isSecureContext": true,
+  "mem:runtime-a.js": "[home /]> mem synthnode-proto/runtime-a.js\nThis script requires 3.85GB of RAM to run for 1 thread(s)\n  1.60GB | baseCost (misc)\n  1.00GB | getResetInfo (fn)\n  1.00GB | run (fn)\n  0.10GB | getServerMoneyAvailable (fn)\n  0.05GB | getHackingLevel (fn)\n  0.05GB | getServerMaxRam (fn)\n  0.05GB | getServerUsedRam (fn)",
+  "mem:runtime-b.js": "[home /]> mem synthnode-proto/runtime-b.js\nThis script requires 2.60GB of RAM to run for 1 thread(s)\n  1.60GB | baseCost (misc)\n  1.00GB | run (fn)",
+  "mem:agent-telemetry.js": "[home /]> mem synthnode-proto/agent-telemetry.js\nThis script requires 1.85GB of RAM to run for 1 thread(s)\n  1.60GB | baseCost (misc)\n  0.10GB | getServerMoneyAvailable (fn)\n  0.05GB | getHackingLevel (fn)\n  0.05GB | getServerMaxRam (fn)\n  0.05GB | getServerUsedRam (fn)",
+  "mem:agent-reset.js": "[home /]> mem synthnode-proto/agent-reset.js\nThis script requires 2.60GB of RAM to run for 1 thread(s)\n  1.60GB | baseCost (misc)\n  1.00GB | getResetInfo (fn)",
+  "mem:worker.js": "[home /]> mem synthnode-proto/worker.js\nThis script requires 1.60GB of RAM to run for 1 thread(s)\n  1.60GB | baseCost (misc)",
+  "mem:lib.js": "[home /]> mem synthnode-proto/lib.js\nThis script requires 2.60GB of RAM to run for 1 thread(s)\n  1.60GB | baseCost (misc)\n  1.00GB | run (fn)",
+  "freeBefore": "[home /]> free\nTotal:     8.00GB\nUsed:      0.00GB (0.00%)\nAvailable: 8.00GB",
+  "free:a:runtime-only": "[home /]> free\nTotal:     8.00GB\nUsed:      3.85GB (48.13%)\nAvailable: 4.15GB",
+  "free:a:with-worker": "[home /]> free\nTotal:     8.00GB\nUsed:      5.45GB (68.13%)\nAvailable: 2.55GB",
+  "ps:a": "[home /]> ps\n(PID - 1) synthnode-proto/runtime-a.js \n(PID - 3) synthnode-proto/worker.js 7321 058e99ad5c28427e 10 4000",
+  "tail:a": "synthnode-proto/runtime-a.js\n2026-12-14T02:17:25.457Z runtime 0.1.0 config A instance dd1966f9abaa3203bdb0be09cd39588c starting; game 3.0.2 (Browser)\n2026-12-14T02:17:25.464Z transport connected to ws://127.0.0.1:12526/runtime\n2026-12-14T02:17:25.471Z authenticated (connection 17a66ae7df4ea47ceb2f70bc)\n[SynthNode prototype] hello from the SynthNode desktop prototype (config A)\n[SynthNode prototype] dup-test",
+  "revokedRuntimeTerminal": "[home /]> ps",
+  "free:b:runtime-only": "[home /]> free\nTotal:     8.00GB\nUsed:      2.60GB (32.50%)\nAvailable: 5.40GB",
+  "free:b:with-worker": "[home /]> free\nTotal:     8.00GB\nUsed:      4.20GB (52.50%)\nAvailable: 3.80GB",
+  "ps:b": "[home /]> ps\n(PID - 9) synthnode-proto/runtime-b.js \n(PID - 16) synthnode-proto/worker.js 7321 e478f8b74b8539a3 10 4000",
+  "tail:b": "synthnode-proto/runtime-b.js\n2026-12-14T02:18:42.398Z runtime 0.1.0 config B instance f8876e5db7539a960df0e31d8c324a68 starting; game 3.0.2 (Browser)\n2026-12-14T02:18:42.403Z transport connected to ws://127.0.0.1:12526/runtime\n2026-12-14T02:18:42.405Z authenticated (connection d86882f7b6d0e8f0f834314d)\n[SynthNode prototype] hello from the SynthNode desktop prototype (config B)\n[SynthNode prototype] dup-test\n2026-12-14T02:19:13.085Z telemetry failed: telemetry agent could not start (insufficient RAM or missing script)",
+  "lsAfterSoftReset": "[home /]> ls synthnode-proto\npairing.txt\nplayer-notes.txt\nagent-reset.js\nagent-telemetry.js\nlib.js\nruntime-a.js\nruntime-b.js\nworker.js",
+  "lsAfter": "[home /]> ls\nsynthnode-proto/\nhackers-starting-handbook.lit\nNUKE.exe\nplayer-script.js"
+}

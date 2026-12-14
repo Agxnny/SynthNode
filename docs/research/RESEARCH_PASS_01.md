@@ -17,3 +17,5 @@ Target modern Bitburner 3.x provisionally; verify exact release and available en
 Record game version/environment, official API connect, harmless file deploy/readback/hash verification, RAM calculation, runtime connection, credential rejection, version/session identification, telemetry and harmless action result. Measure actual RAM, reconnect after desktop restart, detect reset/session changes, test Steam and browser separately. Verify that an unrelated local client cannot silently pair. Record failures and unsupported cases.
 
 No game execution or measurements have been performed in this research pass. Do not treat community examples as proof of current compatibility.
+
+Follow-up: experimental results for these hypotheses are in [COMMUNICATION_FEASIBILITY_PROTOTYPE.md](COMMUNICATION_FEASIBILITY_PROTOTYPE.md).
