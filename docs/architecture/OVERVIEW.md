@@ -25,3 +25,6 @@ A disconnected runtime should retain safe basic operation where practical; advan
 
 ## Technology candidates
 C#/.NET, Avalonia, SQLite, ASP.NET Core, TypeScript/JavaScript, Kotlin/Compose and JSON Schema are provisional. Windows first; cross-platform desktop intended. No runtime LLM required.
+
+## Interface scope
+The external desktop application is the exclusive full dashboard and primary control surface. A secondary optional in-game status panel may show health and essential cached metrics only; its failure must not affect automation. Android and relay are deferred and not prerequisites for initial desktop release. See [design briefs](../design/README.md) and [decision 0003](../decisions/0003-desktop-first-interface.md).
