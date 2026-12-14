@@ -1,0 +1,450 @@
+[host:1] 02:17:08.752 [pairing  ] generated new pairing key fp=837e9572f84a821b (key itself is never logged)
+[host:1] 02:17:08.902 [host     ] Remote API endpoint ws://127.0.0.1:12525  (in game: Options > Remote API, hostname 127.0.0.1, port 12525)
+[host:1] 02:17:08.903 [host     ] Runtime endpoint    ws://127.0.0.1:12526/runtime
+[host:1] Type 'help' for commands.
+2026-12-14T02:17:11.192Z [harness] game loaded: Bitburner v3.0.2 (5b36fe2); secure context true
+2026-12-14T02:17:12.879Z [harness] terminal> nano player-script.js
+(terminal replaced by another screen)
+2026-12-14T02:17:15.990Z [harness] terminal> nano synthnode-proto/player-notes.txt
+(terminal replaced by another screen)
+[host:1] 02:17:18.317 [remoteapi] game connected to Remote API endpoint (origin http://127.0.0.1:8017)
+[host:1] 02:17:19.313 [remoteapi] probe unknownMethod: Unknown message received
+[host:1] 02:17:19.313 [remoteapi] probe missingFilename: Invalid params: {"server":"home"}
+[host:1] 02:17:19.313 [remoteapi] probe badExtension: Invalid file extension. Filename: synthnode-proto/x.exe
+[host:1] 02:17:19.313 [remoteapi] probe missingFile: File does not exist. Filename: synthnode-proto/does-not-exist.js
+[host:1] 02:17:19.313 [console  ] done probe
+[host:1] 02:17:19.409 [deploy   ] unrelated files on home before deploy: 1 (content digest e62a7b4624627e0f, metadata digest 7353c08d05fe763d)
+[host:1] 02:17:19.418 [deploy   ] pushed synthnode-proto/agent-reset.js (576 chars, sha256 b206d2afd1f7)
+[host:1] 02:17:19.419 [deploy   ] pushed synthnode-proto/agent-telemetry.js (644 chars, sha256 a2c21f57c450)
+[host:1] 02:17:19.422 [deploy   ] pushed synthnode-proto/lib.js (20874 chars, sha256 4f8b4e2edbdd)
+[host:1] 02:17:19.423 [deploy   ] pushed synthnode-proto/runtime-a.js (1053 chars, sha256 ef6d045bd8dc)
+[host:1] 02:17:19.424 [deploy   ] pushed synthnode-proto/runtime-b.js (1690 chars, sha256 870a22970a61)
+[host:1] 02:17:19.426 [deploy   ] pushed synthnode-proto/worker.js (614 chars, sha256 a02019cbc7f0)
+[host:1] 02:17:19.426 [deploy   ] pushed synthnode-proto/pairing.txt (pairing credential; contents not logged)
+[host:1] 02:17:19.436 [verify   ] 7/7 files retrieved and matched by SHA-256
+[host:1] 02:17:19.437 [deploy   ] deployment 886247501da1b6e3: pushed 7, verified 7, mismatched 0, refused 0
+[host:1] 02:17:19.437 [console  ] done deploy
+[host:1] 02:17:19.494 [list     ] prototype-owned files on home (8): synthnode-proto/agent-reset.js, synthnode-proto/agent-telemetry.js, synthnode-proto/lib.js, synthnode-proto/pairing.txt, synthnode-proto/player-notes.txt, synthnode-proto/runtime-a.js, synthnode-proto/runtime-b.js, synthnode-proto/worker.js
+[host:1] 02:17:19.494 [console  ] done list
+[host:1] 02:17:19.610 [ram      ] synthnode-proto/agent-reset.js: 2.60 GB (game-native calculateRam)
+[host:1] 02:17:19.618 [ram      ] synthnode-proto/agent-telemetry.js: 1.85 GB (game-native calculateRam)
+[host:1] 02:17:19.672 [ram      ] synthnode-proto/lib.js: 2.60 GB (game-native calculateRam)
+[host:1] 02:17:19.715 [ram      ] synthnode-proto/runtime-a.js: 3.85 GB (game-native calculateRam)
+[host:1] 02:17:19.756 [ram      ] synthnode-proto/runtime-b.js: 2.60 GB (game-native calculateRam)
+[host:1] 02:17:19.760 [ram      ] synthnode-proto/worker.js: 1.60 GB (game-native calculateRam)
+[host:1] 02:17:19.763 [console  ] done ram
+[host:1] 02:17:19.799 [verify   ] 1/1 files retrieved and matched by SHA-256
+[host:1] 02:17:19.800 [update   ] synthnode-proto/worker.js: mtime 1797214639425 -> 1797214639798, size 616 -> 665
+[host:1] 02:17:19.804 [ram      ] synthnode-proto/worker.js: 1.60 GB (game-native calculateRam)
+[host:1] 02:17:19.806 [verify   ] 1/1 files retrieved and matched by SHA-256
+[host:1] 02:17:19.807 [update   ] synthnode-proto/worker.js: mtime 1797214639798 -> 1797214639805, size 665 -> 616
+[host:1] 02:17:19.807 [console  ] done update
+[host:1] 02:17:19.900 [verify   ] 7/7 files retrieved and matched by SHA-256
+[host:1] 02:17:19.900 [console  ] done verify
+2026-12-14T02:17:21.062Z [harness] terminal> mem synthnode-proto/runtime-a.js
+[home /]> mem synthnode-proto/runtime-a.js
+This script requires 3.85GB of RAM to run for 1 thread(s)
+  1.60GB | baseCost (misc)
+  1.00GB | getResetInfo (fn)
+  1.00GB | run (fn)
+  0.10GB | getServerMoneyAvailable (fn)
+  0.05GB | getHackingLevel (fn)
+  0.05GB | getServerMaxRam (fn)
+  0.05GB | getServerUsedRam (fn)
+2026-12-14T02:17:21.790Z [harness] terminal> mem synthnode-proto/runtime-b.js
+[home /]> mem synthnode-proto/runtime-b.js
+This script requires 2.60GB of RAM to run for 1 thread(s)
+  1.60GB | baseCost (misc)
+  1.00GB | run (fn)
+2026-12-14T02:17:22.516Z [harness] terminal> mem synthnode-proto/agent-telemetry.js
+[home /]> mem synthnode-proto/agent-telemetry.js
+This script requires 1.85GB of RAM to run for 1 thread(s)
+  1.60GB | baseCost (misc)
+  0.10GB | getServerMoneyAvailable (fn)
+  0.05GB | getHackingLevel (fn)
+  0.05GB | getServerMaxRam (fn)
+  0.05GB | getServerUsedRam (fn)
+2026-12-14T02:17:23.244Z [harness] terminal> mem synthnode-proto/agent-reset.js
+[home /]> mem synthnode-proto/agent-reset.js
+This script requires 2.60GB of RAM to run for 1 thread(s)
+  1.60GB | baseCost (misc)
+  1.00GB | getResetInfo (fn)
+2026-12-14T02:17:23.978Z [harness] terminal> mem synthnode-proto/worker.js
+[home /]> mem synthnode-proto/worker.js
+This script requires 1.60GB of RAM to run for 1 thread(s)
+  1.60GB | baseCost (misc)
+2026-12-14T02:17:24.705Z [harness] terminal> mem synthnode-proto/lib.js
+[home /]> mem synthnode-proto/lib.js
+This script requires 2.60GB of RAM to run for 1 thread(s)
+  1.60GB | baseCost (misc)
+  1.00GB | run (fn)
+2026-12-14T02:17:25.428Z [harness] terminal> free
+[home /]> free
+Total:     8.00GB
+Used:      0.00GB (0.00%)
+Available: 8.00GB
+[host:1] 02:17:25.465 [runtime  ] transport connected (origin http://127.0.0.1:8017); challenge issued
+[host:1] 02:17:25.472 [auth     ] runtime AUTHENTICATED: synthnode-proto-runtime 0.1.0 config A instance dd1966f9abaa3203bdb0be09cd39588c pid 1
+[host:1] 02:17:25.472 [auth     ] game 3.0.2 commit 5b36fe2 platform Browser; protocol 1; deployment association MATCH
+[host:1] 02:17:25.473 [telemetry] #1 by runtime: money 1262.00 hack 1 home RAM 3.85/8.00 GB BN 1 uptime 16 ms collect 1 ms
+2026-12-14T02:17:26.162Z [harness] terminal> run synthnode-proto/runtime-a.js
+[home /]> run synthnode-proto/runtime-a.js
+Running script with 1 thread, pid 1 and args: [].
+[host:1] 02:17:30.479 [telemetry] #2 by runtime: money 1262.00 hack 1 home RAM 3.85/8.00 GB BN 1 uptime 5022 ms collect 0 ms
+[host:1] 02:17:30.574 [console  ] 1 more telemetry messages: ready
+[host:1] 02:17:30.574 [console  ] done wait-telemetry
+2026-12-14T02:17:31.303Z [harness] terminal> free
+[home /]> free
+Total:     8.00GB
+Used:      3.85GB (48.13%)
+Available: 4.15GB
+[host:1] 02:17:31.306 [cmd      ] -> ping id=fe3371b9b7876673 args={} timeout 5 s
+[host:1] 02:17:31.307 [console  ] done ping
+[host:1] 02:17:31.311 [cmd      ] <- ping id=fe3371b9b7876673 OK in 4 ms {"pong":true,"runtimeTime":1797214651307,"instanceId":"dd1966f9abaa3203bdb0be09cd39588c"}
+[host:1] 02:17:32.404 [console  ] done sleep
+[host:1] 02:17:32.409 [cmd      ] -> telemetry.now id=bea9735348b06746 args={} timeout 10 s
+[host:1] 02:17:32.409 [console  ] done telemetry
+[host:1] 02:17:32.411 [telemetry] #3 by runtime: money 1262.00 hack 1 home RAM 3.85/8.00 GB BN 1 uptime 6954 ms collect 0 ms
+[host:1] 02:17:32.411 [cmd      ] <- telemetry.now id=bea9735348b06746 OK in 1 ms {"telemetrySeq":3}
+[host:1] 02:17:34.508 [console  ] done sleep
+[host:1] 02:17:34.514 [cmd      ] -> log.write id=a5b5cd55a0150bf2 args={"text":"hello from the SynthNode desktop prototype (config A)"} timeout 5 s
+[host:1] 02:17:34.514 [console  ] done log
+[host:1] 02:17:34.515 [cmd      ] <- log.write id=a5b5cd55a0150bf2 OK in 2 ms {"logged":true}
+[host:1] 02:17:34.614 [cmd      ] -> worker.start id=a4e321aa0a848465 args={"n":100000,"delayMs":0} timeout 15 s
+[host:1] 02:17:34.614 [console  ] done worker
+[host:1] 02:17:34.620 [cmd      ] <- worker.start id=a4e321aa0a848465 OK in 6 ms {"jobId":"d488949609dd60fb","pid":2,"total":5000050000,"elapsedMs":1}
+[host:1] 02:17:35.621 [telemetry] #4 by runtime: money 1262.00 hack 1 home RAM 3.85/8.00 GB BN 1 uptime 10164 ms collect 0 ms
+[host:1] 02:17:36.713 [console  ] done sleep
+[host:1] 02:17:36.722 [cmd      ] -> worker.start id=76c76e5f167497a5 args={"n":10,"delayMs":4000} timeout 15 s
+[host:1] 02:17:36.722 [console  ] done worker
+2026-12-14T02:17:39.046Z [harness] terminal> free
+[home /]> free
+Total:     8.00GB
+Used:      5.45GB (68.13%)
+Available: 2.55GB
+2026-12-14T02:17:39.770Z [harness] terminal> ps
+[home /]> ps
+(PID - 1) synthnode-proto/runtime-a.js 
+(PID - 3) synthnode-proto/worker.js 7321 058e99ad5c28427e 10 4000
+[host:1] 02:17:40.724 [cmd      ] <- worker.start id=76c76e5f167497a5 OK in 4003 ms {"jobId":"058e99ad5c28427e","pid":3,"total":55,"elapsedMs":4000}
+[host:1] 02:17:40.725 [telemetry] #5 by runtime: money 1262.00 hack 1 home RAM 3.85/8.00 GB BN 1 uptime 15268 ms collect 0 ms
+[host:1] 02:17:43.773 [console  ] done sleep
+[host:1] 02:17:43.786 [cmd      ] -> hack id=e86dded40faa0b8b args={} timeout 5 s
+[host:1] 02:17:43.787 [console  ] done cmd
+[host:1] 02:17:43.788 [cmd      ] ERROR <- hack id=e86dded40faa0b8b REJECTED in 1 ms unsupported_command: command is not in the allowlist
+[host:1] 02:17:43.887 [cmd      ] -> worker.start id=51f335a00f766407 args={"n":-5} timeout 5 s
+[host:1] 02:17:43.887 [console  ] done cmd
+[host:1] 02:17:43.888 [cmd      ] ERROR <- worker.start id=51f335a00f766407 REJECTED in 2 ms invalid_args: n must be an integer 1-10000000
+[host:1] 02:17:43.987 [cmd      ] -> log.write id=b33f6a3b169d2cba args={"text":"dup-test"} timeout 5 s
+[host:1] 02:17:43.987 [console  ] done cmd
+[host:1] 02:17:43.989 [cmd      ] <- log.write id=b33f6a3b169d2cba OK in 2 ms {"logged":true}
+[host:1] 02:17:44.087 [cmd      ] -> RESEND of log.write id=b33f6a3b169d2cba (duplicate)
+[host:1] 02:17:44.087 [console  ] done dup
+[host:1] 02:17:44.088 [cmd      ] duplicate acknowledged for completed command b33f6a3b169d2cba: runtime returned its cached result (status ok) without re-executing
+[host:1] 02:17:45.188 [console  ] done sleep
+[host:1] 02:17:45.191 [cmd      ] -> worker.start id=66de17d942970c2f args={"n":10,"delayMs":6000} timeout 2 s
+[host:1] 02:17:45.191 [console  ] done worker
+[host:1] 02:17:45.944 [telemetry] #6 by runtime: money 1262.00 hack 1 home RAM 5.45/8.00 GB BN 1 uptime 20487 ms collect 0 ms
+[host:1] 02:17:47.402 [cmd      ] ERROR worker.start id=66de17d942970c2f TIMED OUT after 2 s
+[host:1] 02:17:47.402 [cmd      ] ERROR <- worker.start id=66de17d942970c2f TIMEDOUT in 2211 ms timeout: no result before deadline
+[host:1] 02:17:51.159 [telemetry] #7 by runtime: money 1262.00 hack 1 home RAM 5.45/8.00 GB BN 1 uptime 25702 ms collect 0 ms
+[host:1] 02:17:51.193 [cmd      ] late result for already timed-out/completed command 66de17d942970c2f (status ok) ignored
+[host:1] 02:17:53.290 [console  ] done sleep
+[host:1] 02:17:53.318 [cmd      ] -> worker.start id=5c3f6f236100caca args={"n":10,"delayMs":3000} timeout 10 s
+[host:1] 02:17:53.318 [console  ] done worker
+[host:1] 02:17:53.419 [cmd      ] -> worker.start id=08e71200d64bfa9d args={"n":10,"delayMs":3000} timeout 10 s
+[host:1] 02:17:53.419 [console  ] done worker
+[host:1] 02:17:53.520 [cmd      ] -> worker.start id=2485c48ba76d3677 args={"n":10,"delayMs":3000} timeout 10 s
+[host:1] 02:17:53.520 [console  ] done worker
+[host:1] 02:17:53.522 [cmd      ] ERROR <- worker.start id=2485c48ba76d3677 FAILED in 2 ms launch_failed: worker could not be started (insufficient RAM or missing script)
+[host:1] 02:17:53.621 [cmd      ] -> worker.start id=9885b9bb9ea5a67d args={"n":10,"delayMs":3000} timeout 10 s
+[host:1] 02:17:53.621 [console  ] done worker
+[host:1] 02:17:53.623 [cmd      ] ERROR <- worker.start id=9885b9bb9ea5a67d FAILED in 2 ms launch_failed: worker could not be started (insufficient RAM or missing script)
+[host:1] 02:17:56.321 [telemetry] #8 by runtime: money 1262.00 hack 1 home RAM 5.45/8.00 GB BN 1 uptime 30864 ms collect 0 ms
+[host:1] 02:17:56.321 [cmd      ] <- worker.start id=5c3f6f236100caca OK in 3002 ms {"jobId":"896d9a0bfeabcaed","pid":5,"total":55,"elapsedMs":3001}
+[host:1] 02:17:56.421 [cmd      ] <- worker.start id=08e71200d64bfa9d OK in 3002 ms {"jobId":"d91e2cc179cfb5ff","pid":6,"total":55,"elapsedMs":3000}
+[host:1] 02:17:58.722 [console  ] done sleep
+[host:1] 02:18:01.412 [telemetry] #9 by runtime: money 1262.00 hack 1 home RAM 3.85/8.00 GB BN 1 uptime 35955 ms collect 0 ms
+[host:1] 02:18:06.658 [telemetry] #10 by runtime: money 1262.00 hack 1 home RAM 3.85/8.00 GB BN 1 uptime 41202 ms collect 0 ms
+[host:1] 02:18:11.661 [telemetry] #11 by runtime: money 1262.00 hack 1 home RAM 3.85/8.00 GB BN 1 uptime 46205 ms collect 1 ms
+[host:1] 02:18:11.719 [console  ] 3 more telemetry messages: ready
+[host:1] 02:18:11.719 [console  ] done wait-telemetry
+2026-12-14T02:18:12.822Z [harness] terminal> tail synthnode-proto/runtime-a.js
+[home /]> tail synthnode-proto/runtime-a.js
+2026-12-14T02:18:12.824Z [harness] script log window:
+synthnode-proto/runtime-a.js
+2026-12-14T02:17:25.457Z runtime 0.1.0 config A instance dd1966f9abaa3203bdb0be09cd39588c starting; game 3.0.2 (Browser)
+2026-12-14T02:17:25.464Z transport connected to ws://127.0.0.1:12526/runtime
+2026-12-14T02:17:25.471Z authenticated (connection 17a66ae7df4ea47ceb2f70bc)
+[SynthNode prototype] hello from the SynthNode desktop prototype (config A)
+[SynthNode prototype] dup-test
+[host:1] 02:18:12.886 [recovery ] dropping runtime connection from the desktop side
+[host:1] 02:18:12.888 [runtime  ] connection 17a66ae7df4ea47ceb2f70bc closed (code 1012, desktop-initiated drop for reconnection test)
+[host:1] 02:18:12.888 [recovery ] authenticated runtime connection lost; waiting for the runtime to reconnect
+[host:1] 02:18:12.888 [console  ] done drop
+[host:1] 02:18:13.896 [runtime  ] transport connected (origin http://127.0.0.1:8017); challenge issued
+[host:1] 02:18:13.899 [auth     ] runtime AUTHENTICATED: synthnode-proto-runtime 0.1.0 config A instance dd1966f9abaa3203bdb0be09cd39588c pid 1
+[host:1] 02:18:13.899 [auth     ] game 3.0.2 commit 5b36fe2 platform Browser; protocol 1; deployment association MATCH
+[host:1] 02:18:13.899 [recovery ] runtime re-authenticated 1.0 s after connection loss (same runtime instance: reconnection)
+[host:1] 02:18:13.900 [telemetry] #12 by runtime: money 1262.00 hack 1 home RAM 3.85/8.00 GB BN 1 uptime 48443 ms collect 0 ms
+2026-12-14T02:18:13.988Z [harness] killing desktop host abruptly (external application crash/restart test)
+[browser console] WebSocket connection to 'ws://127.0.0.1:12526/runtime' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED
+[browser console] WebSocket connection to 'ws://127.0.0.1:12526/runtime' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED
+[host:2] 02:18:17.060 [pairing  ] loaded pairing key fp=837e9572f84a821b (key itself is never logged)
+[host:2] 02:18:17.208 [host     ] Remote API endpoint ws://127.0.0.1:12525  (in game: Options > Remote API, hostname 127.0.0.1, port 12525)
+[host:2] 02:18:17.208 [host     ] Runtime endpoint    ws://127.0.0.1:12526/runtime
+[host:2] Type 'help' for commands.
+[host:2] 02:18:18.550 [runtime  ] transport connected (origin http://127.0.0.1:8017); challenge issued
+[host:2] 02:18:18.569 [auth     ] runtime AUTHENTICATED: synthnode-proto-runtime 0.1.0 config A instance dd1966f9abaa3203bdb0be09cd39588c pid 1
+[host:2] 02:18:18.569 [auth     ] game 3.0.2 commit 5b36fe2 platform Browser; protocol 1; deployment association unknown (no deployment in this desktop run)
+[host:2] 02:18:18.571 [telemetry] #13 by runtime: money 1262.00 hack 1 home RAM 3.85/8.00 GB BN 1 uptime 53113 ms collect 0 ms
+2026-12-14T02:18:18.616Z [harness] runtime reconnected to restarted desktop host
+[host:2] 02:18:19.405 [remoteapi] game connected to Remote API endpoint (origin http://127.0.0.1:8017)
+[host:2] 02:18:20.431 [remove   ] deleted synthnode-proto/agent-reset.js
+[host:2] 02:18:20.433 [remove   ] deleted synthnode-proto/agent-telemetry.js
+[host:2] 02:18:20.436 [remove   ] deleted synthnode-proto/lib.js
+[host:2] 02:18:20.437 [remove   ] deleted synthnode-proto/pairing.txt
+[host:2] 02:18:20.438 [remove   ] ERROR kept synthnode-proto/player-notes.txt: no ownership marker
+[host:2] 02:18:20.440 [remove   ] ERROR kept synthnode-proto/runtime-a.js: Cannot delete a script that is currently running!
+[host:2] 02:18:20.441 [remove   ] deleted synthnode-proto/runtime-b.js
+[host:2] 02:18:20.442 [remove   ] deleted synthnode-proto/worker.js
+[host:2] 02:18:20.463 [remove   ] removed 6, kept 2; unrelated files now 1 (content digest e62a7b4624627e0f)
+[host:2] 02:18:20.463 [console  ] done remove
+[host:2] 02:18:20.514 [deploy   ] unrelated files on home before deploy: 1 (content digest e62a7b4624627e0f, metadata digest 7353c08d05fe763d)
+[host:2] 02:18:20.522 [deploy   ] pushed synthnode-proto/agent-reset.js (576 chars, sha256 b206d2afd1f7)
+[host:2] 02:18:20.523 [deploy   ] pushed synthnode-proto/agent-telemetry.js (644 chars, sha256 a2c21f57c450)
+[host:2] 02:18:20.526 [deploy   ] pushed synthnode-proto/lib.js (20874 chars, sha256 4f8b4e2edbdd)
+[host:2] 02:18:20.527 [deploy   ] pushed synthnode-proto/runtime-a.js (1053 chars, sha256 ef6d045bd8dc)
+[host:2] 02:18:20.528 [deploy   ] pushed synthnode-proto/runtime-b.js (1690 chars, sha256 870a22970a61)
+[host:2] 02:18:20.528 [deploy   ] pushed synthnode-proto/worker.js (614 chars, sha256 a02019cbc7f0)
+[host:2] 02:18:20.528 [deploy   ] pushed synthnode-proto/pairing.txt (pairing credential; contents not logged)
+[host:2] 02:18:20.535 [verify   ] 7/7 files retrieved and matched by SHA-256
+[host:2] 02:18:20.536 [deploy   ] deployment f2a890fabc46e59d: pushed 7, verified 7, mismatched 0, refused 0
+[host:2] 02:18:20.536 [console  ] done deploy
+[host:2] 02:18:20.968 [runtime  ] connection 9fe4424c151eb52090771499 closed (code 1000, runtime exiting)
+[host:2] 02:18:20.968 [recovery ] authenticated runtime connection lost; waiting for the runtime to reconnect
+2026-12-14T02:18:21.674Z [harness] terminal> kill synthnode-proto/runtime-a.js
+[home /]> kill synthnode-proto/runtime-a.js
+Killing synthnode-proto/runtime-a.js with pid 1
+[host:2] 02:18:21.746 [runtime  ] transport connected (origin http://127.0.0.1:8017); challenge issued
+[host:2] 02:18:21.750 [auth     ] runtime AUTHENTICATED: synthnode-proto-runtime 0.1.0 config A instance ec4f1fc9d7308c143a936147c396967d pid 7
+[host:2] 02:18:21.750 [auth     ] game 3.0.2 commit 5b36fe2 platform Browser; protocol 1; deployment association MATCH
+[host:2] 02:18:21.750 [recovery ] runtime re-authenticated 0.8 s after connection loss (new runtime instance: runtime restart)
+[host:2] 02:18:21.751 [telemetry] #1 by runtime: money 1262.00 hack 1 home RAM 3.85/8.00 GB BN 1 uptime 8 ms collect 0 ms
+2026-12-14T02:18:22.456Z [harness] terminal> run synthnode-proto/runtime-a.js
+[home /]> run synthnode-proto/runtime-a.js
+Running script with 1 thread, pid 7 and args: [].
+[host:2] 02:18:22.458 [pairing  ] pairing key rotated; new fp=9fe9a055372b6c2b. Old credential is now rejected.
+[host:2] 02:18:22.459 [runtime  ] connection 8980e94c1d337d81d7dd8cd1 closed (code 4001, pairing key rotated)
+[host:2] 02:18:22.459 [recovery ] authenticated runtime connection lost; waiting for the runtime to reconnect
+[host:2] 02:18:22.459 [console  ] done rotate-key
+[host:2] 02:18:23.214 [runtime  ] transport connected (origin http://127.0.0.1:8017); challenge issued
+[host:2] 02:18:23.217 [auth     ] ERROR runtime authentication REJECTED on connection a4c641086d9bcd3b40398033: invalid credential
+[host:2] 02:18:23.217 [runtime  ] connection a4c641086d9bcd3b40398033 closed (code 4001, authentication failed)
+[host:2] 02:18:24.473 [runtime  ] transport connected (origin http://127.0.0.1:8017); challenge issued
+[host:2] 02:18:24.475 [auth     ] ERROR runtime authentication REJECTED on connection 28f7d2acb1d329baf473dca4: invalid credential
+[host:2] 02:18:24.475 [runtime  ] connection 28f7d2acb1d329baf473dca4 closed (code 4001, authentication failed)
+[host:2] 02:18:27.482 [runtime  ] transport connected (origin http://127.0.0.1:8017); challenge issued
+[host:2] 02:18:27.485 [auth     ] ERROR runtime authentication REJECTED on connection c9fd41822a636c2116f827a4: invalid credential
+[host:2] 02:18:27.485 [runtime  ] connection c9fd41822a636c2116f827a4 closed (code 4001, authentication failed)
+2026-12-14T02:18:39.002Z [harness] terminal> ps
+[home /]> ps
+[host:2] 02:18:39.010 [deploy   ] unrelated files on home before deploy: 1 (content digest e62a7b4624627e0f, metadata digest 7353c08d05fe763d)
+[host:2] 02:18:39.016 [deploy   ] pushed synthnode-proto/agent-reset.js (576 chars, sha256 b206d2afd1f7)
+[host:2] 02:18:39.017 [deploy   ] pushed synthnode-proto/agent-telemetry.js (644 chars, sha256 a2c21f57c450)
+[host:2] 02:18:39.020 [deploy   ] pushed synthnode-proto/lib.js (20874 chars, sha256 4f8b4e2edbdd)
+[host:2] 02:18:39.021 [deploy   ] pushed synthnode-proto/runtime-a.js (1053 chars, sha256 ef6d045bd8dc)
+[host:2] 02:18:39.023 [deploy   ] pushed synthnode-proto/runtime-b.js (1690 chars, sha256 870a22970a61)
+[host:2] 02:18:39.024 [deploy   ] pushed synthnode-proto/worker.js (614 chars, sha256 a02019cbc7f0)
+[host:2] 02:18:39.025 [deploy   ] pushed synthnode-proto/pairing.txt (pairing credential; contents not logged)
+[host:2] 02:18:39.030 [verify   ] 7/7 files retrieved and matched by SHA-256
+[host:2] 02:18:39.030 [deploy   ] deployment 3cc92de033d066b9: pushed 7, verified 7, mismatched 0, refused 0
+[host:2] 02:18:39.030 [console  ] done deploy
+2026-12-14T02:18:39.833Z [harness] terminal> kill synthnode-proto/runtime-a.js
+[home /]> kill synthnode-proto/runtime-a.js
+No such script is running. Nothing to kill
+[host:2] 02:18:39.857 [runtime  ] transport connected (origin http://127.0.0.1:8017); challenge issued
+[host:2] 02:18:39.862 [auth     ] runtime AUTHENTICATED: synthnode-proto-runtime 0.1.0 config A instance 1d36e82627855fd060906489eef9cc09 pid 8
+[host:2] 02:18:39.862 [auth     ] game 3.0.2 commit 5b36fe2 platform Browser; protocol 1; deployment association MATCH
+[host:2] 02:18:39.862 [recovery ] runtime re-authenticated 17.4 s after connection loss (new runtime instance: runtime restart)
+[host:2] 02:18:39.863 [telemetry] #1 by runtime: money 1262.00 hack 1 home RAM 3.85/8.00 GB BN 1 uptime 9 ms collect 0 ms
+2026-12-14T02:18:40.565Z [harness] terminal> run synthnode-proto/runtime-a.js
+[home /]> run synthnode-proto/runtime-a.js
+Running script with 1 thread, pid 8 and args: [].
+[host:2] 02:18:40.585 [runtime  ] connection bc96f00b0ea86fb60b09d07e closed (code 1000, runtime exiting)
+[host:2] 02:18:40.585 [recovery ] authenticated runtime connection lost; waiting for the runtime to reconnect
+2026-12-14T02:18:41.295Z [harness] terminal> kill synthnode-proto/runtime-a.js
+[home /]> kill synthnode-proto/runtime-a.js
+Killing synthnode-proto/runtime-a.js with pid 8
+[host:2] 02:18:42.403 [runtime  ] transport connected (origin http://127.0.0.1:8017); challenge issued
+[host:2] 02:18:42.405 [auth     ] runtime AUTHENTICATED: synthnode-proto-runtime 0.1.0 config B instance f8876e5db7539a960df0e31d8c324a68 pid 9
+[host:2] 02:18:42.405 [auth     ] game 3.0.2 commit 5b36fe2 platform Browser; protocol 1; deployment association MATCH
+[host:2] 02:18:42.405 [recovery ] runtime re-authenticated 1.8 s after connection loss (new runtime instance: runtime restart)
+[host:2] 02:18:42.416 [telemetry] #1 by agent: money 1262.00 hack 1 home RAM 4.45/8.00 GB BN 1 uptime 17 ms collect 10 ms
+2026-12-14T02:18:43.107Z [harness] terminal> run synthnode-proto/runtime-b.js
+[home /]> run synthnode-proto/runtime-b.js
+Running script with 1 thread, pid 9 and args: [].
+[host:2] 02:18:47.424 [telemetry] #2 by agent: money 1262.00 hack 1 home RAM 4.45/8.00 GB BN 1 uptime 5025 ms collect 0 ms
+[host:2] 02:18:47.522 [console  ] 1 more telemetry messages: ready
+[host:2] 02:18:47.522 [console  ] done wait-telemetry
+2026-12-14T02:18:48.253Z [harness] terminal> free
+[home /]> free
+Total:     8.00GB
+Used:      2.60GB (32.50%)
+Available: 5.40GB
+[host:2] 02:18:48.256 [cmd      ] -> ping id=8d2c1800fd8b5328 args={} timeout 5 s
+[host:2] 02:18:48.256 [console  ] done ping
+[host:2] 02:18:48.261 [cmd      ] <- ping id=8d2c1800fd8b5328 OK in 4 ms {"pong":true,"runtimeTime":1797214728256,"instanceId":"f8876e5db7539a960df0e31d8c324a68"}
+[host:2] 02:18:49.355 [console  ] done sleep
+[host:2] 02:18:49.357 [cmd      ] -> telemetry.now id=4a881f7e0163d121 args={} timeout 10 s
+[host:2] 02:18:49.357 [console  ] done telemetry
+[host:2] 02:18:49.360 [telemetry] #3 by agent: money 1262.00 hack 1 home RAM 4.45/8.00 GB BN 1 uptime 6961 ms collect 1 ms
+[host:2] 02:18:49.360 [cmd      ] <- telemetry.now id=4a881f7e0163d121 OK in 3 ms {"telemetrySeq":3}
+[host:2] 02:18:51.456 [console  ] done sleep
+[host:2] 02:18:51.465 [cmd      ] -> log.write id=e97e177a911af976 args={"text":"hello from the SynthNode desktop prototype (config B)"} timeout 5 s
+[host:2] 02:18:51.466 [console  ] done log
+[host:2] 02:18:51.467 [cmd      ] <- log.write id=e97e177a911af976 OK in 1 ms {"logged":true}
+[host:2] 02:18:51.566 [cmd      ] -> worker.start id=addc616fc4120d7b args={"n":100000,"delayMs":0} timeout 15 s
+[host:2] 02:18:51.566 [console  ] done worker
+[host:2] 02:18:51.575 [cmd      ] <- worker.start id=addc616fc4120d7b OK in 9 ms {"jobId":"60a6f197bf7075cf","pid":14,"total":5000050000,"elapsedMs":1}
+[host:2] 02:18:52.577 [telemetry] #4 by agent: money 1262.00 hack 1 home RAM 4.45/8.00 GB BN 1 uptime 10179 ms collect 1 ms
+[host:2] 02:18:53.665 [console  ] done sleep
+[host:2] 02:18:53.674 [cmd      ] -> worker.start id=4b60bab81fba3ada args={"n":10,"delayMs":4000} timeout 15 s
+[host:2] 02:18:53.674 [console  ] done worker
+2026-12-14T02:18:56.007Z [harness] terminal> free
+[home /]> free
+Total:     8.00GB
+Used:      4.20GB (52.50%)
+Available: 3.80GB
+2026-12-14T02:18:56.732Z [harness] terminal> ps
+[home /]> ps
+(PID - 9) synthnode-proto/runtime-b.js 
+(PID - 16) synthnode-proto/worker.js 7321 e478f8b74b8539a3 10 4000
+[host:2] 02:18:57.676 [cmd      ] <- worker.start id=4b60bab81fba3ada OK in 4002 ms {"jobId":"e478f8b74b8539a3","pid":16,"total":55,"elapsedMs":4000}
+[host:2] 02:18:57.676 [telemetry] #5 by agent: money 1262.00 hack 1 home RAM 4.45/8.00 GB BN 1 uptime 15278 ms collect 1 ms
+[host:2] 02:19:00.730 [console  ] done sleep
+[host:2] 02:19:00.750 [cmd      ] -> hack id=e8a7c0827929146e args={} timeout 5 s
+[host:2] 02:19:00.750 [console  ] done cmd
+[host:2] 02:19:00.752 [cmd      ] ERROR <- hack id=e8a7c0827929146e REJECTED in 2 ms unsupported_command: command is not in the allowlist
+[host:2] 02:19:00.851 [cmd      ] -> worker.start id=907bdcdb53f41dcb args={"n":-5} timeout 5 s
+[host:2] 02:19:00.851 [console  ] done cmd
+[host:2] 02:19:00.852 [cmd      ] ERROR <- worker.start id=907bdcdb53f41dcb REJECTED in 2 ms invalid_args: n must be an integer 1-10000000
+[host:2] 02:19:00.951 [cmd      ] -> log.write id=334611479c5fb110 args={"text":"dup-test"} timeout 5 s
+[host:2] 02:19:00.951 [console  ] done cmd
+[host:2] 02:19:00.952 [cmd      ] <- log.write id=334611479c5fb110 OK in 1 ms {"logged":true}
+[host:2] 02:19:01.053 [cmd      ] -> RESEND of log.write id=334611479c5fb110 (duplicate)
+[host:2] 02:19:01.053 [console  ] done dup
+[host:2] 02:19:01.053 [cmd      ] duplicate acknowledged for completed command 334611479c5fb110: runtime returned its cached result (status ok) without re-executing
+[host:2] 02:19:02.155 [console  ] done sleep
+[host:2] 02:19:02.156 [cmd      ] -> worker.start id=856d7206054bab7d args={"n":10,"delayMs":6000} timeout 2 s
+[host:2] 02:19:02.156 [console  ] done worker
+[host:2] 02:19:02.908 [telemetry] #6 by agent: money 1262.00 hack 1 home RAM 6.05/8.00 GB BN 1 uptime 20510 ms collect 1 ms
+[host:2] 02:19:04.208 [cmd      ] ERROR <- worker.start id=856d7206054bab7d TIMEDOUT in 2052 ms timeout: no result before deadline
+[host:2] 02:19:04.208 [cmd      ] ERROR worker.start id=856d7206054bab7d TIMED OUT after 2 s
+[host:2] 02:19:07.964 [telemetry] #7 by agent: money 1262.00 hack 1 home RAM 6.05/8.00 GB BN 1 uptime 25565 ms collect 0 ms
+[host:2] 02:19:08.157 [cmd      ] late result for already timed-out/completed command 856d7206054bab7d (status ok) ignored
+[host:2] 02:19:10.256 [console  ] done sleep
+[host:2] 02:19:10.281 [cmd      ] -> worker.start id=52f640adc2cacd93 args={"n":10,"delayMs":3000} timeout 10 s
+[host:2] 02:19:10.281 [console  ] done worker
+[host:2] 02:19:10.380 [cmd      ] -> worker.start id=1250478160cb5943 args={"n":10,"delayMs":3000} timeout 10 s
+[host:2] 02:19:10.380 [console  ] done worker
+[host:2] 02:19:10.481 [cmd      ] -> worker.start id=90a7b9626194aad9 args={"n":10,"delayMs":3000} timeout 10 s
+[host:2] 02:19:10.481 [console  ] done worker
+[host:2] 02:19:10.581 [cmd      ] -> worker.start id=d6c22a4d6817c484 args={"n":10,"delayMs":3000} timeout 10 s
+[host:2] 02:19:10.581 [console  ] done worker
+[host:2] 02:19:10.582 [cmd      ] ERROR <- worker.start id=d6c22a4d6817c484 FAILED in 1 ms launch_failed: worker could not be started (insufficient RAM or missing script)
+[host:2] 02:19:13.283 [cmd      ] <- worker.start id=52f640adc2cacd93 OK in 3002 ms {"jobId":"08ba1d1a3b4d1cc6","pid":21,"total":55,"elapsedMs":3001}
+[host:2] 02:19:13.382 [cmd      ] <- worker.start id=1250478160cb5943 OK in 3002 ms {"jobId":"16fe9d92e459908b","pid":22,"total":55,"elapsedMs":3001}
+[host:2] 02:19:13.482 [cmd      ] <- worker.start id=90a7b9626194aad9 OK in 3002 ms {"jobId":"89951940e56b364b","pid":23,"total":55,"elapsedMs":3001}
+[host:2] 02:19:15.681 [console  ] done sleep
+[host:2] 02:19:18.210 [telemetry] #8 by agent: money 1262.00 hack 1 home RAM 4.45/8.00 GB BN 1 uptime 35811 ms collect 0 ms
+[host:2] 02:19:23.213 [telemetry] #9 by agent: money 1262.00 hack 1 home RAM 4.45/8.00 GB BN 1 uptime 40815 ms collect 1 ms
+[host:2] 02:19:28.460 [telemetry] #10 by agent: money 1262.00 hack 1 home RAM 4.45/8.00 GB BN 1 uptime 46061 ms collect 0 ms
+[host:2] 02:19:28.534 [console  ] 3 more telemetry messages: ready
+[host:2] 02:19:28.534 [console  ] done wait-telemetry
+2026-12-14T02:19:29.565Z [harness] terminal> tail synthnode-proto/runtime-b.js
+[home /]> tail synthnode-proto/runtime-b.js
+2026-12-14T02:19:29.567Z [harness] script log window:
+synthnode-proto/runtime-b.js
+2026-12-14T02:18:42.398Z runtime 0.1.0 config B instance f8876e5db7539a960df0e31d8c324a68 starting; game 3.0.2 (Browser)
+2026-12-14T02:18:42.403Z transport connected to ws://127.0.0.1:12526/runtime
+2026-12-14T02:18:42.405Z authenticated (connection d86882f7b6d0e8f0f834314d)
+[SynthNode prototype] hello from the SynthNode desktop prototype (config B)
+[SynthNode prototype] dup-test
+2026-12-14T02:19:13.085Z telemetry failed: telemetry agent could not start (insufficient RAM or missing script)
+[host:2] 02:19:29.607 [recovery ] dropping runtime connection from the desktop side
+[host:2] 02:19:29.608 [runtime  ] connection d86882f7b6d0e8f0f834314d closed (code 1012, desktop-initiated drop for reconnection test)
+[host:2] 02:19:29.608 [recovery ] authenticated runtime connection lost; waiting for the runtime to reconnect
+[host:2] 02:19:29.608 [console  ] done drop
+[host:2] 02:19:30.364 [runtime  ] transport connected (origin http://127.0.0.1:8017); challenge issued
+[host:2] 02:19:30.366 [auth     ] runtime AUTHENTICATED: synthnode-proto-runtime 0.1.0 config B instance f8876e5db7539a960df0e31d8c324a68 pid 9
+[host:2] 02:19:30.366 [auth     ] game 3.0.2 commit 5b36fe2 platform Browser; protocol 1; deployment association MATCH
+[host:2] 02:19:30.366 [recovery ] runtime re-authenticated 0.8 s after connection loss (same runtime instance: reconnection)
+[host:2] 02:19:30.367 [telemetry] #11 by agent: money 1262.00 hack 1 home RAM 4.45/8.00 GB BN 1 uptime 47968 ms collect 0 ms
+[host:2] 02:19:30.433 [runtime  ] connection b62b1a152e532ee868ed5979 closed (code 1000, runtime exiting)
+[host:2] 02:19:30.433 [recovery ] authenticated runtime connection lost; waiting for the runtime to reconnect
+2026-12-14T02:19:31.142Z [harness] terminal> kill synthnode-proto/runtime-b.js
+[home /]> kill synthnode-proto/runtime-b.js
+Killing synthnode-proto/runtime-b.js with pid 9
+[host:2] 02:19:32.160 [runtime  ] transport connected (origin http://127.0.0.1:8017); challenge issued
+[host:2] 02:19:32.161 [auth     ] runtime AUTHENTICATED: synthnode-proto-runtime 0.1.0 config A instance 28f2560e0b4d75271fab60662aef6b5f pid 28
+[host:2] 02:19:32.161 [auth     ] game 3.0.2 commit 5b36fe2 platform Browser; protocol 1; deployment association MATCH
+[host:2] 02:19:32.161 [recovery ] runtime re-authenticated 1.7 s after connection loss (new runtime instance: runtime restart)
+[host:2] 02:19:32.162 [telemetry] #1 by runtime: money 1262.00 hack 1 home RAM 3.85/8.00 GB BN 1 uptime 4 ms collect 1 ms
+2026-12-14T02:19:32.868Z [harness] terminal> run synthnode-proto/runtime-a.js
+[home /]> run synthnode-proto/runtime-a.js
+Running script with 1 thread, pid 28 and args: [].
+[host:2] 02:19:37.167 [telemetry] #2 by runtime: money 1262.00 hack 1 home RAM 3.85/8.00 GB BN 1 uptime 5009 ms collect 0 ms
+[host:2] 02:19:37.184 [console  ] 1 more telemetry messages: ready
+[host:2] 02:19:37.184 [console  ] done wait-telemetry
+2026-12-14T02:19:37.282Z [harness] performing Soft Reset on the disposable sandbox save
+[host:2] 02:19:37.731 [runtime  ] connection 663036d7e6a3bf541973668a closed (code 1000, runtime exiting)
+[host:2] 02:19:37.731 [recovery ] authenticated runtime connection lost; waiting for the runtime to reconnect
+2026-12-14T02:19:38.494Z [harness] terminal> ls synthnode-proto
+[home /]> ls synthnode-proto
+pairing.txt
+player-notes.txt
+agent-reset.js
+agent-telemetry.js
+lib.js
+runtime-a.js
+runtime-b.js
+worker.js
+[host:2] 02:19:38.512 [runtime  ] transport connected (origin http://127.0.0.1:8017); challenge issued
+[host:2] 02:19:38.517 [auth     ] runtime AUTHENTICATED: synthnode-proto-runtime 0.1.0 config A instance 7f4b67c82527f2c6b96198d000e5fd04 pid 1
+[host:2] 02:19:38.517 [auth     ] game 3.0.2 commit 5b36fe2 platform Browser; protocol 1; deployment association MATCH
+[host:2] 02:19:38.517 [recovery ] runtime re-authenticated 0.8 s after connection loss (new runtime instance: runtime restart)
+[host:2] 02:19:38.518 [telemetry] #1 by runtime: money 1262.00 hack 1 home RAM 3.85/8.00 GB BN 1 uptime 8 ms collect 0 ms
+[host:2] 02:19:38.518 [reset    ] GAME RESET / SESSION CHANGE detected: 1:1797214629608:1797214629608 -> 1:1797214629608:1797214777731
+2026-12-14T02:19:39.222Z [harness] terminal> run synthnode-proto/runtime-a.js
+[home /]> run synthnode-proto/runtime-a.js
+Running script with 1 thread, pid 1 and args: [].
+[host:2] 02:19:39.236 [runtime  ] connection 12eed2d67e1e8fc110c0ca38 closed (code 1000, runtime exiting)
+[host:2] 02:19:39.236 [recovery ] authenticated runtime connection lost; waiting for the runtime to reconnect
+2026-12-14T02:19:39.944Z [harness] terminal> kill synthnode-proto/runtime-a.js
+[home /]> kill synthnode-proto/runtime-a.js
+Killing synthnode-proto/runtime-a.js with pid 1
+[host:2] 02:19:40.950 [preserve ] unrelated files: 1; contents UNCHANGED, metadata unchanged since first deploy
+[host:2] 02:19:40.950 [console  ] done preserve
+[host:2] 02:19:41.050 [remove   ] deleted synthnode-proto/agent-reset.js
+[host:2] 02:19:41.051 [remove   ] deleted synthnode-proto/agent-telemetry.js
+[host:2] 02:19:41.052 [remove   ] deleted synthnode-proto/lib.js
+[host:2] 02:19:41.052 [remove   ] deleted synthnode-proto/pairing.txt
+[host:2] 02:19:41.053 [remove   ] ERROR kept synthnode-proto/player-notes.txt: no ownership marker
+[host:2] 02:19:41.054 [remove   ] deleted synthnode-proto/runtime-a.js
+[host:2] 02:19:41.054 [remove   ] deleted synthnode-proto/runtime-b.js
+[host:2] 02:19:41.056 [remove   ] deleted synthnode-proto/worker.js
+[host:2] 02:19:41.056 [remove   ] removed 7, kept 1; unrelated files now 1 (content digest e62a7b4624627e0f)
+[host:2] 02:19:41.056 [console  ] done remove
+[host:2] 02:19:41.151 [list     ] prototype-owned files on home (1): synthnode-proto/player-notes.txt
+[host:2] 02:19:41.151 [console  ] done list
+2026-12-14T02:19:41.969Z [harness] terminal> ls
+[home /]> ls
+synthnode-proto/
+hackers-starting-handbook.lit
+NUKE.exe
+player-script.js
+[host:2] 02:19:41.973 [report   ] evidence written to /tmp/live/final/host-report.json
+[host:2] 02:19:41.973 [console  ] done report
+[host:2] 02:19:42.113 [host     ] shutting down: closing runtime and Remote API connections
+[host:2] 02:19:42.616 [remoteapi] game disconnected from Remote API (code 1006, connection lost)

@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SynthNode.Proto.Core/SynthNode.Proto.Core.csproj" />
+    <Project Path="src/SynthNode.Proto.Host/SynthNode.Proto.Host.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/SynthNode.Proto.Tests/SynthNode.Proto.Tests.csproj" />
+  </Folder>
+</Solution>
