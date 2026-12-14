@@ -1,0 +1,33 @@
+wait-remote 900
+probe
+deploy
+list
+ram
+update
+preserve
+wait-runtime 900
+sleep 2
+status
+ping
+sleep 1
+telemetry
+sleep 1
+log hello from SynthNode Steam test
+worker 100000
+sleep 2
+worker 10 6000 2
+sleep 8
+cmd hack
+sleep 1
+cmd worker.start {"n":-5}
+sleep 1
+cmd log.write {"text":"dup-check"}
+sleep 1
+dup
+sleep 2
+drop
+sleep 5
+status
+telemetry
+sleep 3
+report <scratch>\steam-run1-report.json

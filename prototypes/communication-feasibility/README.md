@@ -35,7 +35,7 @@ The prototype evaluates two independent interfaces between an external applicati
 
 ### Netscript files
 
-| File | Role | Game-native RAM (v3.0.2) |
+| File | Role | Game-native RAM (v3.0.2, browser and Steam) |
 |---|---|---:|
 | `runtime-a.js` | Configuration A: combined persistent runtime (comms + telemetry + worker launch) | 3.85 GB |
 | `runtime-b.js` | Configuration B: minimal persistent runtime that launches agents | 2.60 GB |
@@ -47,8 +47,12 @@ The prototype evaluates two independent interfaces between an external applicati
 
 ## Requirements
 
-- .NET 10 SDK (tested with 10.0.116 on Ubuntu 24.04). Windows and macOS are expected to work but were not tested.
-- Bitburner 3.0.2 (Steam or browser). Earlier versions were not checked.
+- .NET 10 SDK (tested with 10.0.116 on Ubuntu 24.04). On Windows 11 the sources were also built and
+  tested with the .NET 9 SDK after changing `<TargetFramework>` to `net9.0`; .NET 10 on Windows and
+  macOS were not tested.
+- Bitburner 3.0.2. Verified live with a local browser build (Linux) and with Steam (Windows 11).
+  Earlier versions were not checked. On Steam both channels connect with Origin `file://`, which
+  the host accepts by default.
 - For the Netscript tests: Node.js 22 or later. For the live harness: Playwright with Chromium.
 
 No NuGet packages are used by the application; the test project uses xUnit and Microsoft.NET.Test.Sdk.
