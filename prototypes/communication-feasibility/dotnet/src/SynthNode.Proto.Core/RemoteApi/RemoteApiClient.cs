@@ -65,7 +65,7 @@ public sealed class RemoteApiClient : IRemoteApi
             UncorrelatedResponses++;
             return;
         }
-        if (root.ValueKind != JsonValueKind.Object || !root.TryGetProperty("id", out var idEl) || !idEl.TryGetInt32(out var id))
+        if (root.ValueKind != JsonValueKind.Object || !root.TryGetProperty("id", out var idEl) || idEl.ValueKind != JsonValueKind.Number || !idEl.TryGetInt32(out var id))
         {
             UncorrelatedResponses++;
             return;
@@ -171,7 +171,7 @@ public sealed class RemoteApiClient : IRemoteApi
 
     private static RemoteFileMetadata ParseMetadata(JsonElement e) => new(
         e.GetProperty("filename").GetString() ?? "",
-        e.TryGetProperty("size", out var s) && s.TryGetInt64(out var sz) ? sz : -1,
+        e.TryGetProperty("size", out var s) && s.ValueKind == JsonValueKind.Number && s.TryGetInt64(out var sz) ? sz : -1,
         Num(e, "atime"), Num(e, "btime"), Num(e, "mtime"));
 
     private static double Num(JsonElement e, string name) =>

@@ -134,7 +134,7 @@ public sealed class RuntimeSession
                     CountError("already_authenticated", "duplicate hello ignored");
                     break;
                 case "hb_ack":
-                    if (msg.Root.TryGetProperty("seq", out var s) && s.TryGetInt64(out var seq) && seq == _hbSeq)
+                    if (msg.Root.TryGetProperty("seq", out var s) && s.ValueKind == JsonValueKind.Number && s.TryGetInt64(out var seq) && seq == _hbSeq)
                         LastHeartbeatRoundTrip = _time.GetUtcNow() - _lastHeartbeatSent;
                     break;
                 case "telemetry":
@@ -253,7 +253,7 @@ public sealed class RuntimeSession
 
     private void HandleTelemetry(JsonElement root)
     {
-        if (!root.TryGetProperty("seq", out var s) || !s.TryGetInt64(out var seq) || root.GetObject("data") is not { } data)
+        if (!root.TryGetProperty("seq", out var s) || s.ValueKind != JsonValueKind.Number || !s.TryGetInt64(out var seq) || root.GetObject("data") is not { } data)
         {
             CountError("malformed", "telemetry missing seq or data");
             return;

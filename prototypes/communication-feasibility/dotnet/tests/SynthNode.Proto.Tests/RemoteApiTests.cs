@@ -135,7 +135,8 @@ public class RemoteApiClientTests
         var client = new RemoteApiClient((_, _) => Task.CompletedTask);
         client.HandleText("""{"jsonrpc":"2.0","id":99,"result":"OK"}""");
         client.HandleText("garbage");
-        Assert.Equal(2, client.UncorrelatedResponses);
+        client.HandleText("""{"jsonrpc":"2.0","id":"1","result":"OK"}""");
+        Assert.Equal(3, client.UncorrelatedResponses);
     }
 }
 

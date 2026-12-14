@@ -207,4 +207,17 @@ public class RuntimeSessionTests
         Assert.Equal(new[] { 1006 }, _observer.Closes);
         Assert.False(_session.TrySendCommand(_commands.Issue("ping", null, TimeSpan.FromSeconds(1))));
     }
+
+    [Theory]
+    [InlineData("""{"type":"telemetry","seq":"1","data":{}}""")]
+    [InlineData("""{"type":"telemetry","seq":true,"data":{}}""")]
+    [InlineData("""{"type":"hb_ack","seq":"1"}""")]
+    [InlineData("""{"type":"hb_ack","seq":1.5}""")]
+    public void NonIntegerSequenceIsHandledWithoutThrowing(string msg)
+    {
+        Authenticate();
+        _session.HandleText(msg);
+        Assert.Equal(SessionState.Authenticated, _session.State);
+        Assert.Empty(_observer.Telemetry);
+    }
 }

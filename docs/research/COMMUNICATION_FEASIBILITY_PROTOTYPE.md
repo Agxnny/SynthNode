@@ -42,8 +42,8 @@ browser build are **unverified** (section 8).
 
 | Category | What runs | Result |
 |---|---|---|
-| Automated unit tests (.NET) | Message validation, authentication, replay, session state machine, command correlation, timeouts, duplicates, Remote API client, deployer ownership rules, pairing storage | 81 passed |
-| Simulated integration tests (.NET) | Real Kestrel host over real loopback sockets with simulated runtime and simulated game Remote API | 9 passed (90 total .NET tests, stable over 4 consecutive runs) |
+| Automated unit tests (.NET) | Message validation, authentication, replay, session state machine, command correlation, timeouts, duplicates, Remote API client, deployer ownership rules, pairing storage | 85 passed |
+| Simulated integration tests (.NET) | Real Kestrel host over real loopback sockets with simulated runtime and simulated game Remote API | 9 passed (94 total .NET tests) |
 | Simulated runtime tests (Node) | Actual `lib.js` with fake `ns` and simulated desktop: auth, impostor desktop, commands, duplicates, RAM exhaustion, reconnect, auth-failure stop, protocol mismatch, killed-script behaviour, C#/JS HMAC interop vector | 12 passed |
 | Live game tests | Real Bitburner 3.0.2 browser build driven by `tools/live-browser-harness.cjs` | All scripted steps passed (log in `evidence/`) |
 | Steam/Electron, hosted browser build | — | **Not performed** |
@@ -248,6 +248,8 @@ the Remote API and the runtime connect.
 - Found in live runs and fixed: a killed runtime could open one stray unauthenticated socket; the
   desktop never timed out unauthenticated sessions (its tick only reached the authenticated one);
   agent results waited up to 250 ms for polling.
+- Found by an automated code review (Codex) and fixed: a non-numeric `seq` or response `id` threw instead of
+  being reported as malformed input; the live harness exited 0 after a failed step.
 - Found by the automated tests and fixed: the host could drop a connection before flushing its
   close frame; the runtime kept retrying (up to 60 times) a desktop that failed to prove the key.
 - Persistent ≤ 2.50 GB target not achievable for a runtime that launches scripts (section 6).

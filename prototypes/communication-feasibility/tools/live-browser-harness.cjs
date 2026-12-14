@@ -306,5 +306,6 @@ async function createPlayerFile(page, filename, content) {
     fs.writeFileSync(path.join(OUT, "transcript.txt"), transcript.join("\n") + "\n");
     fs.rmSync(path.join(OUT, "pairing.key"), { force: true });
     note(`evidence written to ${OUT}`);
+    if (results.failure) process.exitCode = 1; // a failed experiment must not look like a pass
   }
 })();
