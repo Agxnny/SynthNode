@@ -1,0 +1,22 @@
+wait-runtime 120
+status
+wait-remote 300
+sleep 45
+wait-runtime 120
+status
+ping
+sleep 1
+telemetry
+sleep 1
+worker 100000
+sleep 6
+telemetry
+sleep 2
+status
+report <scratch>\steam-run2-report.json
+remove
+list
+sleep 40
+remove
+list
+preserve

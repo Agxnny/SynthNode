@@ -1,0 +1,163 @@
+05:38:17.601 [pairing  ] generated new pairing key fp=0e6ced8899236044 (key itself is never logged)
+05:38:17.751 [host     ] Remote API endpoint ws://127.0.0.1:12525  (in game: Options > Remote API, hostname 127.0.0.1, port 12525)
+05:38:17.751 [host     ] Runtime endpoint    ws://127.0.0.1:12526/runtime
+05:38:17.755 [console  ] > wait-remote 900
+05:39:15.572 [remoteapi] game connected to Remote API endpoint (origin file://)
+05:39:15.581 [console  ] Remote API connection: ready
+05:39:15.581 [console  ] done wait-remote
+05:39:15.581 [console  ] > probe
+05:39:15.599 [remoteapi] probe unknownMethod: Unknown message received
+05:39:15.599 [remoteapi] probe missingFilename: Invalid params: {"server":"home"}
+05:39:15.599 [remoteapi] probe badExtension: Invalid file extension. Filename: synthnode-proto/x.exe
+05:39:15.599 [remoteapi] probe missingFile: File does not exist. Filename: synthnode-proto/does-not-exist.js
+05:39:15.599 [console  ] done probe
+05:39:15.599 [console  ] > deploy
+05:39:15.611 [deploy   ] unrelated files on home before deploy: 0 (content digest e3b0c44298fc1c14, metadata digest e3b0c44298fc1c14)
+05:39:15.620 [deploy   ] pushed synthnode-proto/agent-reset.js (576 chars, sha256 b206d2afd1f7)
+05:39:15.621 [deploy   ] pushed synthnode-proto/agent-telemetry.js (644 chars, sha256 a2c21f57c450)
+05:39:15.624 [deploy   ] pushed synthnode-proto/lib.js (20874 chars, sha256 4f8b4e2edbdd)
+05:39:15.625 [deploy   ] pushed synthnode-proto/runtime-a.js (1053 chars, sha256 ef6d045bd8dc)
+05:39:15.626 [deploy   ] pushed synthnode-proto/runtime-b.js (1690 chars, sha256 870a22970a61)
+05:39:15.626 [deploy   ] pushed synthnode-proto/worker.js (614 chars, sha256 a02019cbc7f0)
+05:39:15.627 [deploy   ] pushed synthnode-proto/pairing.txt (pairing credential; contents not logged)
+05:39:15.641 [verify   ] 7/7 files retrieved and matched by SHA-256
+05:39:15.641 [deploy   ] deployment 5d40a50d60ad5c71: pushed 7, verified 7, mismatched 0, refused 0
+05:39:15.642 [console  ] done deploy
+05:39:15.642 [console  ] > list
+05:39:15.644 [list     ] prototype-owned files on home (7): synthnode-proto/agent-reset.js, synthnode-proto/agent-telemetry.js, synthnode-proto/lib.js, synthnode-proto/pairing.txt, synthnode-proto/runtime-a.js, synthnode-proto/runtime-b.js, synthnode-proto/worker.js
+05:39:15.644 [console  ] done list
+05:39:15.644 [console  ] > ram
+05:39:15.664 [ram      ] synthnode-proto/agent-reset.js: 2.60 GB (game-native calculateRam)
+05:39:15.669 [ram      ] synthnode-proto/agent-telemetry.js: 1.85 GB (game-native calculateRam)
+05:39:15.727 [ram      ] synthnode-proto/lib.js: 2.60 GB (game-native calculateRam)
+05:39:15.779 [ram      ] synthnode-proto/runtime-a.js: 3.85 GB (game-native calculateRam)
+05:39:15.830 [ram      ] synthnode-proto/runtime-b.js: 2.60 GB (game-native calculateRam)
+05:39:15.838 [ram      ] synthnode-proto/worker.js: 1.60 GB (game-native calculateRam)
+05:39:15.840 [console  ] done ram
+05:39:15.840 [console  ] > update
+05:39:15.846 [verify   ] 1/1 files retrieved and matched by SHA-256
+05:39:15.847 [update   ] synthnode-proto/worker.js: mtime 1797273555626 -> 1797273555845, size 616 -> 665
+05:39:15.852 [ram      ] synthnode-proto/worker.js: 1.60 GB (game-native calculateRam)
+05:39:15.853 [verify   ] 1/1 files retrieved and matched by SHA-256
+05:39:15.853 [update   ] synthnode-proto/worker.js: mtime 1797273555845 -> 1797273555852, size 665 -> 616
+05:39:15.853 [console  ] done update
+05:39:15.853 [console  ] > preserve
+05:39:15.856 [preserve ] unrelated files: 0; contents UNCHANGED, metadata unchanged since first deploy
+05:39:15.856 [console  ] done preserve
+05:39:15.856 [console  ] > wait-runtime 900
+05:39:31.886 [runtime  ] transport connected (origin file://); challenge issued
+05:39:31.897 [auth     ] runtime AUTHENTICATED: synthnode-proto-runtime 0.1.0 config A instance f2fabca9403df9c076bfeb3e1bf7a824 pid 1
+05:39:31.897 [auth     ] game 3.0.2 commit 5b36fe2 platform Steam; protocol 1; deployment association MATCH
+05:39:31.901 [telemetry] #1 by runtime: money 1262.00 hack 1 home RAM 3.85/8.00 GB BN 1 uptime 18 ms collect 1 ms
+05:39:31.901 [console  ] authenticated runtime: ready
+05:39:31.901 [console  ] done wait-runtime
+05:39:31.901 [console  ] > sleep 2
+05:39:33.912 [console  ] done sleep
+05:39:33.912 [console  ] > status
+Remote API     : connected since 18:39:15
+Runtime        : Authenticated
+Authentication : authenticated, connection 98e92371fa194f03fe93fe4c
+Runtime ident  : synthnode-proto-runtime 0.1.0 config A instance f2fabca9403df9c076bfeb3e1bf7a824
+Game           : 3.0.2 (Steam, commit 5b36fe2)
+Pairing key    : fp=0e6ced8899236044
+Deployment     : 5d40a50d60ad5c71
+Pending cmds   : 0
+Last telemetry : {"collectedBy":"runtime","bitNode":1,"lastAugReset":1797270575453,"lastNodeReset":1797270575453,"money":1262,"hackingLevel":1,"homeMaxRam":8,"homeUsedRam":3.85,"runtimeInstanceId":"f2fabca9403df9c076bfeb3e1bf7a824","runtimeUptimeMs":18,"configuration":"A","collectionMs":1}
+05:39:33.914 [console  ] done status
+05:39:33.914 [console  ] > ping
+05:39:33.915 [cmd      ] -> ping id=6c0a912a49f72617 args={} timeout 5 s
+05:39:33.915 [console  ] done ping
+05:39:33.915 [console  ] > sleep 1
+05:39:33.917 [cmd      ] <- ping id=6c0a912a49f72617 OK in 2 ms {"pong":true,"runtimeTime":1797273573915,"instanceId":"f2fabca9403df9c076bfeb3e1bf7a824"}
+05:39:34.929 [console  ] done sleep
+05:39:34.929 [console  ] > telemetry
+05:39:34.929 [cmd      ] -> telemetry.now id=7fd8080772657321 args={} timeout 10 s
+05:39:34.929 [console  ] done telemetry
+05:39:34.929 [console  ] > sleep 1
+05:39:34.930 [telemetry] #2 by runtime: money 1262.00 hack 1 home RAM 3.85/8.00 GB BN 1 uptime 3050 ms collect 0 ms
+05:39:34.930 [cmd      ] <- telemetry.now id=7fd8080772657321 OK in 1 ms {"telemetrySeq":2}
+05:39:35.937 [console  ] done sleep
+05:39:35.937 [console  ] > log hello from SynthNode Steam test
+05:39:35.937 [cmd      ] -> log.write id=e49303574bd397b8 args={"text":"hello from SynthNode Steam test"} timeout 5 s
+05:39:35.937 [console  ] done log
+05:39:35.937 [console  ] > worker 100000
+05:39:35.937 [cmd      ] -> worker.start id=226d0de6e8f7fe45 args={"n":100000,"delayMs":0} timeout 15 s
+05:39:35.937 [console  ] done worker
+05:39:35.937 [console  ] > sleep 2
+05:39:35.937 [cmd      ] <- log.write id=e49303574bd397b8 OK in 1 ms {"logged":true}
+05:39:35.946 [cmd      ] <- worker.start id=226d0de6e8f7fe45 OK in 9 ms {"jobId":"755126e945b4e924","pid":2,"total":5000050000,"elapsedMs":1}
+05:39:36.996 [telemetry] #3 by runtime: money 1262.00 hack 1 home RAM 3.85/8.00 GB BN 1 uptime 5116 ms collect 0 ms
+05:39:37.942 [console  ] done sleep
+05:39:37.942 [console  ] > worker 10 6000 2
+05:39:37.942 [cmd      ] -> worker.start id=f6fd207f4a7836f6 args={"n":10,"delayMs":6000} timeout 2 s
+05:39:37.942 [console  ] done worker
+05:39:37.942 [console  ] > sleep 8
+05:39:40.258 [cmd      ] ERROR worker.start id=f6fd207f4a7836f6 TIMED OUT after 2 s
+05:39:40.258 [cmd      ] ERROR <- worker.start id=f6fd207f4a7836f6 TIMEDOUT in 2316 ms timeout: no result before deadline
+05:39:42.127 [telemetry] #4 by runtime: money 1262.00 hack 1 home RAM 5.45/8.00 GB BN 1 uptime 10246 ms collect 0 ms
+05:39:43.946 [cmd      ] late result for already timed-out/completed command f6fd207f4a7836f6 (status ok) ignored
+05:39:45.947 [console  ] done sleep
+05:39:45.947 [console  ] > cmd hack
+05:39:45.947 [cmd      ] -> hack id=c296eaf481b98099 args={} timeout 5 s
+05:39:45.947 [console  ] done cmd
+05:39:45.947 [console  ] > sleep 1
+05:39:45.948 [cmd      ] ERROR <- hack id=c296eaf481b98099 REJECTED in 1 ms unsupported_command: command is not in the allowlist
+05:39:46.948 [console  ] done sleep
+05:39:46.949 [console  ] > cmd worker.start {"n":-5}
+05:39:46.949 [cmd      ] -> worker.start id=70010a2c52ca39e1 args={"n":-5} timeout 5 s
+05:39:46.949 [console  ] done cmd
+05:39:46.949 [console  ] > sleep 1
+05:39:46.949 [cmd      ] ERROR <- worker.start id=70010a2c52ca39e1 REJECTED in 1 ms invalid_args: n must be an integer 1-10000000
+05:39:47.200 [telemetry] #5 by runtime: money 1262.00 hack 1 home RAM 3.85/8.00 GB BN 1 uptime 15320 ms collect 0 ms
+05:39:47.951 [console  ] done sleep
+05:39:47.951 [console  ] > cmd log.write {"text":"dup-check"}
+05:39:47.951 [cmd      ] -> log.write id=1018af2b90195b09 args={"text":"dup-check"} timeout 5 s
+05:39:47.951 [console  ] done cmd
+05:39:47.951 [console  ] > sleep 1
+05:39:47.952 [cmd      ] <- log.write id=1018af2b90195b09 OK in 1 ms {"logged":true}
+05:39:48.964 [console  ] done sleep
+05:39:48.964 [console  ] > dup
+05:39:48.965 [cmd      ] -> RESEND of log.write id=1018af2b90195b09 (duplicate)
+05:39:48.965 [console  ] done dup
+05:39:48.965 [console  ] > sleep 2
+05:39:48.965 [cmd      ] duplicate acknowledged for completed command 1018af2b90195b09: runtime returned its cached result (status ok) without re-executing
+05:39:50.978 [console  ] done sleep
+05:39:50.978 [console  ] > drop
+05:39:50.978 [recovery ] dropping runtime connection from the desktop side
+05:39:50.979 [runtime  ] connection 98e92371fa194f03fe93fe4c closed (code 1012, desktop-initiated drop for reconnection test)
+05:39:50.979 [recovery ] authenticated runtime connection lost; waiting for the runtime to reconnect
+05:39:50.979 [console  ] done drop
+05:39:50.979 [console  ] > sleep 5
+05:39:52.013 [runtime  ] transport connected (origin file://); challenge issued
+05:39:52.014 [auth     ] runtime AUTHENTICATED: synthnode-proto-runtime 0.1.0 config A instance f2fabca9403df9c076bfeb3e1bf7a824 pid 1
+05:39:52.014 [auth     ] game 3.0.2 commit 5b36fe2 platform Steam; protocol 1; deployment association MATCH
+05:39:52.014 [recovery ] runtime re-authenticated 1.0 s after connection loss (same runtime instance: reconnection)
+05:39:52.015 [telemetry] #6 by runtime: money 1262.00 hack 1 home RAM 3.85/8.00 GB BN 1 uptime 20134 ms collect 0 ms
+05:39:55.979 [console  ] done sleep
+05:39:55.979 [console  ] > status
+Remote API     : connected since 18:39:15
+Runtime        : Authenticated
+Authentication : authenticated, connection b70cec7711c50dfeb128e223
+Runtime ident  : synthnode-proto-runtime 0.1.0 config A instance f2fabca9403df9c076bfeb3e1bf7a824
+Game           : 3.0.2 (Steam, commit 5b36fe2)
+Pairing key    : fp=0e6ced8899236044
+Deployment     : 5d40a50d60ad5c71
+Pending cmds   : 0
+Last telemetry : {"collectedBy":"runtime","bitNode":1,"lastAugReset":1797270575453,"lastNodeReset":1797270575453,"money":1262,"hackingLevel":1,"homeMaxRam":8,"homeUsedRam":3.85,"runtimeInstanceId":"f2fabca9403df9c076bfeb3e1bf7a824","runtimeUptimeMs":20134,"configuration":"A","collectionMs":0}
+05:39:55.979 [console  ] done status
+05:39:55.979 [console  ] > telemetry
+05:39:55.979 [cmd      ] -> telemetry.now id=e6dd5b936a1a3128 args={} timeout 10 s
+05:39:55.979 [console  ] done telemetry
+05:39:55.979 [console  ] > sleep 3
+05:39:55.980 [telemetry] #7 by runtime: money 1262.00 hack 1 home RAM 3.85/8.00 GB BN 1 uptime 24100 ms collect 1 ms
+05:39:55.980 [cmd      ] <- telemetry.now id=e6dd5b936a1a3128 OK in 1 ms {"telemetrySeq":7}
+05:39:57.248 [telemetry] #8 by runtime: money 1262.00 hack 1 home RAM 3.85/8.00 GB BN 1 uptime 25368 ms collect 0 ms
+05:39:58.980 [console  ] done sleep
+05:39:58.980 [console  ] > report <scratch>\steam-run1-report.json
+05:39:58.982 [report   ] evidence written to <scratch>\steam-run1-report.json
+05:39:58.982 [console  ] done report
+Type 'help' for commands.
+05:39:58.982 [host     ] shutting down: closing runtime and Remote API connections
+05:39:58.983 [runtime  ] connection b70cec7711c50dfeb128e223 closed (code 1001, desktop shutting down)
+05:39:58.983 [recovery ] authenticated runtime connection lost; waiting for the runtime to reconnect
+05:39:59.499 [remoteapi] game disconnected from Remote API (code 1006, connection lost)

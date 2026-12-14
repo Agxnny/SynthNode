@@ -1,10 +1,12 @@
 # Communication feasibility prototype — research report
 
-Status: experimental findings, 2026-12-14. Nothing here accepts a decision. Decision 0002 remains
-*proposed*; this report supplies evidence for its review.
+Status: experimental findings, 2026-12-14; Steam results added 2026-12-15. Nothing here accepts a
+decision. Decision 0002 remains *proposed*; this report supplies evidence for its review.
 
 Prototype: [`prototypes/communication-feasibility/`](../../prototypes/communication-feasibility/README.md).
-Raw evidence: [`evidence/2026-12-14-browser-3.0.2/`](../../prototypes/communication-feasibility/evidence/2026-12-14-browser-3.0.2/).
+Raw evidence: [`evidence/2026-12-14-browser-3.0.2/`](../../prototypes/communication-feasibility/evidence/2026-12-14-browser-3.0.2/)
+(browser build) and [`evidence/2026-12-15-steam-3.0.2-windows/`](../../prototypes/communication-feasibility/evidence/2026-12-15-steam-3.0.2-windows/)
+(Steam, section 8.1).
 
 ## 1. Summary
 
@@ -21,9 +23,11 @@ Both proposed interfaces work against Bitburner 3.0.2 without modifying the game
   costs **2.60 GB** (1.60 base + 1.00 `ns.run`), 0.10 GB over the 2.50 GB target. The combined
   runtime costs **3.85 GB**. Details in section 6.
 
-All live results come from **one environment only**: the browser build of v3.0.2 compiled from the
-official tag and run in headless Chromium 158 on Linux. Steam/Electron and the officially hosted
-browser build are **unverified** (section 8).
+The full live results come from the browser build of v3.0.2 compiled from the official tag and
+run in headless Chromium 158 on Linux. A second live run on the **Steam (Electron) v3.0.2 build on
+Windows 11** reproduced every result it covered, with identical RAM figures; both channels arrive
+with Origin `file://` there, which the default allowlist accepts (section 8.1). The officially
+hosted browser build is still **unverified** (section 8).
 
 ## 2. Environment and versions
 
@@ -46,7 +50,9 @@ browser build are **unverified** (section 8).
 | Simulated integration tests (.NET) | Real Kestrel host over real loopback sockets with simulated runtime and simulated game Remote API | 9 passed (94 total .NET tests) |
 | Simulated runtime tests (Node) | Actual `lib.js` with fake `ns` and simulated desktop: auth, impostor desktop, commands, duplicates, RAM exhaustion, reconnect, auth-failure stop, protocol mismatch, killed-script behaviour, C#/JS HMAC interop vector | 12 passed |
 | Live game tests | Real Bitburner 3.0.2 browser build driven by `tools/live-browser-harness.cjs` | All scripted steps passed (log in `evidence/`) |
-| Steam/Electron, hosted browser build | — | **Not performed** |
+| Live game tests, Steam | Owner's Steam v3.0.2 on Windows 11, README procedure (section 8.1) | All steps run passed; Soft Reset and `rotate-key` not run on a real save |
+| Automated tests on Windows | Same suites on Windows 11, host retargeted to .NET 9 (no .NET 10 SDK on that machine) | 94/94 .NET, 12/12 Node |
+| Hosted browser build | — | **Not performed** |
 
 Commands: `dotnet test` (in `prototypes/communication-feasibility/dotnet`), `node --test netscript-tests/lib.test.mjs`.
 
@@ -173,9 +179,15 @@ consistent with `free` while scripts ran.
 | agent-reset.js | 2.60 GB | base 1.60, getResetInfo 1.00 |
 | worker.js | 1.60 GB | base only |
 
+The Steam build on Windows gave the same `calculateRam` values and the same `mem` breakdowns for
+all six scripts, and `free` showed 2.60 / 8.00 GB used with runtime B alone (section 8.1).
+
 Zero-cost APIs used: `ns.ui.getGameInfo`, `ns.read`, `ns.print`, `ns.asleep`, `ns.port.getHandle`
 (the older `ns.getPortHandle` and `handle.empty()` print deprecation warnings in 3.0.2),
-`ns.writePort`, `ns.atExit`. No RAM-override mechanism or dynamic property access was used.
+`ns.writePort`, `ns.atExit`. `ns.writePort` is **also deprecated** in 3.0.2: the Steam run printed
+*Accessed deprecated function or property: ns.writePort … Use ns.port.write instead* when the
+first worker ran (once per game session). `worker.js` and both agents should move to
+`ns.port.write`; its RAM cost was not measured. No RAM-override mechanism or dynamic property access was used.
 Bitburner's static analysis charges any identifier whose name matches a Netscript function, even
 on unrelated objects, so the code avoids names such as `connect`, `exec` or `kill`.
 
@@ -215,13 +227,48 @@ proves the runtime runs on the file system the Remote API wrote to. Limits obser
 |---|---|---|
 | Browser build v3.0.2, Chromium 158, Linux, page on loopback | **Verified live** | All results above |
 | Official hosted build (`https://bitburner-official.github.io`) | **Unverified** | A public HTTPS origin opening `ws://127.0.0.1` falls under Chrome's [Local Network Access](https://developer.chrome.com/blog/local-network-access) restrictions, which Chromium is extending to WebSockets ([blink-dev](https://groups.google.com/a/chromium.org/g/blink-dev/c/O6GMKt44Ups)). Expect a permission prompt or a block; the official Remote API would be affected the same way. Could not be tested here because the local build is itself served from loopback |
-| Steam/Electron v3.0.2 | **Unverified** | Source review: Electron loads `index.html` via `loadFile` (file:// origin), no CSP and no request filtering in `electron/`, so the WebSocket is expected to work. The Origin header value is unknown; the host allows `file://` and `null` and logs rejected origins |
-| Firefox, Safari, macOS, Windows desktop host | **Untested** | |
+| Steam/Electron v3.0.2, Windows 11 | **Verified live** (2026-12-15) | Origin `file://` on both channels, accepted by the default allowlist; `getGameInfo()` platform `Steam`. Details in 8.1 |
+| Windows desktop host | **Verified** with a .NET 9 build | Same sources, `TargetFramework` changed to `net9.0` in a temporary copy; .NET 10 on Windows not run |
+| Firefox, Safari, macOS, Steam on Linux/macOS | **Untested** | |
 
-Manual test for Steam (owner): follow the README procedure; record the game version line, the
-`origin` printed by the host, `mem` output, and whether `runtime AUTHENTICATED` appears. If the
-host logs `rejected WebSocket upgrade from disallowed origin '<x>'`, rerun with
-`--allow-origin <x>` and report `<x>`.
+### 8.1 Steam results (owner's machine, 2026-12-15)
+
+Environment: Steam Bitburner v3.0.2 (banner `Bitburner v3.0.2 (5b36fe2)`), Windows 11 10.0.26300,
+owner's own save (BitNode 1, fresh run, 8 GB home, no other files on home). Host built from this
+repository and run on .NET 9.0.20. Evidence:
+[`evidence/2026-12-15-steam-3.0.2-windows/`](../../prototypes/communication-feasibility/evidence/2026-12-15-steam-3.0.2-windows/).
+
+| Check | Browser build (2026-12-14) | Steam on Windows |
+|---|---|---|
+| Remote API connect | Connected | Connected, Origin `file://` |
+| `probe` error strings | Four strings in section 4 | Identical |
+| Deploy / verify | 7 pushed, 7/7 SHA-256 match | Identical |
+| `update` | mtime advanced, RAM unchanged, restored | Identical |
+| Runtime Origin | `http://127.0.0.1:8017` | `file://` (no `--allow-origin` needed) |
+| Authentication | `runtime AUTHENTICATED`, association MATCH | Identical; game `3.0.2` / `5b36fe2` / platform `Steam` |
+| `ping` round trip | 4 ms | 2 ms (A and B) |
+| `telemetry.now` | 1 ms (A) / 3 ms (B) | 1 ms (A and B) |
+| Immediate worker result | 6 ms (A) / 9 ms (B) | 9 ms (A) / 1 ms (B) |
+| Timeout + late result | TimedOut, late result ignored | Identical |
+| `hack`, `worker.start {"n":-5}` | Rejected (`unsupported_command`, `invalid_args`) | Identical |
+| Duplicate id | Cached result, not re-executed | Identical |
+| Desktop drop | Same instance re-authenticated in 0.8–1.0 s | 1.0 s |
+| Desktop restart | Re-authenticated; Remote API needed manual Connect | Re-authenticated 13.5 s after the new host started listening (the runtime was in a later backoff step because the host was down for 13 s); Remote API stayed *Offline* until Connect was pressed (reconnection delay 0) |
+| Runtime restart (kill A, run B) | New instance recognised | New instance recognised, re-authenticated 2.3 s after the kill |
+| Configuration B telemetry | By agent, 4.45 GB peak | By agent, home used 4.45 / 8.00 GB |
+| RAM (`calculateRam` and `mem`) | Section 6 table | Identical for all six scripts |
+| Removal while running | Running script kept | `runtime-b.js` kept while running, deleted after `kill`; folder empty at the end |
+| Deprecation warnings | Not recorded | `ns.writePort` deprecated (section 6) |
+| Soft Reset, `rotate-key` | Performed | **Not performed** (owner's real save; rotation would leave a stale key in the save) |
+
+Two differences from the browser build: the Origin value (`file://` on both channels) and the
+`ns.writePort` deprecation notice, which was likely present in the browser build too but not captured.
+
+Manual test for Steam on other platforms or by another player: follow the README procedure; record
+the game version line, the `origin` printed by the host, `mem` output, and whether
+`runtime AUTHENTICATED` appears. If the host logs
+`rejected WebSocket upgrade from disallowed origin '<x>'`, rerun with `--allow-origin <x>` and
+report `<x>`.
 
 Manual test for the hosted browser build: same procedure in Chrome and Firefox at
 `https://bitburner-official.github.io`; note any local-network permission prompt and whether both
@@ -253,8 +300,10 @@ the Remote API and the runtime connect.
 - Found by the automated tests and fixed: the host could drop a connection before flushing its
   close frame; the runtime kept retrying (up to 60 times) a desktop that failed to prove the key.
 - Persistent ≤ 2.50 GB target not achievable for a runtime that launches scripts (section 6).
-- Deviation: the hosted browser and Steam environments were not tested; live testing used a
-  locally built copy of the official v3.0.2 source instead.
+- Deviation: the hosted browser build was not tested. The Steam build was tested on Windows only,
+  with the host built for .NET 9 instead of .NET 10, and without Soft Reset or key rotation.
+- Found in the Steam run, not fixed: `ns.writePort` is deprecated in 3.0.2 (used by `worker.js`,
+  `agent-telemetry.js`, `agent-reset.js`).
 - Deviation: duplicate protection is per runtime instance (in-memory cache of 256 results); it does
   not survive a runtime restart.
 - Deviation: the report command saves evidence from the current desktop run only; the evidence
@@ -262,7 +311,8 @@ the Remote API and the runtime connect.
 
 ## 11. Unresolved questions
 
-1. Steam/Electron Origin value and behaviour (manual test above).
+1. ~~Steam/Electron Origin value and behaviour.~~ Answered for Windows: `file://` (section 8.1).
+   Steam on Linux and macOS not checked.
 2. Local Network Access behaviour for the hosted build in current Chrome, and in Firefox.
 3. Whether scripts restored on game load (Bitburner saves running scripts unless
    `ExcludeRunningScriptsFromSave`) bring the runtime back after a page reload — not tested.
@@ -282,7 +332,9 @@ the Remote API and the runtime connect.
    agent small. Fall back to cached data when no RAM is free, and report it as stale.
 4. Treat the manual `run` step as a first-class onboarding and recovery task in the UX.
 5. Decide the pairing-key lifecycle before any production protocol work.
-6. Complete the Steam and hosted-browser manual tests before accepting Decision 0002.
+6. Complete the hosted-browser manual test before accepting Decision 0002 (the Steam test on
+   Windows is done, section 8.1).
+7. Replace `ns.writePort` with `ns.port.write` in any production runtime code.
 
 ## References
 
