@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>SynthNode computational and strategic core: capabilities, resources and basic hacking strategy. No I/O.</Description>
+  </PropertyGroup>
+</Project>

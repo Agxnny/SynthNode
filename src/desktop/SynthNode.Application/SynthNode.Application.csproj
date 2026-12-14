@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>SynthNode desktop application services: loopback endpoints, deployment, pairing, persistence and automation control.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.16" />
+    <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="10.0.16" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\protocol\SynthNode.Protocol\SynthNode.Protocol.csproj" />
+    <ProjectReference Include="..\..\core\SynthNode.Core\SynthNode.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Runtime artifacts are distributed inside the application; nothing is downloaded at install time. -->
+    <EmbeddedResource Include="..\..\runtime\manifest.json" LogicalName="runtime/manifest.json" />
+    <EmbeddedResource Include="..\..\runtime\synthnode\**\*.js" LogicalName="runtime/synthnode/%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>
