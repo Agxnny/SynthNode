@@ -105,13 +105,15 @@ public static class CapabilityRegistry
                 g.Programs.Contains(Programs.Formulas) ? CapabilityStatus.Disabled : CapabilityStatus.MissingPrerequisite,
                 g.Programs.Contains(Programs.Formulas) ? "owned; not used by this prototype" : "not owned"));
 
-            foreach (var s in Systems)
+            foreach (var s in Systems.Where(_ => g.Reset.IsKnown))
             {
                 var unlocked = g.Reset.CurrentNode == s.BitNode || g.Reset.SourceFiles.GetValueOrDefault(s.SourceFile) > 0 ||
                                (s.Id == "game.bladeburner" && g.Reset.CurrentNode == 7) || (s.Id == "game.bladeburner" && g.Reset.SourceFiles.GetValueOrDefault(6) > 0);
                 list.Add(new(s.Id, s.Name, "Game systems", unlocked ? CapabilityStatus.Disabled : CapabilityStatus.MissingPrerequisite,
                     unlocked ? $"unlocked; {s.Note}" : $"requires BitNode {s.BitNode} or Source-File {s.SourceFile}"));
             }
+            if (!g.Reset.IsKnown)
+                foreach (var s in Systems) list.Add(new(s.Id, s.Name, "Game systems", CapabilityStatus.Unknown, "waiting for reset information"));
         }
 
         list.Add(new("ui.panel", "In-game status panel", "Runtime",

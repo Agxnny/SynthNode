@@ -1,0 +1,561 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:SynthNode.Desktop.ViewModels"
+        x:Class="SynthNode.Desktop.Views.MainWindow"
+        x:DataType="vm:MainViewModel"
+        x:CompileBindings="True"
+        Title="SynthNode"
+        Icon="avares://SynthNode/Assets/synthnode.ico"
+        Width="1280" Height="820" MinWidth="960" MinHeight="640">
+
+  <Window.Styles>
+    <Style Selector="SelectableTextBlock.mono"><Setter Property="FontFamily" Value="{StaticResource Mono}"/></Style>
+    <Style Selector="TextBlock.pill"><Setter Property="FontSize" Value="12"/><Setter Property="FontWeight" Value="SemiBold"/></Style>
+    <Style Selector="Border.sep"><Setter Property="Height" Value="1"/><Setter Property="Background" Value="{StaticResource Border}"/><Setter Property="Margin" Value="0,10"/></Style>
+    <Style Selector="TextBlock.th"><Setter Property="FontSize" Value="12"/><Setter Property="Foreground" Value="{StaticResource Text2}"/><Setter Property="FontWeight" Value="SemiBold"/></Style>
+    <Style Selector="TextBlock.td"><Setter Property="FontFamily" Value="{StaticResource Mono}"/><Setter Property="FontSize" Value="12"/></Style>
+  </Window.Styles>
+
+  <Grid>
+    <!-- ============================================================ startup error -->
+    <Border IsVisible="{Binding HasStartupError}" Classes="panel" Margin="48" VerticalAlignment="Center" MaxWidth="720">
+      <StackPanel Spacing="12">
+        <TextBlock Classes="h1" Text="SynthNode could not start"/>
+        <SelectableTextBlock Text="{Binding StartupError}" TextWrapping="Wrap"/>
+        <TextBlock Classes="muted" Text="Close any other SynthNode window and start SynthNode again. If another program uses the port, change it in the configuration file described in the user guide."/>
+      </StackPanel>
+    </Border>
+
+    <!-- ============================================================ onboarding -->
+    <Grid IsVisible="{Binding ShowWizard}" ColumnDefinitions="280,*">
+      <Border Grid.Column="0" Background="{StaticResource Sidebar}" BorderBrush="{StaticResource Border}" BorderThickness="0,0,1,0" Padding="20">
+        <DockPanel>
+          <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="10" Margin="0,0,0,24">
+            <Image Source="avares://SynthNode/Assets/synthnode.png" Width="28" Height="28"/>
+            <TextBlock Classes="h2" Text="SynthNode setup" VerticalAlignment="Center"/>
+          </StackPanel>
+          <Button DockPanel.Dock="Bottom" Content="Skip setup for now" Command="{Binding SkipOnboardingCommand}" HorizontalAlignment="Stretch"/>
+          <ItemsControl ItemsSource="{Binding WizardSteps}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:OnboardingStep">
+                <StackPanel Orientation="Horizontal" Spacing="12" Margin="0,6">
+                  <Border Width="26" Height="26" CornerRadius="13" BorderThickness="1" BorderBrush="{Binding Brush}">
+                    <TextBlock Text="{Binding Mark}" Foreground="{Binding Brush}" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="12"/>
+                  </Border>
+                  <TextBlock Text="{Binding Title}" VerticalAlignment="Center" Foreground="{Binding Brush}"/>
+                </StackPanel>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </DockPanel>
+      </Border>
+
+      <DockPanel Grid.Column="1" Margin="40,32">
+        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10" Margin="0,16,0,0">
+          <Button Content="Back" Command="{Binding BackCommand}" IsEnabled="{Binding CanGoBack}"/>
+          <Button Classes="accent" Content="{Binding NextText}" Command="{Binding NextCommand}" IsEnabled="{Binding CanGoNext}"/>
+        </StackPanel>
+        <TextBlock DockPanel.Dock="Bottom" Classes="muted" Text="{Binding Feedback}" Margin="0,8,0,0"/>
+        <ScrollViewer>
+          <StackPanel MaxWidth="760" HorizontalAlignment="Left" Spacing="14">
+
+            <!-- 1 Welcome -->
+            <StackPanel IsVisible="{Binding W0}" Spacing="12">
+              <TextBlock Classes="h1" Text="Welcome to SynthNode"/>
+              <TextBlock Classes="body" Text="SynthNode automates Bitburner from this desktop application. A small runtime runs inside the game, connects to SynthNode over your own computer only (127.0.0.1), and carries out plans that SynthNode makes."/>
+              <TextBlock Classes="body" Text="Setup takes a few minutes: name this desktop, let the game's Remote API connect, install the runtime, start it with one Terminal command, and pair it with a code."/>
+              <TextBlock Classes="muted" Text="SynthNode is free and open source (MIT). It uses no accounts, hosted services or AI services, and it does not modify the game."/>
+            </StackPanel>
+
+            <!-- 2 Desktop system ID -->
+            <StackPanel IsVisible="{Binding W1}" Spacing="12">
+              <TextBlock Classes="h1" Text="Name this desktop"/>
+              <TextBlock Classes="body" Text="The desktop system ID is a display name shown in the game and in SynthNode. It is not a password, and changing it later does not break pairing."/>
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <TextBox Text="{Binding DesktopIdInput}" Width="320" Watermark="e.g. MAIN-PC"/>
+                <Button Content="Generate" Command="{Binding GenerateDesktopIdCommand}"/>
+                <Button Content="Save" Command="{Binding SaveDesktopIdCommand}"/>
+              </StackPanel>
+              <TextBlock Classes="muted" Text="1–32 characters: letters, digits, space, dot, dash or underscore."/>
+            </StackPanel>
+
+            <!-- 3-6 Open Bitburner, Remote API, detect, environment -->
+            <StackPanel IsVisible="{Binding W2}" Spacing="12">
+              <TextBlock Classes="h1" Text="Connect the game's Remote API"/>
+              <TextBlock Classes="body" Text="1. Open Bitburner (Steam or the browser version)."/>
+              <TextBlock Classes="body" Text="2. In the game, open Options, then Remote API."/>
+              <TextBlock Classes="body" Text="3. Enter this hostname and port, then press Connect:"/>
+              <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto" Margin="16,0,0,0">
+                <TextBlock Text="Hostname" Classes="label" VerticalAlignment="Center" Margin="0,0,16,6"/>
+                <SelectableTextBlock Grid.Column="1" Classes="mono" Text="127.0.0.1" Margin="0,0,0,6"/>
+                <TextBlock Grid.Row="1" Text="Port" Classes="label" VerticalAlignment="Center" Margin="0,0,16,0"/>
+                <SelectableTextBlock Grid.Row="1" Grid.Column="1" Classes="mono" Text="{Binding RemoteApiPortText}"/>
+              </Grid>
+              <TextBlock Classes="muted" Text="Leave 'Use wss' off. The Remote API lets SynthNode copy and check script files. It cannot start scripts; you start the runtime yourself in a later step."/>
+              <Border Classes="panel">
+                <StackPanel Spacing="4">
+                  <TextBlock Text="{Binding RemoteApiText}" Foreground="{Binding RemoteApiBrush}" FontWeight="SemiBold"/>
+                  <TextBlock Classes="muted" Text="{Binding RemoteApiDetail}"/>
+                </StackPanel>
+              </Border>
+            </StackPanel>
+
+            <!-- 7-10 Inspect, offer, deploy, verify -->
+            <StackPanel IsVisible="{Binding W3}" Spacing="12">
+              <TextBlock Classes="h1" Text="Install the runtime"/>
+              <TextBlock Classes="body" Text="SynthNode checks the game's home server for an existing installation, then copies its scripts with the Remote API and verifies every file by SHA-256 and by the game's own RAM measurement. Your own scripts are not touched."/>
+              <Border Classes="panel">
+                <StackPanel Spacing="8">
+                  <TextBlock Text="{Binding InstallationText}" TextWrapping="Wrap"/>
+                  <TextBlock Classes="muted" Text="{Binding ConflictText}" IsVisible="{Binding HasConflicts}" Foreground="{StaticResource Warning}"/>
+                  <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Button Classes="accent" Content="{Binding DeployButtonText}" Command="{Binding DeployCommand}" IsEnabled="{Binding InstallNeeded}"/>
+                    <Button Content="Check again" Command="{Binding InspectCommand}"/>
+                  </StackPanel>
+                  <CheckBox Content="Replace SynthNode files that were changed in the game" IsChecked="{Binding ReplaceModified}" IsVisible="{Binding HasConflicts}"/>
+                  <CheckBox Content="Replace files at SynthNode paths that SynthNode did not create" IsChecked="{Binding ReplaceForeign}" IsVisible="{Binding HasConflicts}"/>
+                  <TextBlock Classes="muted" Text="{Binding DeploymentText}"/>
+                  <TextBlock Classes="muted" Text="{Binding KernelFitText}"/>
+                </StackPanel>
+              </Border>
+            </StackPanel>
+
+            <!-- 11-12 Start command and game identity -->
+            <StackPanel IsVisible="{Binding W4}" Spacing="12">
+              <TextBlock Classes="h1" Text="Start the runtime"/>
+              <TextBlock Classes="body" Text="In the game, open the Terminal on home and run this command:"/>
+              <Border Classes="panel"><SelectableTextBlock Classes="mono" FontSize="16" Text="{Binding StartCommand}"/></Border>
+              <TextBlock Classes="muted" Text="The first start creates the game's own installation ID, a game system ID and a new pairing key, and prints a pairing code in the Terminal. SynthNode does not change your autoexec settings."/>
+              <Border Classes="panel"><TextBlock Text="{Binding RuntimeWaitText}" TextWrapping="Wrap"/></Border>
+            </StackPanel>
+
+            <!-- 13-14 Pairing and authenticated communication -->
+            <StackPanel IsVisible="{Binding W5}" Spacing="12">
+              <TextBlock Classes="h1" Text="Pair with the game"/>
+              <TextBlock Classes="body" Text="Copy the pairing code that the runtime printed in the game's Terminal and paste it here. You only do this once per game; afterwards the runtime and SynthNode prove to each other that they hold the same key, without sending it."/>
+              <TextBlock Classes="muted" Text="{Binding PendingText}" IsVisible="{Binding PairingPending}"/>
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <TextBox Text="{Binding PairingCodeInput}" Width="520" Watermark="XXXX-XXXX-…" FontFamily="{StaticResource Mono}"/>
+                <Button Classes="accent" Content="Pair" Command="{Binding PairCommand}"/>
+              </StackPanel>
+              <TextBlock Classes="muted" Text="Lost the code? Run: run synthnode/kernel.js --show-code"/>
+              <Border Classes="panel"><TextBlock Text="{Binding RuntimeText}" Foreground="{Binding RuntimeBrush}" FontWeight="SemiBold"/></Border>
+            </StackPanel>
+
+            <!-- 15-16 Capabilities and ready -->
+            <StackPanel IsVisible="{Binding W6}" Spacing="12">
+              <TextBlock Classes="h1" Text="Discover what this game can do"/>
+              <TextBlock Classes="body" Text="{Binding DiscoveryText}"/>
+              <ItemsControl ItemsSource="{Binding Capabilities}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="vm:CapabilityRow">
+                    <Grid ColumnDefinitions="240,170,*" Margin="0,2">
+                      <TextBlock Text="{Binding Name}"/>
+                      <TextBlock Grid.Column="1" Text="{Binding Status}" Foreground="{Binding Brush}"/>
+                      <TextBlock Grid.Column="2" Classes="muted" Text="{Binding Detail}"/>
+                    </Grid>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+              <TextBlock Classes="muted" Text="When you continue, the dashboard opens. Automation stays stopped until you press Run."/>
+            </StackPanel>
+          </StackPanel>
+        </ScrollViewer>
+      </DockPanel>
+    </Grid>
+
+    <!-- ============================================================ shell -->
+    <DockPanel IsVisible="{Binding ShowShell}">
+      <!-- status bar -->
+      <Border DockPanel.Dock="Bottom" Background="{StaticResource Sidebar}" BorderBrush="{StaticResource Border}" BorderThickness="0,1,0,0" Padding="14,6">
+        <StackPanel Orientation="Horizontal" Spacing="22">
+          <TextBlock Classes="pill" Text="{Binding RemoteApiText}" Foreground="{Binding RemoteApiBrush}"/>
+          <TextBlock Classes="pill" Text="{Binding RuntimeText}" Foreground="{Binding RuntimeBrush}"/>
+          <TextBlock Classes="pill" Text="{Binding AutomationText}" Foreground="{Binding AutomationBrush}"/>
+          <TextBlock Classes="label" Text="{Binding LatencyText, StringFormat='latency {0}'}"/>
+          <TextBlock Classes="label" Text="{Binding TelemetryText}"/>
+        </StackPanel>
+      </Border>
+
+      <!-- sidebar -->
+      <Border DockPanel.Dock="Left" Width="{Binding SidebarWidth}" Background="{StaticResource Sidebar}" BorderBrush="{StaticResource Border}" BorderThickness="0,0,1,0" Padding="8,14">
+        <DockPanel>
+          <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="10" Margin="6,0,0,18">
+            <Button Command="{Binding ToggleSidebarCommand}" Padding="4" Background="Transparent" ToolTip.Tip="Collapse or expand the navigation">
+              <Image Source="avares://SynthNode/Assets/synthnode.png" Width="24" Height="24"/>
+            </Button>
+            <TextBlock Text="SynthNode" Classes="h2" VerticalAlignment="Center" IsVisible="{Binding SidebarExpanded}"/>
+          </StackPanel>
+          <StackPanel DockPanel.Dock="Bottom" IsVisible="{Binding SidebarExpanded}" Margin="8,0" Spacing="2">
+            <TextBlock Classes="label" Text="Desktop"/>
+            <TextBlock Classes="mono" FontSize="12" Text="{Binding DesktopId}"/>
+            <TextBlock Classes="label" Text="Game" Margin="0,6,0,0"/>
+            <TextBlock Classes="mono" FontSize="12" Text="{Binding GameId}"/>
+          </StackPanel>
+          <ListBox Classes="nav" ItemsSource="{Binding Pages}" SelectedItem="{Binding Page}"/>
+        </DockPanel>
+      </Border>
+
+      <!-- title bar -->
+      <Border DockPanel.Dock="Top" BorderBrush="{StaticResource Border}" BorderThickness="0,0,0,1" Padding="24,12">
+        <Grid ColumnDefinitions="*,Auto">
+          <StackPanel Orientation="Horizontal" Spacing="18" VerticalAlignment="Center">
+            <TextBlock Classes="h1" Text="{Binding Page}"/>
+            <TextBlock Classes="label" VerticalAlignment="Center" Text="{Binding BitNodeText}"/>
+          </StackPanel>
+          <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
+            <Button Classes="accent" Content="Run" Command="{Binding RunCommand}" IsEnabled="{Binding CanControl}" ToolTip.Tip="Start or resume automation"/>
+            <Button Content="Pause" Command="{Binding PauseCommand}" IsEnabled="{Binding CanControl}" ToolTip.Tip="Launch nothing new; running workers finish"/>
+            <Button Content="Stop" Command="{Binding StopCommand}" IsEnabled="{Binding CanControl}" ToolTip.Tip="Terminate all SynthNode workers now. Your own scripts are not touched."/>
+          </StackPanel>
+        </Grid>
+      </Border>
+
+      <ScrollViewer Padding="24,18">
+        <Grid>
+
+          <!-- ======================== Overview -->
+          <StackPanel IsVisible="{Binding IsOverview}" Spacing="16">
+            <UniformGrid Columns="4">
+              <Border Classes="panel" Margin="0,0,12,0">
+                <StackPanel Spacing="4">
+                  <TextBlock Classes="label" Text="MONEY"/>
+                  <TextBlock Classes="metric" Text="{Binding WealthValue}"/>
+                  <TextBlock Classes="label" Text="{Binding WealthFresh}" Foreground="{Binding WealthBrush}"/>
+                </StackPanel>
+              </Border>
+              <Border Classes="panel" Margin="0,0,12,0">
+                <StackPanel Spacing="4">
+                  <TextBlock Classes="label" Text="HACKING INCOME"/>
+                  <TextBlock Classes="metric" Text="{Binding IncomeValue}" Foreground="{StaticResource Gain}"/>
+                  <TextBlock Classes="label" Text="{Binding IncomeNote}" TextWrapping="Wrap"/>
+                </StackPanel>
+              </Border>
+              <Border Classes="panel" Margin="0,0,12,0">
+                <StackPanel Spacing="4">
+                  <TextBlock Classes="label" Text="HACKING LEVEL"/>
+                  <TextBlock Classes="metric" Text="{Binding HackingValue}"/>
+                  <TextBlock Classes="label" Text="{Binding HackingFresh}" Foreground="{Binding WealthBrush}"/>
+                </StackPanel>
+              </Border>
+              <Border Classes="panel">
+                <StackPanel Spacing="4">
+                  <TextBlock Classes="label" Text="FREE RAM"/>
+                  <TextBlock Classes="metric" Text="{Binding RamValue}"/>
+                  <TextBlock Classes="label" Text="{Binding RamNote}" TextWrapping="Wrap"/>
+                </StackPanel>
+              </Border>
+            </UniformGrid>
+
+            <Grid ColumnDefinitions="3*,2*">
+              <StackPanel Spacing="16" Margin="0,0,16,0">
+                <Border Classes="panel">
+                  <StackPanel Spacing="8">
+                    <TextBlock Classes="h3" Text="STRATEGY"/>
+                    <TextBlock Text="{Binding StrategyObjective}" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                    <TextBlock Text="{Binding StrategyNext}" TextWrapping="Wrap" Foreground="{StaticResource Accent}"/>
+                    <TextBlock Classes="muted" Text="{Binding StrategyReason}"/>
+                    <TextBlock Classes="muted" Text="{Binding StrategyConstraints}"/>
+                    <TextBlock Classes="muted" Text="{Binding PhaseDetail}"/>
+                  </StackPanel>
+                </Border>
+                <Border Classes="panel">
+                  <StackPanel Spacing="8">
+                    <TextBlock Classes="h3" Text="RAM"/>
+                    <TextBlock Text="{Binding RamTotalText}"/>
+                    <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto" >
+                      <ProgressBar Grid.Row="0" Width="220" Height="8" Minimum="0" Maximum="1" Value="{Binding SynthShare}" Foreground="{StaticResource Accent}" Margin="0,4,12,4"/>
+                      <TextBlock Grid.Row="0" Grid.Column="1" Classes="label" Text="{Binding SynthRamText}"/>
+                      <ProgressBar Grid.Row="1" Width="220" Height="8" Minimum="0" Maximum="1" Value="{Binding UnrelatedShare}" Foreground="{StaticResource Suspended}" Margin="0,4,12,4"/>
+                      <TextBlock Grid.Row="1" Grid.Column="1" Classes="label" Text="{Binding UnrelatedRamText}"/>
+                      <ProgressBar Grid.Row="2" Width="220" Height="8" Minimum="0" Maximum="1" Value="{Binding FreeShare}" Foreground="{StaticResource Inactive}" Margin="0,4,12,4"/>
+                      <TextBlock Grid.Row="2" Grid.Column="1" Classes="label" Text="{Binding FreeRamText}"/>
+                    </Grid>
+                    <TextBlock Classes="label" Text="{Binding WorkersText}"/>
+                  </StackPanel>
+                </Border>
+              </StackPanel>
+              <StackPanel Grid.Column="1" Spacing="16">
+                <Border Classes="panel">
+                  <StackPanel Spacing="6">
+                    <TextBlock Classes="h3" Text="CONNECTION"/>
+                    <TextBlock Text="{Binding RuntimeText}" Foreground="{Binding RuntimeBrush}" FontWeight="SemiBold"/>
+                    <TextBlock Classes="muted" Text="{Binding RuntimeDetail}"/>
+                    <TextBlock Classes="label" Text="{Binding UptimeValue, StringFormat='session uptime {0}'}"/>
+                    <TextBlock Text="{Binding AutomationText}" Foreground="{Binding AutomationBrush}" FontWeight="SemiBold" Margin="0,6,0,0"/>
+                  </StackPanel>
+                </Border>
+                <Border Classes="panel">
+                  <StackPanel Spacing="6">
+                    <TextBlock Classes="h3" Text="RECENT ACTIVITY"/>
+                    <ItemsControl ItemsSource="{Binding RecentActivity}">
+                      <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:ActivityRow">
+                          <Grid ColumnDefinitions="64,*" Margin="0,3">
+                            <TextBlock Classes="td" Text="{Binding Time}" Foreground="{StaticResource Muted}"/>
+                            <TextBlock Grid.Column="1" Text="{Binding Message}" TextWrapping="Wrap" Foreground="{Binding Brush}" FontSize="12"/>
+                          </Grid>
+                        </DataTemplate>
+                      </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                  </StackPanel>
+                </Border>
+              </StackPanel>
+            </Grid>
+          </StackPanel>
+
+          <!-- ======================== Connections -->
+          <StackPanel IsVisible="{Binding IsConnections}" Spacing="16" MaxWidth="980" HorizontalAlignment="Left">
+            <Border Classes="panel">
+              <StackPanel Spacing="8">
+                <TextBlock Classes="h3" Text="BITBURNER REMOTE API (FILE DEPLOYMENT)"/>
+                <TextBlock Text="{Binding RemoteApiText}" Foreground="{Binding RemoteApiBrush}" FontWeight="SemiBold"/>
+                <TextBlock Classes="muted" Text="{Binding RemoteApiDetail}"/>
+                <StackPanel Orientation="Horizontal" Spacing="6">
+                  <TextBlock Classes="label" Text="In the game: Options → Remote API → hostname" VerticalAlignment="Center"/>
+                  <SelectableTextBlock Classes="mono" Text="127.0.0.1"/>
+                  <TextBlock Classes="label" Text="port" VerticalAlignment="Center"/>
+                  <SelectableTextBlock Classes="mono" Text="{Binding RemoteApiPortText}"/>
+                </StackPanel>
+              </StackPanel>
+            </Border>
+            <Border Classes="panel">
+              <StackPanel Spacing="8">
+                <TextBlock Classes="h3" Text="RUNTIME INSTALLATION"/>
+                <TextBlock Text="{Binding InstallationText}" TextWrapping="Wrap"/>
+                <TextBlock Classes="muted" Text="{Binding ConflictText}" IsVisible="{Binding HasConflicts}" Foreground="{StaticResource Warning}"/>
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <Button Classes="accent" Content="{Binding DeployButtonText}" Command="{Binding DeployCommand}"/>
+                  <Button Content="Check installation" Command="{Binding InspectCommand}"/>
+                  <Button Content="Remove runtime files" Command="{Binding RemoveCommand}" ToolTip.Tip="Removes only files that SynthNode installed and that are unchanged. Keeps the pairing key."/>
+                </StackPanel>
+                <CheckBox Content="Replace SynthNode files that were changed in the game" IsChecked="{Binding ReplaceModified}"/>
+                <CheckBox Content="Replace files at SynthNode paths that SynthNode did not create" IsChecked="{Binding ReplaceForeign}"/>
+                <TextBlock Classes="muted" Text="{Binding DeploymentText}"/>
+                <TextBlock Classes="label" Text="Start command (game Terminal, on home):"/>
+                <SelectableTextBlock Classes="mono" Text="{Binding StartCommand}"/>
+                <TextBlock Classes="h3" Text="GAME-MEASURED RAM" Margin="0,8,0,0"/>
+                <TextBlock Classes="muted" Text="{Binding KernelFitText}"/>
+                <ItemsControl ItemsSource="{Binding RamRows}">
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:RamRow">
+                      <Grid ColumnDefinitions="260,90,90,*" Margin="0,1">
+                        <TextBlock Classes="td" Text="{Binding Path}"/>
+                        <TextBlock Grid.Column="1" Classes="td" Text="{Binding Measured}"/>
+                        <TextBlock Grid.Column="2" Classes="td" Text="{Binding Expected}" Foreground="{StaticResource Muted}"/>
+                        <TextBlock Grid.Column="3" Classes="td" Text="{Binding Status}" Foreground="{Binding Brush}"/>
+                      </Grid>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </StackPanel>
+            </Border>
+            <Border Classes="panel">
+              <StackPanel Spacing="8">
+                <TextBlock Classes="h3" Text="RUNTIME CONNECTION AND PAIRING"/>
+                <TextBlock Text="{Binding RuntimeText}" Foreground="{Binding RuntimeBrush}" FontWeight="SemiBold"/>
+                <TextBlock Classes="muted" Text="{Binding RuntimeDetail}"/>
+                <TextBlock Text="{Binding PairingText}" TextWrapping="Wrap"/>
+                <TextBlock Text="{Binding PendingText}" IsVisible="{Binding PairingPending}" Foreground="{StaticResource Warning}"/>
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <TextBox Text="{Binding PairingCodeInput}" Width="520" Watermark="Pairing code from the game Terminal" FontFamily="{StaticResource Mono}"/>
+                  <Button Classes="accent" Content="Pair" Command="{Binding PairCommand}"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <Button Content="Revoke pairing" Command="{Binding RevokeCommand}" ToolTip.Tip="This desktop stops trusting the current game key. The runtime must be paired again."/>
+                </StackPanel>
+                <TextBlock Classes="muted" Text="To replace the game key: run synthnode/kernel.js --new-key in the game, then enter the new code here."/>
+                <TextBlock Classes="muted" Text="{Binding ShutdownText}"/>
+              </StackPanel>
+            </Border>
+            <Border Classes="panel">
+              <StackPanel Spacing="8">
+                <TextBlock Classes="h3" Text="IDENTITY"/>
+                <Grid ColumnDefinitions="200,*" RowDefinitions="Auto,Auto,Auto,Auto">
+                  <TextBlock Classes="label" Text="Desktop system ID"/>
+                  <SelectableTextBlock Grid.Column="1" Classes="mono" Text="{Binding DesktopId}"/>
+                  <TextBlock Grid.Row="1" Classes="label" Text="Desktop installation ID"/>
+                  <SelectableTextBlock Grid.Row="1" Grid.Column="1" Classes="mono" Text="{Binding DesktopInstallText}"/>
+                  <TextBlock Grid.Row="2" Classes="label" Text="Game system ID"/>
+                  <SelectableTextBlock Grid.Row="2" Grid.Column="1" Classes="mono" Text="{Binding GameId}"/>
+                  <TextBlock Grid.Row="3" Classes="label" Text="Game installation ID"/>
+                  <SelectableTextBlock Grid.Row="3" Grid.Column="1" Classes="mono" Text="{Binding GameInstallText}"/>
+                </Grid>
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <TextBox Text="{Binding DesktopIdInput}" Width="240"/>
+                  <Button Content="Rename desktop" Command="{Binding SaveDesktopIdCommand}"/>
+                  <Button Content="Generate" Command="{Binding GenerateDesktopIdCommand}"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <TextBox Text="{Binding GameIdInput}" Width="240" Watermark="New game system ID"/>
+                  <Button Content="Rename game" Command="{Binding SaveGameIdCommand}"/>
+                </StackPanel>
+                <TextBlock Classes="muted" Text="System IDs are display names. Renaming does not affect pairing. Installation IDs identify each installation; two games with the same display name are still told apart."/>
+              </StackPanel>
+            </Border>
+            <TextBlock Classes="muted" Text="{Binding Feedback}"/>
+          </StackPanel>
+
+          <!-- ======================== Network -->
+          <StackPanel IsVisible="{Binding IsNetwork}" Spacing="12">
+            <TextBlock Classes="muted" Text="{Binding NetworkSummary}"/>
+            <Border Classes="panel">
+              <StackPanel>
+                <Grid ColumnDefinitions="170,60,80,80,80,90,110,80,60,50,*" Margin="0,0,0,6">
+                  <TextBlock Classes="th" Text="Host"/>
+                  <TextBlock Grid.Column="1" Classes="th" Text="Root"/>
+                  <TextBlock Grid.Column="2" Classes="th" Text="RAM"/>
+                  <TextBlock Grid.Column="3" Classes="th" Text="Used"/>
+                  <TextBlock Grid.Column="4" Classes="th" Text="Free"/>
+                  <TextBlock Grid.Column="5" Classes="th" Text="Other"/>
+                  <TextBlock Grid.Column="6" Classes="th" Text="Money"/>
+                  <TextBlock Grid.Column="7" Classes="th" Text="Security"/>
+                  <TextBlock Grid.Column="8" Classes="th" Text="Level"/>
+                  <TextBlock Grid.Column="9" Classes="th" Text="Ports"/>
+                  <TextBlock Grid.Column="10" Classes="th" Text="State"/>
+                </Grid>
+                <ItemsControl ItemsSource="{Binding Hosts}">
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:HostRow">
+                      <Grid ColumnDefinitions="170,60,80,80,80,90,110,80,60,50,*" Margin="0,2">
+                        <TextBlock Classes="td" Text="{Binding Host}"/>
+                        <TextBlock Grid.Column="1" Classes="td" Text="{Binding Root}"/>
+                        <TextBlock Grid.Column="2" Classes="td" Text="{Binding Ram}"/>
+                        <TextBlock Grid.Column="3" Classes="td" Text="{Binding Used}"/>
+                        <TextBlock Grid.Column="4" Classes="td" Text="{Binding Free}"/>
+                        <TextBlock Grid.Column="5" Classes="td" Text="{Binding Unrelated}"/>
+                        <TextBlock Grid.Column="6" Classes="td" Text="{Binding Money}"/>
+                        <TextBlock Grid.Column="7" Classes="td" Text="{Binding Security}"/>
+                        <TextBlock Grid.Column="8" Classes="td" Text="{Binding Level}"/>
+                        <TextBlock Grid.Column="9" Classes="td" Text="{Binding Ports}"/>
+                        <TextBlock Grid.Column="10" Classes="td" Text="{Binding State}" Foreground="{Binding StateBrush}" TextWrapping="Wrap"/>
+                      </Grid>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </StackPanel>
+            </Border>
+          </StackPanel>
+
+          <!-- ======================== Resources -->
+          <StackPanel IsVisible="{Binding IsResources}" Spacing="16">
+            <Border Classes="panel">
+              <StackPanel Spacing="8">
+                <TextBlock Classes="h3" Text="RAM ACROSS ROOTED HOSTS"/>
+                <TextBlock Text="{Binding RamTotalText}"/>
+                <TextBlock Classes="label" Text="{Binding SynthRamText}"/>
+                <TextBlock Classes="label" Text="{Binding UnrelatedRamText}"/>
+                <TextBlock Classes="label" Text="{Binding FreeRamText}"/>
+                <TextBlock Classes="label" Text="{Binding WorkersText}"/>
+                <TextBlock Classes="muted" Text="Other scripts are never stopped or moved. SynthNode only uses RAM that is free after them, and keeps the home headroom free for you (Settings)."/>
+              </StackPanel>
+            </Border>
+            <Border Classes="panel">
+              <StackPanel>
+                <TextBlock Classes="h3" Text="SYNTHNODE JOBS" Margin="0,0,0,8"/>
+                <Grid ColumnDefinitions="140,170,80,170,*" Margin="0,0,0,6">
+                  <TextBlock Classes="th" Text="Script"/>
+                  <TextBlock Grid.Column="1" Classes="th" Text="Host"/>
+                  <TextBlock Grid.Column="2" Classes="th" Text="Threads"/>
+                  <TextBlock Grid.Column="3" Classes="th" Text="Target"/>
+                  <TextBlock Grid.Column="4" Classes="th" Text="Running for"/>
+                </Grid>
+                <ItemsControl ItemsSource="{Binding Jobs}">
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:JobRow">
+                      <Grid ColumnDefinitions="140,170,80,170,*" Margin="0,2">
+                        <TextBlock Classes="td" Text="{Binding Script}"/>
+                        <TextBlock Grid.Column="1" Classes="td" Text="{Binding Host}"/>
+                        <TextBlock Grid.Column="2" Classes="td" Text="{Binding Threads}"/>
+                        <TextBlock Grid.Column="3" Classes="td" Text="{Binding Target}"/>
+                        <TextBlock Grid.Column="4" Classes="td" Text="{Binding Age}"/>
+                      </Grid>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </StackPanel>
+            </Border>
+          </StackPanel>
+
+          <!-- ======================== Automation -->
+          <StackPanel IsVisible="{Binding IsAutomation}" Spacing="16" MaxWidth="980" HorizontalAlignment="Left">
+            <Border Classes="panel">
+              <StackPanel Spacing="8">
+                <TextBlock Classes="h3" Text="BASIC HACKING"/>
+                <TextBlock Text="{Binding AutomationText}" Foreground="{Binding AutomationBrush}" FontWeight="SemiBold"/>
+                <TextBlock Classes="muted" Text="{Binding PhaseDetail}"/>
+                <TextBlock Text="{Binding StrategyObjective}" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                <TextBlock Text="{Binding StrategyNext}" Foreground="{StaticResource Accent}" TextWrapping="Wrap"/>
+                <TextBlock Classes="muted" Text="{Binding StrategyReason}"/>
+                <TextBlock Classes="muted" Text="{Binding StrategyConstraints}"/>
+                <TextBlock Classes="muted" Text="SynthNode roots servers you can open with programs you own, copies its small worker scripts to them, then weakens, grows and hacks the most profitable target it can. Each worker does one operation and exits. Run starts, Pause stops new launches, Stop ends all SynthNode workers."/>
+              </StackPanel>
+            </Border>
+            <Border Classes="panel">
+              <StackPanel Spacing="4">
+                <TextBlock Classes="h3" Text="CAPABILITIES" Margin="0,0,0,6"/>
+                <ItemsControl ItemsSource="{Binding Capabilities}">
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:CapabilityRow">
+                      <Grid ColumnDefinitions="240,110,170,*" Margin="0,2">
+                        <TextBlock Text="{Binding Name}"/>
+                        <TextBlock Grid.Column="1" Classes="label" Text="{Binding Category}"/>
+                        <TextBlock Grid.Column="2" Text="{Binding Status}" Foreground="{Binding Brush}"/>
+                        <TextBlock Grid.Column="3" Classes="muted" Text="{Binding Detail}"/>
+                      </Grid>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </StackPanel>
+            </Border>
+          </StackPanel>
+
+          <!-- ======================== Activity -->
+          <Border IsVisible="{Binding IsActivity}" Classes="panel">
+            <ItemsControl ItemsSource="{Binding AllActivity}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:ActivityRow">
+                  <Grid ColumnDefinitions="80,80,110,*" Margin="0,2">
+                    <TextBlock Classes="td" Text="{Binding Time}" Foreground="{StaticResource Muted}"/>
+                    <TextBlock Grid.Column="1" Classes="td" Text="{Binding Severity}" Foreground="{Binding Brush}"/>
+                    <TextBlock Grid.Column="2" Classes="td" Text="{Binding Category}"/>
+                    <SelectableTextBlock Grid.Column="3" Text="{Binding Message}" TextWrapping="Wrap" FontSize="12"/>
+                  </Grid>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </Border>
+
+          <!-- ======================== Settings -->
+          <StackPanel IsVisible="{Binding IsSettings}" Spacing="16" MaxWidth="820" HorizontalAlignment="Left">
+            <Border Classes="panel">
+              <StackPanel Spacing="10">
+                <TextBlock Classes="h3" Text="AUTOMATION"/>
+                <CheckBox Content="Resume automation after a reconnect (only after the game state is reconciled)" IsChecked="{Binding ResumeInput}"/>
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <TextBlock Text="Home RAM to keep free for you (GB)" VerticalAlignment="Center"/>
+                  <TextBox Text="{Binding HeadroomInput}" Width="80"/>
+                  <Button Content="Save" Command="{Binding SaveHeadroomCommand}"/>
+                </StackPanel>
+              </StackPanel>
+            </Border>
+            <Border Classes="panel">
+              <StackPanel Spacing="10">
+                <TextBlock Classes="h3" Text="IN-GAME PANEL"/>
+                <CheckBox Content="Show the SynthNode status panel in the game (1.60 GB on home)" IsChecked="{Binding PanelEnabledInput}"/>
+                <TextBlock Classes="muted" Text="The panel is read-only. Closing it in the game never affects automation."/>
+              </StackPanel>
+            </Border>
+            <Border Classes="panel">
+              <StackPanel Spacing="10">
+                <TextBlock Classes="h3" Text="SETUP"/>
+                <Button Content="Run setup again" Command="{Binding ReopenOnboardingCommand}"/>
+              </StackPanel>
+            </Border>
+            <TextBlock Classes="muted" Text="{Binding Feedback}"/>
+          </StackPanel>
+        </Grid>
+      </ScrollViewer>
+    </DockPanel>
+  </Grid>
+</Window>

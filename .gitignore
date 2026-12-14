@@ -35,3 +35,5 @@ Thumbs.db
 # Prototype run artefacts
 prototype-report.json
 live-evidence/
+# Local build outputs (installer, publish folders)
+artifacts/

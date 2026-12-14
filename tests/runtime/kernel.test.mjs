@@ -399,3 +399,31 @@ test("missing configuration produces a clear error and no socket", async () => {
 test("flags", () => {
   assert.deepEqual(parseFlags(["--new-key", "--system-id", "Alpha"]), { newKey: true, showCode: false, systemId: "Alpha" });
 });
+
+test("--new-key rotates the credential, prints the new code and exits without connecting", async () => {
+  const ns = new FakeNS();
+  ns.files.set(CONFIG_FILE, JSON.stringify(CONFIG));
+  const first = await loadCredential(ns, false);
+  ns.args = ["--new-key"];
+  let opened = 0;
+  class CountingSocket extends FakeSocket { constructor(...a) { super(...a); opened++; } }
+  await kernelMain(ns, { WebSocket: CountingSocket });
+  const doc = JSON.parse(ns.files.get(CREDENTIAL_FILE));
+  assert.notEqual(doc.keyId, first.keyId);
+  assert.ok(ns.tlogs.join("\n").includes(C.pairingCode(C.b64ToBytes(doc.key))));
+  assert.match(ns.tlogs.join("\n"), /run synthnode\/kernel\.js/);
+  assert.equal(opened, 0);
+});
+
+test("a killed kernel marks its status as ended so a restart is not refused", async () => {
+  const { ns, kernel } = await boot();
+  await waitFor(() => ns.handle(CONFIG.statusPort).peek()?.sn === 1, 2000, "status");
+  ns.runExitHandlers();
+  kernel.state.stopReason = "killed";
+  assert.equal(ns.handle(CONFIG.statusPort).peek().ended, true);
+  const before = ns.tlogs.length;
+  ns.args = ["--new-key"]; // a one-shot that still goes through the single-instance check
+  await kernelMain(ns, { WebSocket: FakeSocket });
+  assert.doesNotMatch(ns.tlogs.slice(before).join("\n"), /already running/);
+  assert.match(ns.tlogs.slice(before).join("\n"), /new pairing key was generated/);
+});

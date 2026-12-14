@@ -42,9 +42,14 @@ public sealed record NetworkSnapshot(double At, IReadOnlyList<HostInfo> Hosts)
 
 public sealed record PlayerState(double Money, int Hacking, string City);
 
-public sealed record ResetState(int CurrentNode, double LastAugReset, double LastNodeReset, IReadOnlyDictionary<int, int> SourceFiles);
+public sealed record ResetState(int CurrentNode, double LastAugReset, double LastNodeReset, IReadOnlyDictionary<int, int> SourceFiles)
+{
+    /// <summary>Placeholder until the reset probe has reported (CurrentNode 0 = unknown).</summary>
+    public static readonly ResetState Unknown = new(0, 0, 0, new Dictionary<int, int>());
+    public bool IsKnown => CurrentNode > 0;
+}
 
-/// <summary>Result of the state probe (player, reset information and owned programs).</summary>
+/// <summary>Player state and owned programs (state probe) combined with reset information (reset probe).</summary>
 public sealed record GameState(double At, PlayerState Player, ResetState Reset, IReadOnlySet<string> Programs);
 
 /// <summary>Result of the target analysis probe (the game's own hackAnalyze / growthAnalyze).</summary>
@@ -68,6 +73,7 @@ public static class Scripts
     public const string Root = "a.root";
     public const string NetworkProbe = "p.network";
     public const string StateProbe = "p.state";
+    public const string ResetProbe = "p.reset";
     public const string TargetProbe = "p.target";
 
     public static readonly IReadOnlyDictionary<string, string> Files = new Dictionary<string, string>
@@ -78,9 +84,10 @@ public static class Scripts
         [Root] = "synthnode/a-root.js",
         [NetworkProbe] = "synthnode/p-network.js",
         [StateProbe] = "synthnode/p-state.js",
+        [ResetProbe] = "synthnode/p-reset.js",
         [TargetProbe] = "synthnode/p-target.js",
     };
 
     public static bool IsWorker(string id) => id is Hack or Grow or Weaken;
-    public static bool IsProbe(string id) => id is NetworkProbe or StateProbe or TargetProbe;
+    public static bool IsProbe(string id) => id is NetworkProbe or StateProbe or ResetProbe or TargetProbe;
 }

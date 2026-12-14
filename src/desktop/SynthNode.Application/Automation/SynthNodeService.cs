@@ -64,7 +64,9 @@ public sealed class SynthNodeService : IAsyncDisposable
     private DeploymentResult? _lastDeployment;
     private IReadOnlyList<RamMeasurement> _ram = [];
     private DateTimeOffset _nextNetworkProbe, _nextStateProbe, _nextPlan, _nextStat;
-    private string? _networkProbeJob, _stateProbeJob, _targetProbeJob, _rootJob;
+    private string? _networkProbeJob, _stateProbeJob, _resetProbeJob, _targetProbeJob, _rootJob;
+    private ResetState _reset = ResetState.Unknown;
+    private DateTimeOffset _nextResetProbe;
     private bool _deploying;
     private double _hackedTotal;
     private AppSnapshot _snapshot;
@@ -83,6 +85,7 @@ public sealed class SynthNodeService : IAsyncDisposable
         Deployment = new DeploymentService(RemoteApi, Catalog, Db, ConfigJson);
         foreach (var f in Catalog.Files.Where(f => f.ScriptId is not null && f.ExpectedRam is not null)) _scriptRam[f.ScriptId!] = f.ExpectedRam!.Value;
         _ledger.IsDeployed = h => h == "home" || _hostDeploy.GetValueOrDefault(h) == "deployed";
+        _ledger.FileRam = Catalog.Files.Where(f => f.ExpectedRam is not null).ToDictionary(f => f.Path, f => f.ExpectedRam!.Value, StringComparer.Ordinal);
         Intent = Enum.TryParse<AutomationIntent>(Db.GetSetting("automation.intent"), out var i) ? i : AutomationIntent.Stopped;
         foreach (var a in Db.RecentActivity(200).Reverse()) _activity.Add(new ActivityEntry(a.At, a.Severity, a.Category, a.Message));
 
@@ -260,7 +263,7 @@ public sealed class SynthNodeService : IAsyncDisposable
             RemoteApiPort = _options.Endpoints.RemoteApiPort,
             RuntimePort = _options.Endpoints.RuntimePort,
             RuntimeState = _session?.IsAuthenticated == true ? RuntimeLinkState.Authenticated : pending is not null ? RuntimeLinkState.WaitingForPairing : _runtimeState,
-            Runtime = _session?.IsAuthenticated == true ? _runtime with { LatencyMs = _session.LatencyMs } : null,
+            Runtime = _session?.IsAuthenticated == true && _runtime is not null ? _runtime with { LatencyMs = _session.LatencyMs } : null,
             LastRuntime = _lastRuntime,
             RuntimeStateDetail = _runtimeDetail,
             PendingPairing = pending,
@@ -329,6 +332,12 @@ public sealed class SynthNodeService : IAsyncDisposable
         {
             var id = Catalog.Find(m.Path)?.ScriptId;
             if (id is not null) _scriptRam[id] = m.Measured;
+        }
+        if (r.Ram.Count > 0)
+        {
+            var fileRam = new Dictionary<string, double>(_ledger.FileRam, StringComparer.Ordinal);
+            foreach (var m in r.Ram) fileRam[m.Path] = m.Measured;
+            _ledger.FileRam = fileRam;
         }
         Log(r.Success ? "info" : "error", "deployment", r.Summary);
         foreach (var m in r.Ram.Where(m => !m.Matches))
@@ -416,7 +425,7 @@ public sealed class SynthNodeService : IAsyncDisposable
         _jobs.Clear();
         _ledger.ReleaseAll();
         _hostDeploy.Clear();
-        _networkProbeJob = _stateProbeJob = _targetProbeJob = _rootJob = null;
+        _networkProbeJob = _stateProbeJob = _resetProbeJob = _targetProbeJob = _rootJob = null;
         _runtime = new RuntimeView(rt.GameInstallId, Validate.Display(rt.SystemId, 32), rt.InstanceId, Validate.Display(rt.Version, 16),
             Validate.Display(h.Game?.Version, 16), Validate.Display(h.Game?.Platform, 16), OriginPolicy.DescribeEnvironment(s.Origin),
             s.AuthenticatedAt ?? DateTimeOffset.UtcNow, null, null, h.KeyId!);
@@ -454,7 +463,7 @@ public sealed class SynthNodeService : IAsyncDisposable
         _jobs.Clear();
         _ledger.ReleaseAll();
         _allocationByStep.Clear();
-        _networkProbeJob = _stateProbeJob = _targetProbeJob = _rootJob = null;
+        _networkProbeJob = _stateProbeJob = _resetProbeJob = _targetProbeJob = _rootJob = null;
         Log("warning", "connection", $"Runtime connection lost ({why}). Pending plans were invalidated.");
         return Task.CompletedTask;
     }
@@ -480,6 +489,9 @@ public sealed class SynthNodeService : IAsyncDisposable
             // 2. Fresh observations.
             var state = await ProbeAndWaitAsync(s, Scripts.StateProbe, TimeSpan.FromSeconds(20)).ConfigureAwait(false);
             if (state is not null) ApplyState(state.Value);
+            var reset = await ProbeAndWaitAsync(s, Scripts.ResetProbe, TimeSpan.FromSeconds(20)).ConfigureAwait(false);
+            if (reset is not null) ApplyReset(reset.Value);
+            else _nextResetProbe = DateTimeOffset.UtcNow.AddSeconds(10);
             var net = await ProbeAndWaitAsync(s, Scripts.NetworkProbe, TimeSpan.FromSeconds(20)).ConfigureAwait(false);
             if (net is not null) ApplyNetwork(net.Value);
             if (_network is null || _game is null)
@@ -544,7 +556,7 @@ public sealed class SynthNodeService : IAsyncDisposable
             default:
                 foreach (var j in _jobs.Keys.ToList()) { _ledger.Release(j); }
                 _jobs.Clear();
-                _networkProbeJob = _stateProbeJob = _targetProbeJob = _rootJob = null;
+                _networkProbeJob = _stateProbeJob = _resetProbeJob = _targetProbeJob = _rootJob = null;
                 _phase = AutomationPhase.Stopped;
                 _phaseDetail = $"Stopped: the runtime terminated {killed} SynthNode job(s). Unrelated scripts were not touched.";
                 break;
@@ -552,17 +564,39 @@ public sealed class SynthNodeService : IAsyncDisposable
         Log("info", "automation", _phaseDetail);
     }
 
-    private async Task SetPanelAsync(bool show)
+    private async Task SetPanelAsync(bool show, bool quiet = false)
     {
         var s = _session;
         if (s is null) return;
+        _nextPanelCheck = DateTimeOffset.UtcNow + PanelRetryInterval;
         var id = s.NewId("panel");
         try
         {
             var r = await s.SendCommandAsync(id, new PanelMessage(id, show)).ConfigureAwait(false);
-            Log(r.Status == "ok" ? "info" : "warning", "panel", r.Status == "ok" ? (show ? "In-game status panel started." : "In-game status panel closed.") : $"In-game panel: {r.Error?.Message}");
+            _panelStartFailed = show && r.Status != "ok";
+            if (r.Status == "ok" || !quiet)
+                Log(r.Status == "ok" ? "info" : "warning", "panel", r.Status == "ok" ? (show ? "In-game status panel started." : "In-game status panel closed.") : $"In-game panel: {r.Error?.Message}; SynthNode retries when home has room.");
         }
         catch (Exception e) when (e is IOException or TimeoutException) { }
+    }
+
+    private static readonly TimeSpan PanelRetryInterval = TimeSpan.FromSeconds(30);
+    private DateTimeOffset _nextPanelCheck;
+
+    private bool _panelStartFailed;
+
+    /// <summary>
+    /// The panel is enabled, its last start was refused (usually not enough free RAM on home), and the
+    /// latest network snapshot still shows it is not running. A panel the player closed on purpose is not
+    /// restarted; it comes back on the next runtime start or when the setting is switched on again.
+    /// </summary>
+    private bool PanelMissing(DateTimeOffset now)
+    {
+        if (!PanelEnabled || !_panelStartFailed || now < _nextPanelCheck || _network is null) return false;
+        var snap = _network.Value;
+        if (snap.At < (_nextPanelCheck - PanelRetryInterval).ToUnixTimeMilliseconds()) return false;
+        var home = snap.Find("home");
+        return home is not null && !home.Processes.Any(p => p.IsPanel);
     }
 
     // ===================================================================== probes and plans
@@ -589,19 +623,26 @@ public sealed class SynthNodeService : IAsyncDisposable
         return tcs.Task.IsCompletedSuccessfully ? tcs.Task.Result : null;
     }
 
-    private string ProbeHost(double ram)
-    {
-        if (_network is null) return "home";
-        var caps = _ledger.AllCapacities(_runtime?.KernelRam ?? 0);
-        var remote = caps.Where(c => c.Host != "home" && c.Eligibility == HostEligibility.Eligible && c.Free >= ram)
-            .OrderByDescending(c => c.Free).ThenBy(c => c.Host, StringComparer.Ordinal).FirstOrDefault();
-        return remote?.Host ?? "home";
-    }
+    private string? ProbeHost(double ram) =>
+        _network is null ? "home" : Allocator.ProbeHost(_ledger.AllCapacities(_runtime?.KernelRam ?? 0), ram);
+
+    private DateTimeOffset _probeWaitLoggedAt;
 
     private async Task<string?> LaunchProbeAsync(RuntimeSession s, string script, string? target = null, IReadOnlyList<string>? hosts = null)
     {
         var ram = _scriptRam.GetValueOrDefault(script, 3.8);
         var host = ProbeHost(ram);
+        if (host is null)
+        {
+            // Nothing fits right now (probes already running, or the player is using the RAM). Retry on
+            // a later tick; never queue launches. Logged at most once a minute.
+            if (DateTimeOffset.UtcNow - _probeWaitLoggedAt > TimeSpan.FromMinutes(1))
+            {
+                _probeWaitLoggedAt = DateTimeOffset.UtcNow;
+                Log("info", "probe", $"{script} is waiting for {ram:0.##} GB of free RAM.");
+            }
+            return null;
+        }
         var step = new PlanStep("s1", script, host, 1, target, hosts, 0, 60000);
         var r = await SendPlanAsync(s, [step], ram, "probe").ConfigureAwait(false);
         var first = r.FirstOrDefault();
@@ -665,6 +706,7 @@ public sealed class SynthNodeService : IAsyncDisposable
         if (_probeWaiters.TryGetValue(j.JobId, out var waiter)) waiter.TrySetResult(j.Ok ? j.Data : null);
         if (j.JobId == _networkProbeJob) _networkProbeJob = null;
         if (j.JobId == _stateProbeJob) _stateProbeJob = null;
+        if (j.JobId == _resetProbeJob) _resetProbeJob = null;
         if (j.JobId == _targetProbeJob) _targetProbeJob = null;
         if (j.JobId == _rootJob) _rootJob = null;
         if (j.Kind == "lost")
@@ -687,6 +729,9 @@ public sealed class SynthNodeService : IAsyncDisposable
                     break;
                 case Scripts.StateProbe when !_probeWaiters.ContainsKey(j.JobId):
                     ApplyState(data);
+                    break;
+                case Scripts.ResetProbe when !_probeWaiters.ContainsKey(j.JobId):
+                    ApplyReset(data);
                     break;
                 case Scripts.TargetProbe:
                     var a = new TargetAnalysis(data.GetProperty("at").GetDouble(), data.GetProperty("target").GetString()!,
@@ -739,32 +784,38 @@ public sealed class SynthNodeService : IAsyncDisposable
     private void ApplyState(JsonElement data)
     {
         var p = data.GetProperty("player");
-        var r = data.GetProperty("reset");
-        var sfs = new Dictionary<int, int>();
-        foreach (var kv in r.GetProperty("ownedSF").EnumerateObject())
-            if (int.TryParse(kv.Name, NumberStyles.Integer, CultureInfo.InvariantCulture, out var n)) sfs[n] = kv.Value.GetInt32();
         var game = new GameState(data.GetProperty("at").GetDouble(),
             new PlayerState(p.GetProperty("money").GetDouble(), p.GetProperty("hacking").GetInt32(), Validate.Display(p.GetProperty("city").GetString(), 32)),
-            new ResetState(r.GetProperty("currentNode").GetInt32(), r.GetProperty("lastAugReset").GetDouble(), r.GetProperty("lastNodeReset").GetDouble(), sfs),
+            _reset,
             data.GetProperty("programs").EnumerateArray().Select(x => x.GetString()!).ToHashSet(StringComparer.Ordinal));
         var prevGame = _game?.Value;
         _game = new Observed<GameState>(game, DateTimeOffset.UtcNow);
+        if (prevGame is not null && game.Player.Hacking / 10 > prevGame.Player.Hacking / 10)
+            Log("info", "player", $"Hacking level {game.Player.Hacking}.");
+        if (prevGame is not null)
+            foreach (var prog in game.Programs.Except(prevGame.Programs))
+                Log("info", "player", $"New program available: {prog}.");
+    }
+
+    private void ApplyReset(JsonElement data)
+    {
+        var sfs = new Dictionary<int, int>();
+        foreach (var kv in data.GetProperty("ownedSF").EnumerateObject())
+            if (int.TryParse(kv.Name, NumberStyles.Integer, CultureInfo.InvariantCulture, out var n)) sfs[n] = kv.Value.GetInt32();
+        _reset = new ResetState(data.GetProperty("currentNode").GetInt32(), data.GetProperty("lastAugReset").GetDouble(), data.GetProperty("lastNodeReset").GetDouble(), sfs);
+        if (_game is not null) _game = _game with { Value = _game.Value with { Reset = _reset } };
         if (_runtime is null) return;
         var rec = Db.Game(_runtime.GameInstallId);
-        if (rec?.LastAugReset is { } aug && rec.LastNodeReset is { } node && (Math.Abs(aug - game.Reset.LastAugReset) > 1 || Math.Abs(node - game.Reset.LastNodeReset) > 1))
+        if (rec?.LastAugReset is { } aug && rec.LastNodeReset is { } node && (Math.Abs(aug - _reset.LastAugReset) > 1 || Math.Abs(node - _reset.LastNodeReset) > 1))
         {
-            Log("warning", "progression", Math.Abs(node - game.Reset.LastNodeReset) > 1
-                ? $"BitNode change detected (now BitNode {game.Reset.CurrentNode}). Host inventory and analysis were reset."
+            Log("warning", "progression", Math.Abs(node - _reset.LastNodeReset) > 1
+                ? $"BitNode change detected (now BitNode {_reset.CurrentNode}). Host inventory and analysis were reset."
                 : "Augmentation installation (soft reset) detected. Host inventory and analysis were reset; remote hosts need root access again.");
             _hostDeploy.Clear();
             _analysis.Clear();
         }
-        if (prevGame is not null && game.Player.Hacking > prevGame.Player.Hacking && game.Player.Hacking % 10 == 0)
-            Log("info", "player", $"Hacking level {game.Player.Hacking}.");
-        foreach (var prog in game.Programs.Except(prevGame?.Programs ?? new HashSet<string>()).Where(_ => prevGame is not null))
-            Log("info", "player", $"New program available: {prog}.");
         Db.UpsertGame(new GameRecord(_runtime.GameInstallId, _runtime.GameSystemId, _runtime.GameVersion, _runtime.GamePlatform, _runtime.RuntimeVersion,
-            DateTimeOffset.UtcNow, game.Reset.LastAugReset, game.Reset.LastNodeReset, game.Reset.CurrentNode));
+            DateTimeOffset.UtcNow, _reset.LastAugReset, _reset.LastNodeReset, _reset.CurrentNode));
     }
 
     // ===================================================================== periodic work
@@ -782,6 +833,8 @@ public sealed class SynthNodeService : IAsyncDisposable
             Db.AddStat(new StatRecord(now, _game?.Value.Player.Money, _game?.Value.Player.Hacking, Snapshot.IncomePerSec, sum.SynthNodeRam, sum.ActiveWorkerThreads));
         }
 
+        if (PanelMissing(now)) await SetPanelAsync(true, quiet: true).ConfigureAwait(false);
+
         var running = _phase == AutomationPhase.Running;
         if (_networkProbeJob is null && now >= _nextNetworkProbe)
         {
@@ -792,6 +845,11 @@ public sealed class SynthNodeService : IAsyncDisposable
         {
             _nextStateProbe = now + (running ? _options.StateProbeInterval : _options.NetworkProbeIdleInterval);
             _stateProbeJob = await LaunchProbeAsync(s, Scripts.StateProbe).ConfigureAwait(false);
+        }
+        if (_resetProbeJob is null && now >= _nextResetProbe)
+        {
+            _nextResetProbe = now.AddMinutes(_reset.IsKnown ? 5 : 0.25);
+            _resetProbeJob = await LaunchProbeAsync(s, Scripts.ResetProbe).ConfigureAwait(false);
         }
         if (_network is null || _game is null) return;
         if (_phase is AutomationPhase.Stopped && Intent == AutomationIntent.Running) { await ApplyIntentAsync().ConfigureAwait(false); return; }
@@ -827,14 +885,18 @@ public sealed class SynthNodeService : IAsyncDisposable
                             _hostDeploy[host] = "failed: " + e.Message;
                         }
                     }
-                    var ok = pending.Take(8).Count(h => _hostDeploy[h] == "deployed");
-                    if (ok > 0) Log("info", "deployment", $"Worker files deployed and verified on {ok} rooted host(s).");
+                    var deployedCount = pending.Take(8).Count(h => _hostDeploy[h] == "deployed");
+                    if (deployedCount > 0) Log("info", "deployment", $"Worker files deployed and verified on {deployedCount} rooted host(s).");
                 }
                 finally { _deploying = false; }
             }
         }
 
-        var capacity = _ledger.AllCapacities(_runtime?.KernelRam ?? 0);
+        // Workers leave room on one host for probes and agents, so analysis keeps working once the network
+        // is full of workers: room for the two largest, because the network probe and target analysis overlap.
+        var probeRam = _scriptRam.Where(kv => Scripts.IsProbe(kv.Key) || kv.Key == Scripts.Root).Select(kv => kv.Value)
+            .OrderDescending().Take(2).DefaultIfEmpty(3.8).Sum();
+        var capacity = Allocator.WithoutControlReserve(_ledger.AllCapacities(_runtime?.KernelRam ?? 0), probeRam);
         var inflight = _jobs.Values.Where(j => j.Op is not null && j.Target is not null).Select(j => new InFlight(j.Target!, j.Op!.Value, j.Threads)).ToList();
         var decision = _planner.Plan(net, game, capacity, _scriptRam, inflight, _analysis);
         _strategy = decision.Explanation;

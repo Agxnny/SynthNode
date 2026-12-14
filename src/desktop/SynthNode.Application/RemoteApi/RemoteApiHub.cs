@@ -16,7 +16,9 @@ public sealed class RemoteApiHub
 
     public event Action? Changed;
 
-    public bool IsConnected { get { lock (_gate) return _client?.IsConnected == true; } }
+    private IRemoteApi? _attached;
+
+    public bool IsConnected { get { lock (_gate) return _attached?.IsConnected == true || _client?.IsConnected == true; } }
     public string? Origin { get; private set; }
     public string Environment => OriginPolicy.DescribeEnvironment(Origin);
     public DateTimeOffset? ConnectedAt { get; private set; }
@@ -24,7 +26,14 @@ public sealed class RemoteApiHub
     public int Connections { get; private set; }
 
     /// <summary>The connected client, or null.</summary>
-    public IRemoteApi? Client { get { lock (_gate) return _client?.IsConnected == true ? _client : null; } }
+    public IRemoteApi? Client { get { lock (_gate) return _attached?.IsConnected == true ? _attached : _client?.IsConnected == true ? _client : null; } }
+
+    /// <summary>Test seam: use an in-memory Remote API instead of a game connection.</summary>
+    internal void AttachForTesting(IRemoteApi api)
+    {
+        lock (_gate) _attached = api;
+        Changed?.Invoke();
+    }
 
     public IRemoteApi Require() => Client ?? throw new InvalidOperationException("The Bitburner Remote API is not connected. In Bitburner open Options › Remote API and press Connect.");
 

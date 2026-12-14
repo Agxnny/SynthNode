@@ -15,7 +15,8 @@ public sealed record HostCapacity(
     double Headroom,
     double Free,
     HostEligibility Eligibility,
-    string Reason);
+    string Reason,
+    double EndedSinceSnapshot = 0);
 
 public sealed record Allocation(string Id, string Host, string Script, int Threads, double Ram, string Purpose)
 {
@@ -54,6 +55,13 @@ public sealed class ResourceLedger
 
     /// <summary>Hosts the user excluded from automation.</summary>
     public ISet<string> ExcludedHosts { get; } = new HashSet<string>(StringComparer.Ordinal);
+
+    /// <summary>
+    /// RAM per thread of SynthNode files by path (from the manifest or the game's measurement). When set,
+    /// RAM owned by SynthNode at snapshot time is taken from the snapshot's own process list, so a probe
+    /// that was running while it took the snapshot is never mistaken for a player script.
+    /// </summary>
+    public IReadOnlyDictionary<string, double> FileRam { get; set; } = new Dictionary<string, double>();
 
     /// <summary>Hosts with deployed and verified worker files.</summary>
     public Func<string, bool> IsDeployed { get; set; } = _ => true;
@@ -135,12 +143,30 @@ public sealed class ResourceLedger
             return new HostCapacity(hostname, 0, 0, 0, 0, 0, 0, 0, 0, 0, HostEligibility.Stale, "not in the latest snapshot");
         var since = _allocations.Values.Where(a => a.Host == hostname && !a.Pending && a.LaunchedAt > _snapshot!.At).Sum(a => a.Ram);
         var reserved = _allocations.Values.Where(a => a.Host == hostname && a.Pending).Sum(a => a.Ram);
-        var ownedAtSnapshot = _allocations.Values.Where(a => a.Host == hostname && !a.Pending && a.LaunchedAt <= _snapshot!.At).Sum(a => a.Ram);
-        var owned = Math.Min(h.UsedRam, ownedAtSnapshot);
-        var kernel = h.IsHome ? Math.Min(kernelRam, Math.Max(0, h.UsedRam - owned)) : 0;
-        var unrelated = Math.Max(0, h.UsedRam - owned - kernel);
+        double owned, kernel, ended = 0;
+        if (FileRam.Count > 0 && h.Processes.Count > 0)
+        {
+            double Ram(ProcessInfo p) => FileRam.TryGetValue(p.Filename, out var r) ? r * p.Threads : 0;
+            // SynthNode jobs in the snapshot whose allocation has been released have reported and ended
+            // since (the network probe itself is always one of them). Their RAM is free again. If the game
+            // has not released it yet, its admission refuses the launch and the host waits for fresh data.
+            var active = _allocations.Values.Where(a => a.Host == hostname && a.JobId is not null).Select(a => a.JobId!).ToHashSet(StringComparer.Ordinal);
+            var jobs = h.Processes.Where(p => p.IsSynthNodeJob).ToList();
+            ended = Math.Min(h.UsedRam, jobs.Where(p => !active.Contains(p.Args[1])).Sum(Ram));
+            owned = Math.Min(h.UsedRam - ended, jobs.Where(p => active.Contains(p.Args[1])).Sum(Ram));
+            var kernelAndPanel = h.Processes.Where(p => p.IsKernel || p.IsPanel).Sum(p => p.IsKernel && kernelRam > 0 ? kernelRam : Ram(p));
+            kernel = Math.Min(kernelAndPanel, Math.Max(0, h.UsedRam - ended - owned));
+        }
+        else
+        {
+            // Fallback without a process list: allocations launched before the snapshot are inside its used RAM.
+            var ownedAtSnapshot = _allocations.Values.Where(a => a.Host == hostname && !a.Pending && a.LaunchedAt <= _snapshot!.At).Sum(a => a.Ram);
+            owned = Math.Min(h.UsedRam, ownedAtSnapshot);
+            kernel = h.IsHome ? Math.Min(kernelRam, Math.Max(0, h.UsedRam - owned)) : 0;
+        }
+        var unrelated = Math.Max(0, h.UsedRam - ended - owned - kernel);
         var headroom = h.IsHome ? HomeHeadroom : 0;
-        var free = Math.Max(0, h.MaxRam - h.UsedRam - since - reserved - headroom);
+        var free = Math.Max(0, h.MaxRam - (h.UsedRam - ended) - since - reserved - headroom);
 
         HostEligibility e; string reason;
         if (ExcludedHosts.Contains(hostname)) { e = HostEligibility.Excluded; reason = "excluded in settings"; }
@@ -149,7 +175,7 @@ public sealed class ResourceLedger
         else if (!IsDeployed(hostname)) { e = HostEligibility.NotDeployed; reason = "worker files not deployed yet"; }
         else if (_staleUntilSnapshot.ContainsKey(hostname)) { e = HostEligibility.Stale; reason = "a launch was refused; waiting for fresh data"; }
         else { e = HostEligibility.Eligible; reason = "ready"; }
-        return new HostCapacity(hostname, h.MaxRam, h.UsedRam, owned, unrelated, kernel, since, reserved, headroom, e == HostEligibility.Eligible ? free : 0, e, reason);
+        return new HostCapacity(hostname, h.MaxRam, h.UsedRam, owned, unrelated, kernel, since, reserved, headroom, e == HostEligibility.Eligible ? free : 0, e, reason, ended);
     }
 
     public IReadOnlyList<HostCapacity> AllCapacities(double kernelRam = 0)
@@ -210,6 +236,43 @@ public static class Allocator
             remaining -= take;
         }
         return result;
+    }
+
+    /// <summary>
+    /// Chooses the host that keeps room for SynthNode's own short-lived probes and agents (the control
+    /// reserve) so that workers never crowd them out: the eligible non-home host with the most RAM that
+    /// can hold <paramref name="ram"/> (ties by name). Returns null when no such host exists.
+    /// </summary>
+    public static string? ControlReserveHost(IEnumerable<HostCapacity> hosts, double ram) =>
+        hosts.Where(h => h.Host != "home" && h.Eligibility == HostEligibility.Eligible && h.MaxRam >= ram)
+            .OrderByDescending(h => h.MaxRam).ThenBy(h => h.Host, StringComparer.Ordinal)
+            .Select(h => h.Host).FirstOrDefault();
+
+    /// <summary>Capacities for worker planning: the control-reserve host loses <paramref name="ram"/> of free RAM.</summary>
+    public static IReadOnlyList<HostCapacity> WithoutControlReserve(IReadOnlyList<HostCapacity> hosts, double ram)
+    {
+        var reserveHost = ControlReserveHost(hosts, ram);
+        if (reserveHost is null) return hosts;
+        return hosts.Select(h => h.Host == reserveHost ? h with { Free = Math.Max(0, h.Free - ram), Reason = h.Reason + "; keeps room for probes" } : h).ToList();
+    }
+
+    /// <summary>
+    /// Host for a short-lived probe or agent: the eligible non-home host with the most free RAM that
+    /// fits (ties by name); otherwise home, where probes may use the home headroom (it exists for
+    /// them). Null when nothing fits now; the caller retries after the next snapshot.
+    /// </summary>
+    public static string? ProbeHost(IEnumerable<HostCapacity> hosts, double ram)
+    {
+        var list = hosts.ToList();
+        var remote = list.Where(c => c.Host != "home" && c.Eligibility == HostEligibility.Eligible && c.Free + 1e-9 >= ram)
+            .OrderByDescending(c => c.Free).ThenBy(c => c.Host, StringComparer.Ordinal).FirstOrDefault();
+        if (remote is not null) return remote.Host;
+        // Home stays usable while marked stale: the network probe that clears staleness has to run somewhere,
+        // and on a fresh save home is often the only place it fits. The game's own admission stays final.
+        var home = list.FirstOrDefault(c => c.Host == "home" && c.Eligibility is HostEligibility.Eligible or HostEligibility.Stale);
+        if (home is null) return null;
+        var raw = home.MaxRam - (home.UsedAtSnapshot - home.EndedSinceSnapshot) - home.AllocatedSinceSnapshot - home.Reserved;
+        return raw + 1e-9 >= ram ? "home" : null;
     }
 
     public static int CapacityThreads(IEnumerable<HostCapacity> hosts, double ramPerThread, Dictionary<string, double>? consumed = null) =>

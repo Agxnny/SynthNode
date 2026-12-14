@@ -57,6 +57,8 @@ public static class Base32
                 bits -= 8;
             }
         }
+        // Canonical encoding only: leftover padding bits must be zero, so one key has exactly one code.
+        if (bits > 0 && (value & ((1 << bits) - 1)) != 0) return null;
         return output.ToArray();
     }
 }
@@ -95,7 +97,7 @@ public sealed class PairingKey
         key = null;
         if (string.IsNullOrWhiteSpace(code)) { error = "Enter the pairing code shown in the Bitburner Terminal."; return false; }
         var bytes = Base32.Decode(code.Trim());
-        if (bytes is null) { error = "The code contains characters that are not part of a pairing code (A–Z, 2–7)."; return false; }
+        if (bytes is null) { error = "This is not a valid pairing code. Check for typos: codes use the letters A–Z and the digits 2–7."; return false; }
         if (bytes.Length != KeyBytes) { error = $"The code is incomplete or too long (expected 52 characters, got {code.Count(char.IsLetterOrDigit)})."; return false; }
         key = new PairingKey(bytes);
         error = null;

@@ -69,6 +69,7 @@ export function base32Decode(text) {
       bits -= 8;
     }
   }
+  if (bits > 0 && (value & ((1 << bits) - 1)) !== 0) return null; // canonical encoding only
   return new Uint8Array(out);
 }
 

@@ -1,0 +1,8 @@
+<Project>
+  <!--
+    Avalonia's build-services package sends anonymous build statistics to avaloniaui.net during
+    compilation. SynthNode builds must work offline and send nothing, so the target is replaced with
+    an empty one here (setting AVALONIA_TELEMETRY_OPTOUT=1 has the same effect).
+  -->
+  <Target Name="AvaloniaStats" />
+</Project>

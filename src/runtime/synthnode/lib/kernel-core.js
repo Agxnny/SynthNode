@@ -446,12 +446,19 @@ export function createKernel(ns, options, env = {}) {
       }
       case "panel": {
         if (msg.show) {
-          if (!st.panelPid) {
+          // (Re)start the panel. The kernel cannot cheaply tell whether the player closed it, so an
+          // earlier panel instance is ended first (kill of an ended pid is harmless) and a fresh one started.
+          if (st.panelPid) {
             try {
-              st.panelPid = ns.exec(PANEL_FILE, "home", { threads: 1, temporary: true }, config.statusPort) || 0;
+              ns.kill(st.panelPid);
             } catch {
-              st.panelPid = 0;
+              /* ended */
             }
+          }
+          try {
+            st.panelPid = ns.exec(PANEL_FILE, "home", { threads: 1, temporary: true }, config.statusPort) || 0;
+          } catch {
+            st.panelPid = 0;
           }
           if (!st.panelPid) {
             reply(msg.id, "failed", { code: "launch_failed", message: "panel could not start (insufficient RAM on home or file missing)" });
@@ -702,6 +709,12 @@ export function createKernel(ns, options, env = {}) {
       st.automation = "stopped";
       terminateAll();
       closeSocket(1000, "runtime exiting");
+      // Mark the status as ended so a restarted kernel (and the panel) do not mistake it for a live one.
+      try {
+        const handle = ns.port.getHandle(config.statusPort);
+        handle.clear();
+        handle.write({ sn: 1, at: clock(), instanceId, ended: true, phase: "ended", authenticated: false, automation: "stopped", jobs: 0, workers: 0, gameSystemId: identity.systemId, desktopSystemId: "", version: RUNTIME_VERSION, lastShutdown: st.stopReason });
+      } catch (_) { /* best effort */ }
     });
     say(`SynthNode kernel ${RUNTIME_VERSION} instance ${instanceId} starting; game ${gameInfo.version} (${gameInfo.platform}); system ${identity.systemId}`);
     let portWait = null;
@@ -815,7 +828,7 @@ export async function kernelMain(ns, env = {}) {
   // while a kernel is alive.
   const status = ns.port.getHandle(config.statusPort).peek();
   const now = env.now ? env.now() : Date.now();
-  if (status && status.sn === 1 && typeof status.at === "number" && now - status.at < 3000 && !flags.showCode) {
+  if (status && status.sn === 1 && !status.ended && typeof status.at === "number" && now - status.at < 3000 && !flags.showCode) {
     ns.tprint("SynthNode kernel is already running (" + status.instanceId + "). Kill it first to restart it.");
     return;
   }
@@ -823,7 +836,12 @@ export async function kernelMain(ns, env = {}) {
   const credential = await loadCredential(ns, flags.newKey);
   if (flags.showCode || credential.created) printPairingCode(ns, credential, identity);
   if (flags.showCode) return;
-  if (flags.newKey) ns.tprint("SynthNode: a new pairing key was generated. Re-enter the pairing code in SynthNode Desktop.");
+  if (flags.newKey) {
+    // One-shot: rotate, print, exit. Running on would make the game restore this process with
+    // --new-key after a reload and silently rotate the key again.
+    ns.tprint("SynthNode: a new pairing key was generated. Enter the code above in SynthNode Desktop, then start the runtime with: run synthnode/kernel.js");
+    return;
+  }
   const kernel = createKernel(ns, { config, identity, credential }, env);
   await kernel.loop();
 }

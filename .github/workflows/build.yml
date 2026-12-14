@@ -1,0 +1,72 @@
+name: Build and test
+
+on:
+  push:
+    branches: [main, "claude/**"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+  DOTNET_NOLOGO: "1"
+  AVALONIA_TELEMETRY_OPTOUT: "1"
+
+jobs:
+  test:
+    name: Automated tests (Linux)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+      - name: Runtime tests (Node, simulated game API)
+        run: node --test --test-concurrency=1 tests/runtime/*.test.mjs
+      - name: Protocol vectors are current
+        run: |
+          node tools/gen-protocol-vectors.mjs > /tmp/vectors.json
+          diff -u tests/vectors/protocol-v1.json /tmp/vectors.json
+      - name: Desktop tests (.NET)
+        run: dotnet test tests/dotnet/SynthNode.Tests/SynthNode.Tests.csproj -c Release --logger "trx;LogFileName=dotnet-tests.trx"
+      - name: Build the desktop application
+        run: dotnet build src/desktop/SynthNode.Desktop/SynthNode.Desktop.csproj -c Release
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-results
+          path: tests/dotnet/SynthNode.Tests/TestResults/
+          if-no-files-found: ignore
+
+  windows-installer:
+    name: Windows installer (unsigned)
+    runs-on: windows-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+      - name: Install Inno Setup if missing
+        shell: pwsh
+        run: |
+          if (-not (Get-Command iscc.exe -ErrorAction SilentlyContinue) -and -not (Test-Path "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe")) {
+            choco install innosetup -y --no-progress
+          }
+      - name: Desktop tests on Windows (DPAPI credential store, paths)
+        run: dotnet test tests/dotnet/SynthNode.Tests/SynthNode.Tests.csproj -c Release
+      - name: Build installer
+        shell: pwsh
+        run: ./packaging/windows/build-installer.ps1 -Version 0.1.0
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SynthNode-0.1.0-win-x64-setup
+          path: |
+            artifacts/installer/*.exe
+            artifacts/installer/*.sha256
+          if-no-files-found: error

@@ -35,6 +35,10 @@ export function render(s, now) {
   if (!s || s.sn !== 1 || typeof s.at !== "number") {
     return [`${C.bad}Runtime: not running${C.reset}`, `${C.dim}Start it with: run synthnode/kernel.js${C.reset}`];
   }
+  if (s.ended) {
+    const why = s.lastShutdown ? " (" + s.lastShutdown + ")" : "";
+    return [`${C.warn}Runtime: stopped${C.reset}${why}`, `${C.dim}Start it with: run synthnode/kernel.js${C.reset}`];
+  }
   const stale = now - s.at > STALE_MS;
   const v = (x) => (x === null || x === undefined || x === "" ? "—" : String(x));
   const conn = s.authenticated ? `${C.ok}connected${C.reset}` : s.phase === "pairing" ? `${C.warn}waiting for pairing${C.reset}` : `${C.warn}${v(s.phase)}${C.reset}`;

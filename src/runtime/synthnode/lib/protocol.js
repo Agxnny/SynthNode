@@ -31,6 +31,7 @@ export const SCRIPTS = Object.freeze({
   "a.root": { file: "synthnode/a-root.js", kind: "agent", hostList: true },
   "p.network": { file: "synthnode/p-network.js", kind: "probe" },
   "p.state": { file: "synthnode/p-state.js", kind: "probe" },
+  "p.reset": { file: "synthnode/p-reset.js", kind: "probe" },
   "p.target": { file: "synthnode/p-target.js", kind: "probe", target: true },
 });
 
