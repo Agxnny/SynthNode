@@ -32,3 +32,6 @@ secrets/
 # OS
 .DS_Store
 Thumbs.db
+# Prototype run artefacts
+prototype-report.json
+live-evidence/
