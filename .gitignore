@@ -1,0 +1,34 @@
+# Build outputs and dependencies
+[Bb]in/
+[Oo]bj/
+node_modules/
+dist/
+build/
+.gradle/
+.idea/
+.vs/
+*.user
+*.suo
+*.iml
+local.properties
+TestResults/
+coverage/
+# Local state and secrets
+.env
+.env.*
+!.env.example
+*.pfx
+*.p12
+*.jks
+*.keystore
+*.key
+*.db
+*.db-wal
+*.db-shm
+*.sqlite*
+*.log
+.local/
+secrets/
+# OS
+.DS_Store
+Thumbs.db
