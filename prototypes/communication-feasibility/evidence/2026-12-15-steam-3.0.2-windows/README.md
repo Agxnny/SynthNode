@@ -16,8 +16,8 @@ Remote API settings were restored to their previous values (`localhost`, port 0)
 
 | File | Contents |
 |---|---|
-| `commands-run1.txt`, `host-run1.log`, `host-report-run1.json` | Desktop run 1: Remote API probe, deploy, verify, RAM, update, preservation; runtime A authentication, commands, timeout, rejection, duplicate, desktop-initiated drop |
-| `commands-run2.txt`, `host-run2.log`, `host-report-run2.json` | Desktop run 2: desktop restart, manual Remote API reconnect, runtime A to B restart, configuration B telemetry and worker, removal while running and after stopping |
+| `commands-run1.txt`, `host-run1.txt`, `host-report-run1.json` | Desktop run 1: Remote API probe, deploy, verify, RAM, update, preservation; runtime A authentication, commands, timeout, rejection, duplicate, desktop-initiated drop |
+| `commands-run2.txt`, `host-run2.txt`, `host-report-run2.json` | Desktop run 2: desktop restart, manual Remote API reconnect, runtime A to B restart, configuration B telemetry and worker, removal while running and after stopping |
 
 Local paths were replaced with `<scratch>`. The pairing key never appears in these files (checked
 against the key before it was deleted).
