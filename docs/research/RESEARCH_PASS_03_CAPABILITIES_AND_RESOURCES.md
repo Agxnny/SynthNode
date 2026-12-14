@@ -45,7 +45,7 @@ Examples:
 - singularity.homeUpgrade: BN4 or active SF4, measured agent RAM, cash and valid upgrade quote.
 - corporation.warehouse: corporation ownership + relevant unlock; additional research/city/asset prerequisites evaluated per action.
 - formulas.hacking: legitimate Formulas.exe access, valid inputs; external calculations must not reveal restricted state.
-- sleeve access: owned SF10 exception cannot always be concluded from active SF map alone; unknown until safe supported probe confirms. Do not equate active and owned SF universally.
+- sleeve access: ~~owned SF10 exception cannot always be concluded from active SF map alone~~ Corrected 2026-12-14: the Sleeve API gate in v3.0.2 is BN10 or an active SF10 level (`Sleeve.ts:51-58`); the owned-level check at `Sleeve.ts:30` is unused. The active SF map from getResetInfo is sufficient. Still do not equate active and owned SF universally for other features.
 
 ## 3. Probe strategy
 
@@ -88,6 +88,8 @@ Measured prototype baseline: fresh home 8 GB; local-launch kernel 2.60; telemetr
 | Local kernel + one grow/weaken + remote dispatch with scp | 7.85 | 0.15 |
 | Local kernel + two grow/weaken + remote dispatch with scp | 9.60 | infeasible |
 | Persistent run+exec kernel + one grow/weaken | 5.65 | 2.35 |
+
+Review note 2026-12-14 ([runtime boundary review](RUNTIME_BOUNDARY_REVIEW.md)): `exec` alone launches on home as well as remote hosts, so a remote-capable kernel costs 2.90 GB (measured), not 3.90; and the official Remote API `pushFile` can deploy workers to any host at 0 in-game RAM, so `scp` is a fallback. A fresh save also has 100 GB of 0-port remote RAM rootable with the starting NUKE.exe. The table above is unchanged; the conclusions below are challenged there (proposal D1).
 
 Consequences: a 2.60 GB kernel is not enough by itself to launch on remote hosts. Early game must deliberately create dispatch windows and use rooted remote capacity to free home. Separate scp and exec agents or predeploy via official Remote API where validated; remote exec still needs 2.90 GB on its execution host. Alternative persistent run+exec kernel simplifies dispatch but reduces available worker capacity by 1.30 GB. Recommend modular local-launch kernel plus transient remote dispatch initially, compare real throughput against combined launcher before acceptance. No fixed universal RAM percentages; reserve based on next critical job, host constraints and progress stage. Avoid starving control loop with long workers; let safe finite work drain instead of unnecessary killing.
 

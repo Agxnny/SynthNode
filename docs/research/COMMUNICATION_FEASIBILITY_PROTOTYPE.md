@@ -316,6 +316,10 @@ the Remote API and the runtime connect.
 2. Local Network Access behaviour for the hosted build in current Chrome, and in Firefox.
 3. Whether scripts restored on game load (Bitburner saves running scripts unless
    `ExcludeRunningScriptsFromSave`) bring the runtime back after a page reload — not tested.
+   *Answered 2026-12-14 ([runtime boundary experiments](RUNTIME_BOUNDARY_EXPERIMENTS.md), E10): yes for
+   non-temporary scripts, with new PIDs; temporary scripts are not restored; autoexec runs first. The
+   game also reconnects the Remote API by itself about 2 s after load when an address is configured
+   (`src/index.tsx:37`), so the manual Connect noted above applies to desktop restarts within a session.*
 4. How the player should restart the runtime after augmentation installs and BitNode changes,
    which stop all scripts; the Remote API cannot do it.
 5. Behaviour with two game instances connected to one desktop.

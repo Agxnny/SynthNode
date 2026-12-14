@@ -1,0 +1,9 @@
+{
+  "name": "synthnode-runtime-boundary-experiments",
+  "private": true,
+  "description": "Disposable experiments for the SynthNode runtime boundary review. Not production code.",
+  "license": "MIT",
+  "devDependencies": {
+    "ws": "^8.18.0"
+  }
+}
