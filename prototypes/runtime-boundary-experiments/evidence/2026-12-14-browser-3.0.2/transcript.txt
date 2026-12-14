@@ -1,0 +1,98 @@
+2026-12-14T19:43:03.333Z game loaded: Bitburner v3.0.2 (5b36fe2)
+2026-12-14T19:43:04.180Z [rfa] game connected, origin http://127.0.0.1:8017
+2026-12-14T19:43:04.557Z [rfa] pushed 38 files to home
+2026-12-14T19:43:04.647Z [ram] {"a-dispatch.js":2.9,"a-root.js":2,"a-scp.js":2.2,"k-comms.js":1.6,"k-elastic.js":1.6,"k-exec-kill.js":3.4,"k-exec-zero-cost.js":2.9,"k-exec.js":2.9,"k-loop.js":1.6,"k-run-exec.js":3.9,"k-run.js":2.6,"p-market-access.js":1.8,"p-money-sources.js":2.6,"p-player.js":2.1,"p-processes.js":2.1,"p-programs.js":1.7,"p-progression.js":2.6,"p-server-detail.js":3.6,"p-topology.js":2.15,"w-grow.js":1.75,"w-hack.js":1.7,"w-hgw.js":2,"w-noop.js":1.6,"w-report.js":1.6,"w-weaken.js":1.75}
+2026-12-14T19:43:05.169Z terminal> mem sn-exp/k-exec.js
+[home /]> mem sn-exp/k-exec.js
+This script requires 2.90GB of RAM to run for 1 thread(s)
+  1.60GB | baseCost (misc)
+  1.30GB | exec (fn)
+2026-12-14T19:43:05.688Z terminal> mem sn-exp/k-run-exec.js
+[home /]> mem sn-exp/k-run-exec.js
+This script requires 3.90GB of RAM to run for 1 thread(s)
+  1.60GB | baseCost (misc)
+  1.30GB | exec (fn)
+  1.00GB | run (fn)
+2026-12-14T19:43:06.208Z terminal> mem sn-exp/k-elastic.js
+[home /]> mem sn-exp/k-elastic.js
+This script requires 1.60GB of RAM to run for 1 thread(s)
+  1.60GB | override (misc)
+2026-12-14T19:43:06.729Z terminal> mem sn-exp/k-exec-zero-cost.js
+[home /]> mem sn-exp/k-exec-zero-cost.js
+This script requires 2.90GB of RAM to run for 1 thread(s)
+  1.60GB | baseCost (misc)
+  1.30GB | exec (fn)
+2026-12-14T19:43:07.065Z terminal> run sn-exp/x-root.js
+[home /]> run sn-exp/x-root.js
+Running script with 1 thread, pid 1 and args: [].
+2026-12-14T19:43:07.066Z [result] topology: {"hosts":[{"host":"home","rooted":true,"maxRam":8,"ports":5,"level":1},{"host":"n00dles","rooted":true,"maxRam":4,"ports":0,"level":1},{"host":"foodnstuff","rooted":true,"maxRam":16,"ports":0,"level":1},{"host":"sigma-cosmetics","rooted":true,"maxRam":16,"ports":0,"level":5},{"host":"joesguns","rooted":true,"maxRam":16,"ports":0,"level":10},{"host":"hong-fang-tea","rooted":true,"maxRam":16,"ports":0,"level":30},{"host":"harakiri-sushi","rooted":true,"maxRam":16,"ports":0,"level":40},{"host":"iron-gym","rooted":false,"maxRam":32,"ports":1,"level":100},{"host":"zer0","rooted":false,"maxRam":32,"ports":1,"level":75},{"host":"max-hardware","rooted":false,"maxRam":32,"ports":1,"level":80},{"host":"CSEC","rooted":false,"maxRam":8,"ports":1,"level":60},{"host":"nectar-net","rooted":true,"maxRam":16,"ports":0,"level":20},{"host":"phantasy","rooted":false,"maxRam":32,"ports":2,"level":100},{"host":"neo-net","rooted":false,"maxRam":32,"ports":1,"level":50},{"host":"silver-helix","rooted":false,"maxRam":64,"ports":2,"level":150},{"host":"omega-net","rooted":false,"maxRam":32,"ports":2,"level":186},{"host":"avmnite-02h","rooted":false,"maxRam":32,"ports":2,"level":208},{"host":"the-hub","rooted":false,"maxRam":8,"ports":2,"level":289},{"host":"netlink","rooted":false,"maxRam":128,"ports":3,"level":406},{"host":"johnson-ortho","rooted":false,"maxRam":0,"ports":2,"level":265},{"host":"computek","rooted":false,"maxRam":0,"ports":3,"level":311},{"host":"crush-fitness","rooted":false,"maxRam":0,"ports":2,"level":263},{"host":"syscore","rooted":false,"maxRam":0,"ports":4,"level":587},{"host":"rothman-uni","rooted":false,"maxRam":128,"ports":3,"level":400},{"host":"zb-institute","rooted":false,"maxRam":64,"ports":5,"level":758},{"host":"summit-uni","rooted":false,"maxRam":16,"ports":3,"level":445},{"host":"catalyst","rooted":false,"maxRam":16,"ports":3,"level":426},{"host":"I.I.I.I","rooted":false,"maxRam":256,"ports":3,"level":343},{"host":"rho-construction","rooted":false,"maxRam":64,"ports":3,"level":500},{"host":"alpha-ent","rooted":false,"maxRam":32,"ports":4,"level":538},{"host":"aevum-police","rooted":false,"maxRam":16,"ports":4,"level":435},{"host":"lexo-corp","rooted":false,"maxRam":128,"ports":4,"level":740},{"host":"millenium-fitness","rooted":false,"maxRam":64,"ports":3,"level":522},{"host":"global-pharm","rooted":false,"maxRam":8,"ports":4,"level":849},{"host":"galactic-cyber","rooted":false,"maxRam":0,"ports":5,"level":838},{"host":"aerocorp","rooted":false,"maxRam":0,"ports":5,"level":856},{"host":"snap-fitness","rooted":false,"maxRam":0,"ports":4,"level":679},{"host":"omnia","rooted":false,"maxRam":64,"ports":5,"level":950},{"host":"deltaone","rooted":false,"maxRam":0,"ports":5,"level":864},{"host":"unitalife","rooted":false,"maxRam":16,"ports":4,"level":780},{"host":"icarus","rooted":false,"maxRam":0,"ports":5,"level":874},{"host":"univ-energy","rooted":false,"maxRam":16,"ports":4,"level":885},{"host":"defcomm","rooted":false,"maxRam":0,"ports":5,"level":1041},{"host":"solaris","rooted":false,"maxRam":32,"ports":5,"level":771},{"host":"zeus-med","rooted":false,"maxRam":0,"ports":5,"level":821},{"host":"infocomm","rooted":false,"maxRam":0,"ports":5,"level":945},{"host":"nova-med","rooted":false,"maxRam":0,"ports":4,"level":779},{"host":"taiyang-digital","rooted":false,"maxRam":0,"ports":5,"level":941},{"host":"zb-def","rooted":false,"maxRam":0,"ports":4,"level":792},{"host":"titan-labs","rooted":false,"maxRam":16,"ports":5,"level":848},{"host":"applied-energetics","rooted":false,"maxRam":0,"ports":4,"level":846},{"host":"microdyne","rooted":false,"maxRam":16,"ports":5,"level":830},{"host":"run4theh111z","rooted":false,"maxRam":128,"ports":4,"level":513},{"host":"vitalife","rooted":false,"maxRam":64,"ports":5,"level":898},{"host":"stormtech","rooted":false,"maxRam":0,"ports":5,"level":1038},{"host":"fulcrumtech","rooted":false,"maxRam":512,"ports":5,"level":1246},{"host":"helios","rooted":false,"maxRam":64,"ports":5,"level":892},{"host":"kuai-gong","rooted":false,"maxRam":0,"ports":5,"level":1217},{"host":".","rooted":false,"maxRam":16,"ports":4,"level":542},{"host":"omnitek","rooted":false,"maxRam":256,"ports":5,"level":1099},{"host":"4sigma","rooted":false,"maxRam":0,"ports":5,"level":1116},{"host":"b-and-a","rooted":false,"maxRam":0,"ports":5,"level":1147},{"host":"blade","rooted":false,"maxRam":512,"ports":5,"level":1146},{"host":"nwo","rooted":false,"maxRam":0,"ports":5,"level":1029},{"host":"powerhouse-fitness","rooted":false,"maxRam":32,"ports":5,"level":984},{"host":"clarkinc","rooted":false,"maxRam":0,"ports":5,"level":1169},{"host":"The-Cave","rooted":false,"maxRam":0,"ports":5,"level":925},{"host":"ecorp","rooted":false,"maxRam":0,"ports":5,"level":1368},{"host":"fulcrumassets","rooted":false,"maxRam":0,"ports":5,"level":1392},{"host":"megacorp","rooted":false,"maxRam":0,"ports":5,"level":1235}],"rootedRam":108}
+2026-12-14T19:43:07.091Z [rfa] deployed 6 workers to 7 hosts in 24 ms
+2026-12-14T19:43:07.428Z terminal> run sn-exp/x-ports.js
+[home /]> run sn-exp/x-ports.js
+Running script with 1 thread, pid 2 and args: [].
+2026-12-14T19:43:07.429Z [result] ports: {"evictedCount":10,"firstEvicted":0,"firstRemaining":10,"isFull":true,"tryWriteWhenFull":false,"nextWriteWithDataPresent":"still pending after 200 ms","nextWriteAfterNewWrite":"resolved","structuredClone":{"mapPreserved":true,"infinityPreserved":true,"bigintPreserved":true},"functionWrite":"rejected: Error: You can't send Functions, Promises, NS, or other unserializable data thro","readEmpty":"NULL PORT DATA"}
+2026-12-14T19:43:07.752Z terminal> run sn-exp/x-elastic.js
+[home /]> run sn-exp/x-elastic.js
+Running script with 1 thread, pid 3 and args: [].
+2026-12-14T19:43:07.753Z [result] elastic: {"staticAllocation":1.6,"dynamicAtStart":1.6,"growTo2_9":2.9,"execPid":4,"afterExec":{"alloc":2.9,"dynamic":2.9},"shrinkBelowDynamic":2.9,"growBeyondHost":2.9,"growTo3_4":3.4,"killOwned":true,"afterKill":{"alloc":3.4,"dynamic":3.4},"shrinkTo3_4Again":3.4,"shrinkTo2_9":3.4}
+2026-12-14T19:43:09.287Z terminal> run sn-exp/x-elastic-violate.js
+[home /]> run sn-exp/x-elastic-violate.js
+Running script with 1 thread, pid 5 and args: [].
+2026-12-14T19:43:13.480Z terminal> run sn-exp/x-partial.js
+[home /]> run sn-exp/x-partial.js
+Running script with 1 thread, pid 6 and args: [].
+2026-12-14T19:43:13.481Z [result] partial: {"before":{"foodnstuff":16,"sigma-cosmetics":16,"joesguns":16},"fillerPid":7,"afterFiller":1.5999999999999996,"results":[{"host":"foodnstuff","threads":4,"pid":8},{"host":"sigma-cosmetics","threads":4,"pid":0},{"host":"joesguns","threads":4,"pid":9}],"partial":true,"rollback":[{"pid":8,"killed":true},{"pid":9,"killed":true}],"fillerKilled":true,"after":{"foodnstuff":16,"sigma-cosmetics":16,"joesguns":16},"dup":{"first":10,"second":0},"ramOverrideWorker":{"pid":11}}
+2026-12-14T19:43:16.367Z terminal> run sn-exp/x-launch.js n20 20 write 0 1 0
+[home /]> run sn-exp/x-launch.js n20 20 write 0 1 0
+Running script with 1 thread, pid 12 and args: ["n20",20,"write",0,1,0].
+2026-12-14T19:43:16.368Z [result] launch-n20: {"n":20,"mode":"write","drainDelayMs":0,"launched":20,"firstFailure":null,"perHost":{"n00dles":2,"foodnstuff":9,"sigma-cosmetics":9},"received":20,"lost":0,"execMs":{"p50":0,"p95":6.1,"max":6.1,"total":17.4},"startLatencyMs":{"p50":7.4,"p95":18.6,"max":18.6},"endToEndMs":19.2,"polls":1}
+2026-12-14T19:43:17.721Z terminal> run sn-exp/x-launch.js n60 60 write 0 1 0
+[home /]> run sn-exp/x-launch.js n60 60 write 0 1 0
+Running script with 1 thread, pid 33 and args: ["n60",60,"write",0,1,0].
+2026-12-14T19:43:32.570Z [result] launch-n60: {"n":60,"mode":"write","drainDelayMs":0,"launched":58,"firstFailure":{"index":58,"host":"home","free":1.5499999999999998},"perHost":{"n00dles":2,"foodnstuff":9,"sigma-cosmetics":9,"joesguns":9,"hong-fang-tea":9,"harakiri-sushi":9,"nectar-net":9,"home":2},"received":50,"lost":8,"execMs":{"p50":0,"p95":3,"max":3.9,"total":14.7},"startLatencyMs":{"p50":8.3,"p95":14.8,"max":14.8},"endToEndMs":15021.1,"polls":299}
+2026-12-14T19:43:33.903Z terminal> run sn-exp/x-launch.js n60busyWrite 60 write 3000 1 0
+[home /]> run sn-exp/x-launch.js n60busyWrite 60 write 3000 1 0
+Running script with 1 thread, pid 92 and args: ["n60busyWrite",60,"write",3000,1,0].
+2026-12-14T19:43:51.784Z [result] launch-n60busyWrite: {"n":60,"mode":"write","drainDelayMs":3000,"launched":58,"firstFailure":{"index":58,"host":"home","free":1.5499999999999998},"perHost":{"n00dles":2,"foodnstuff":9,"sigma-cosmetics":9,"joesguns":9,"hong-fang-tea":9,"harakiri-sushi":9,"nectar-net":9,"home":2},"received":50,"lost":8,"execMs":{"p50":0,"p95":0.1,"max":0.2,"total":1.6},"startLatencyMs":{"p50":1.3,"p95":1.4,"max":1.5},"endToEndMs":18048,"polls":299}
+2026-12-14T19:43:53.117Z terminal> run sn-exp/x-launch.js n60busyTry 60 try 3000 1 0
+[home /]> run sn-exp/x-launch.js n60busyTry 60 try 3000 1 0
+Running script with 1 thread, pid 151 and args: ["n60busyTry",60,"try",3000,1,0].
+2026-12-14T19:43:55.885Z [result] launch-n60busyTry: {"n":60,"mode":"try","drainDelayMs":3000,"launched":58,"firstFailure":{"index":58,"host":"home","free":1.5499999999999998},"perHost":{"n00dles":2,"foodnstuff":9,"sigma-cosmetics":9,"joesguns":9,"hong-fang-tea":9,"harakiri-sushi":9,"nectar-net":9,"home":2},"received":58,"lost":0,"execMs":{"p50":0,"p95":0.1,"max":0.1,"total":0.6},"startLatencyMs":{"p50":0.7,"p95":0.9,"max":0.9},"endToEndMs":3010.7,"polls":8}
+2026-12-14T19:43:57.715Z terminal> run sn-exp/x-launch.js n200admission 200 try 0 1 0
+[home /]> run sn-exp/x-launch.js n200admission 200 try 0 1 0
+Running script with 1 thread, pid 210 and args: ["n200admission",200,"try",0,1,0].
+2026-12-14T19:43:57.716Z [result] launch-n200admission: {"n":200,"mode":"try","drainDelayMs":0,"launched":58,"firstFailure":{"index":58,"host":"home","free":1.5499999999999998},"perHost":{"n00dles":2,"foodnstuff":9,"sigma-cosmetics":9,"joesguns":9,"hong-fang-tea":9,"harakiri-sushi":9,"nectar-net":9,"home":2},"received":58,"lost":0,"execMs":{"p50":0,"p95":0,"max":0.1,"total":2},"startLatencyMs":{"p50":1.8,"p95":2,"max":2.1},"endToEndMs":7.6,"polls":9}
+2026-12-14T19:43:59.573Z terminal> run sn-exp/x-probe-cycle.js 5
+[home /]> run sn-exp/x-probe-cycle.js 5
+Running script with 1 thread, pid 269 and args: [5].
+2026-12-14T19:43:59.574Z [result] probe-cycle: {"p-player.js":{"ram":2.1,"roundTripMsP50":0.1,"maxMs":3.4,"payloadChars":198,"failures":0,"aliveAtMessage":5,"releaseWaitMsMax":0.2},"p-programs.js":{"ram":1.7,"roundTripMsP50":0.1,"maxMs":4,"payloadChars":63,"failures":0,"aliveAtMessage":5,"releaseWaitMsMax":0.1},"p-topology.js":{"ram":2.15,"roundTripMsP50":0.8,"maxMs":9.4,"payloadChars":5638,"failures":0,"aliveAtMessage":5,"releaseWaitMsMax":1.8},"p-progression.js":{"ram":2.6,"roundTripMsP50":0.1,"maxMs":4.4,"payloadChars":379,"failures":0,"aliveAtMessage":5,"releaseWaitMsMax":0.1},"immediateRelaunch":[290,0,0],"p-market-access.js":{"ram":1.8,"roundTripMsP50":0.1,"maxMs":3.1,"payloadChars":94,"failures":0,"aliveAtMessage":5,"releaseWaitMsMax":0.1},"p-processes.js":{"ram":2.1,"roundTripMsP50":0.1,"maxMs":2.7,"payloadChars":332,"failures":0,"aliveAtMessage":5,"releaseWaitMsMax":0.1}}
+2026-12-14T19:43:59.918Z terminal> run sn-exp/x-hgw-override.js
+[home /]> run sn-exp/x-hgw-override.js
+Running script with 1 thread, pid 301 and args: [].
+2026-12-14T19:44:00.273Z terminal> run sn-exp/x-batch.js 3 300 50
+[home /]> run sn-exp/x-batch.js 3 300 50
+Running script with 1 thread, pid 304 and args: [3,300,50].
+2026-12-14T19:47:18.175Z [result] hgw-override: {"staticRam":2,"weakenPid":302,"underpaidPid":303,"reports":[{"kind":"hgw","role":"w","job":"ok-w","v":0,"ram":1.75}],"underpaidStillRunning":false}
+2026-12-14T19:47:18.175Z [result] batch: {"hackTime":49264.705882352944,"growTime":157647.05882352943,"weakenTime":197058.82352941178,"planned":[{"job":"0H","pid":305,"plannedEnd":256149.52352941173},{"job":"0W1","pid":306,"plannedEnd":256199.52352941173},{"job":"0G","pid":307,"plannedEnd":256249.52352941173},{"job":"0W2","pid":308,"plannedEnd":256299.52352941173},{"job":"1H","pid":309,"plannedEnd":256464.82352941178},{"job":"1W1","pid":310,"plannedEnd":256514.82352941178},{"job":"1G","pid":311,"plannedEnd":256564.82352941178},{"job":"1W2","pid":312,"plannedEnd":256614.82352941178},{"job":"2H","pid":313,"plannedEnd":256764.92352941187},{"job":"2W1","pid":314,"plannedEnd":256814.92352941187},{"job":"2G","pid":315,"plannedEnd":256864.92352941187},{"job":"2W2","pid":316,"plannedEnd":256914.92352941187}],"launchSkewMs":[15.300000000046566,0.10000000009313226,0],"errorsMs":[{"job":"0H","errorMs":20},{"job":"0W1","errorMs":20.3},{"job":"0G","errorMs":21.4},{"job":"0W2","errorMs":20.3},{"job":"1H","errorMs":5.3},{"job":"1W1","errorMs":5.2},{"job":"1G","errorMs":5.9},{"job":"1W2","errorMs":5.1},{"job":"2H","errorMs":4.5},{"job":"2W1","errorMs":5.3},{"job":"2G","errorMs":5.5},{"job":"2W2","errorMs":5.1}],"orderOk":[true,true,true]}
+2026-12-14T19:47:19.042Z terminal> run sn-exp/k-loop.js
+[home /]> run sn-exp/k-loop.js
+Running script with 1 thread, pid 317 and args: [].
+2026-12-14T19:47:19.380Z terminal> run sn-exp/x-mix.js
+[home /]> run sn-exp/x-mix.js
+Running script with 1 thread, pid 318 and args: [].
+2026-12-14T19:47:19.382Z [result] mix: {"homeSaved":319,"homeTemp":320,"remoteSaved":321,"remoteTemp":322}
+2026-12-14T19:47:19.724Z terminal> run sn-exp/x-ps-snapshot.js before
+[home /]> run sn-exp/x-ps-snapshot.js before
+Running script with 1 thread, pid 323 and args: ["before"].
+2026-12-14T19:47:19.725Z [result] ps-before: {"at":1797277639419,"self":323,"out":[{"host":"home","pid":317,"file":"sn-exp/k-loop.js","args":[],"temporary":false,"ramUsage":1.6,"parent":0},{"host":"home","pid":319,"file":"sn-exp/w-noop.js","args":[600000,"saved-home"],"temporary":false,"ramUsage":1.6,"parent":318},{"host":"home","pid":320,"file":"sn-exp/w-noop.js","args":[600000,"temp-home"],"temporary":true,"ramUsage":1.6,"parent":318},{"host":"home","pid":323,"file":"sn-exp/x-ps-snapshot.js","args":["before"],"temporary":false,"ramUsage":2.35,"parent":0},{"host":"foodnstuff","pid":321,"file":"sn-exp/w-noop.js","args":[600000,"saved-remote"],"temporary":false,"ramUsage":1.6,"parent":318},{"host":"foodnstuff","pid":322,"file":"sn-exp/w-noop.js","args":[600000,"temp-remote"],"temporary":true,"ramUsage":1.6,"parent":318}]}
+2026-12-14T19:47:20.778Z [ui] autoexec set to 'sn-exp/x-autoexec.js boot'
+2026-12-14T19:47:22.681Z [ui] game saved from Options
+2026-12-14T19:47:23.072Z [rfa] game disconnected
+2026-12-14T19:47:24.236Z [ui] page reloaded
+2026-12-14T19:47:25.965Z [rfa] game connected, origin http://127.0.0.1:8017
+2026-12-14T19:47:26.394Z terminal> run sn-exp/x-ps-snapshot.js after
+[home /]> run sn-exp/x-ps-snapshot.js after
+Running script with 1 thread, pid 5 and args: ["after"].
+2026-12-14T19:47:26.394Z [result] ps-after: {"at":1797277646087,"self":5,"out":[{"host":"home","pid":2,"file":"sn-exp/k-loop.js","args":[],"temporary":false,"ramUsage":1.6,"parent":0},{"host":"home","pid":3,"file":"sn-exp/w-noop.js","args":[600000,"saved-home"],"temporary":false,"ramUsage":1.6,"parent":0},{"host":"home","pid":5,"file":"sn-exp/x-ps-snapshot.js","args":["after"],"temporary":false,"ramUsage":2.35,"parent":0},{"host":"foodnstuff","pid":4,"file":"sn-exp/w-noop.js","args":[600000,"saved-remote"],"temporary":false,"ramUsage":1.6,"parent":0}]}
+2026-12-14T19:47:27.776Z [ui] autoexec set to ''
+2026-12-14T19:47:29.682Z [ui] game saved from Options

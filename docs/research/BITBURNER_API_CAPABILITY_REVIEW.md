@@ -16,7 +16,7 @@ Source research, 2026-12-15. [Inventory](BITBURNER_API_INVENTORY.md) covers 552 
 | Coding contracts | Contract availability and attempts | Discover, retrieve, solve externally and submit carefully |
 | Gang | BN2/SF2 eligibility, faction, karma, restrictions | Recruitment, equipment, tasks, ascension, territory |
 | Bladeburner | BN6/7 or active SF6/7, membership, stats/action requirements | Action/skill/city strategy and cycle-aware agent |
-| Sleeves | BN10 or owned SF10; task and purchase restrictions | Recovery, training, company/faction work, augmentation selection |
+| Sleeves | BN10 or active SF10 (corrected 2026-12-14; previously "owned"); task and purchase restrictions | Recovery, training, company/faction work, augmentation selection |
 | Grafting | BN10/SF10, New Tokyo, funds, prerequisites | Compare grafting and normal augmentation paths; coordinate work |
 | Corporation | BN3/SF3 eligibility; ownership; office/warehouse unlocks, research | Desktop logistics, finance, products, workforce planning; isolated expensive agents |
 | Stanek | Gift eligibility and augmentation | Layout solver, local placement/charging; guard destructive changes |

@@ -6,7 +6,7 @@ Proposed follow-up experiments, not results. Run in disposable save when changin
 |---|---|
 | Fresh 8 GB boot | Kernel + serialized progression/player/topology probes fit; report actual RAM and startup time |
 | Map serialization | Active SF levels, augmentation levels and source-file overrides survive JSON roundtrip, including empty/zero cases |
-| Unknown capability | No mutation to test access; unsupported and locked distinguished; SF10 owned-vs-active exception handled |
+| Unknown capability | No mutation to test access; unsupported and locked distinguished; SF10 gate uses the active level (corrected 2026-12-14, see runtime boundary review §3) |
 | Program acquisition | Root eligibility updates after program inventory changes; no premature target actions |
 | RAM cache | Missing/invalid script cost 0 rejected; remeasure on version, epoch, artifact dependency or SF changes |
 | Home pressure | Finite workers drain; critical probe/dispatch window remains possible; no unrelated process killed |

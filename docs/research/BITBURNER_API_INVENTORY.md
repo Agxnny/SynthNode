@@ -4,6 +4,8 @@ Research baseline: 2026-12-15. Pinned upstream stable tag v3.0.2 (2026-11-30), n
 
 Sources: [RAM tree](https://github.com/bitburner-official/bitburner-src/blob/v3.0.2/src/Netscript/RamCostGenerator.ts), [public declarations](https://github.com/bitburner-official/bitburner-src/blob/v3.0.2/src/ScriptEditor/NetscriptDefinitions.d.ts), [runtime handlers](https://github.com/bitburner-official/bitburner-src/tree/v3.0.2/src/NetscriptFunctions), [core handlers](https://github.com/bitburner-official/bitburner-src/blob/v3.0.2/src/NetscriptFunctions.ts), [static RAM analysis](https://github.com/bitburner-official/bitburner-src/blob/v3.0.2/src/Script/RamCalculations.ts). API identifiers, signatures and numeric costs are upstream interface facts; purpose labels are preliminary SynthNode annotations. See [capability review](BITBURNER_API_CAPABILITY_REVIEW.md).
 
+Verification 2026-12-14: all 552 identifiers and incremental costs were compared by script against `RamCostGenerator.ts` at v3.0.2 with no differences; one gate label (sleeve) was corrected. See [runtime boundary review §3](RUNTIME_BOUNDARY_REVIEW.md#3-identified-inaccuracies-and-omissions).
+
 **Gate flags:** O ordinary; E state/economic prerequisite; D discovery; P progression; H Hacknet server mode; S stock; G gang; B Bladeburner; A augmentation; C/CW/CO corporation/sub-API; F Formulas.exe; DN Darknet; X excluded.
 
 - [corporation (63)](api-v3.0.2/corporation.md)
