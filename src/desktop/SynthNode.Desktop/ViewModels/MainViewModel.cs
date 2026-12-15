@@ -122,7 +122,7 @@ public sealed partial class MainViewModel : ObservableObject
         return a.TotalSeconds < 60 ? $"{a.TotalSeconds:0} s ago" : a.TotalMinutes < 60 ? $"{a.TotalMinutes:0} min ago" : $"{a.TotalHours:0.#} h ago";
     }
 
-    private string Fresh<T>(Observed<T>? o) => o is null ? "unavailable" : S.Runtime is null ? $"stale · {Age(o.At)}" : o.Age > StaleAfter ? $"stale · {Age(o.At)}" : "live";
+    private string Fresh<T>(Observed<T>? o) => o is null ? "unavailable" : S.Runtime is null ? $"stale · {Age(o.At)}" : o.Age > StaleAfter ? $"stale · {Age(o.At)}" : $"live · {Age(o.At)}";
     private IBrush FreshBrush<T>(Observed<T>? o) => o is null ? Inactive : S.Runtime is null || o.Age > StaleAfter ? Warn : Healthy;
 
     public static string Money(double? v)

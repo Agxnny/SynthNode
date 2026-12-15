@@ -21,7 +21,7 @@ public sealed record ServiceOptions
     public TimeSpan Tick { get; init; } = TimeSpan.FromMilliseconds(250);
     public TimeSpan NetworkProbeInterval { get; init; } = TimeSpan.FromSeconds(10);
     public TimeSpan NetworkProbeIdleInterval { get; init; } = TimeSpan.FromSeconds(30);
-    public TimeSpan StateProbeInterval { get; init; } = TimeSpan.FromSeconds(15);
+    public TimeSpan StateProbeInterval { get; init; } = TimeSpan.FromSeconds(5);
     public TimeSpan PlanInterval { get; init; } = TimeSpan.FromSeconds(2);
 }
 
