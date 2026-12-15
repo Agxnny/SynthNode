@@ -53,7 +53,7 @@ Generated binaries are never committed; `artifacts/` is ignored.
 - *Automated tests (Linux)*: Node tests, the vector check, .NET tests, and the desktop build.
 - *Windows installer (unsigned)*: .NET tests on Windows (including the DPAPI path), then the installer, uploaded as the build artifact `SynthNode-0.1.0-win-x64-setup`. Download it from the workflow run's Artifacts section. Artifacts expire after the repository's retention period, 90 days by default.
 
-Publishing a GitHub release is a separate, owner-approved step. CI never creates a release on its own. When the owner (or someone acting on the owner's request) publishes a release or pre-release with a tag such as `v0.1.0`, the `release.yml` workflow builds the installer from that tag, runs the desktop tests on Windows, and attaches `SynthNode-<version>-win-x64-setup.exe` and its `.sha256` file to the release. The installer is unsigned.
+**Releases.** At the owner's request, every change merged to `main` is released automatically, as a pre-release until the owner says otherwise. After *Build and test* passes on `main`, `auto-release.yml` computes the next version, builds the installer with `release.yml` and publishes `vX.Y.Z` with `SynthNode-X.Y.Z-win-x64-setup.exe` and its `.sha256` file attached. A release published by hand on GitHub still gets the installer attached by `release.yml`. The installer is unsigned. Version rules and the pre-release switch are in [RELEASES.md](RELEASES.md).
 
 **Application version.** `build-installer.ps1` passes `-p:Version=<version>` to `dotnet publish`, so the installed application reports the release's version, and the in-app update check compares against it. A build without that property reports the `<Version>` in `Directory.Build.props`.
 
