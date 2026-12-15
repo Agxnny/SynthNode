@@ -53,7 +53,7 @@ Generated binaries are never committed; `artifacts/` is ignored.
 - *Automated tests (Linux)*: Node tests, the vector check, .NET tests, and the desktop build.
 - *Windows installer (unsigned)*: .NET tests on Windows (including the DPAPI path), then the installer, uploaded as the build artifact `SynthNode-0.1.0-win-x64-setup`. Download it from the workflow run's Artifacts section. Artifacts expire after the repository's retention period, 90 days by default.
 
-Publishing a GitHub Release is a separate, owner-approved step and is not automated.
+Publishing a GitHub release is a separate, owner-approved step. CI never creates a release on its own. When the owner (or someone acting on the owner's request) publishes a release or pre-release with a tag such as `v0.1.0`, the `release.yml` workflow builds the installer from that tag, runs the desktop tests on Windows, and attaches `SynthNode-<version>-win-x64-setup.exe` and its `.sha256` file to the release. The installer is unsigned.
 
 **Reproducibility.** The same commit, SDK feature band and package versions produce the same application files. The package versions are pinned in the `.csproj` files. Installer timestamps differ between builds.
 
