@@ -170,6 +170,38 @@ public sealed class RuntimeEndpointIntegrationTests : IAsyncLifetime
     }
 
     [Fact]
+    public async Task Strategy_is_loaded_for_the_authenticated_game_and_commands_persist_and_survive_loss()
+    {
+        // Before any game is known, strategy commands are refused rather than applied to an unknown game.
+        Assert.False((await _svc.SetControlModeAsync(SynthNode.Core.Strategy.ControlMode.Manual)).Ok);
+
+        var (rt, _, _) = await PairAndAuthenticateAsync();
+        await WaitFor(() => _svc.Snapshot.Runtime);
+        var config = await WaitFor(() => _svc.Snapshot.StrategyConfig);
+        Assert.Equal(SynthNode.Core.Strategy.ControlMode.Autonomous, config.Mode); // defaults for a new game
+        Assert.True(_svc.Snapshot.StrategyGameConnected);
+        Assert.Contains(_svc.Snapshot.Activity, a => a.Category == "strategy" && a.Message.Contains("defaults"));
+
+        Assert.True((await _svc.SetControlModeAsync(SynthNode.Core.Strategy.ControlMode.Directed)).Ok);
+        Assert.True((await _svc.AddObjectiveAsync(SynthNode.Core.Strategy.ObjectiveType.HackingLevel, 50, null, 0)).Ok);
+        Assert.False((await _svc.AddObjectiveAsync(SynthNode.Core.Strategy.ObjectiveType.HackingLevel, -5, null, 0)).Ok); // validated
+        Assert.False((await _svc.SetModulePreferenceAsync("network", false, null)).Ok); // required module
+        await WaitFor(() => _svc.Snapshot.StrategyConfig?.Mode == SynthNode.Core.Strategy.ControlMode.Directed ? "ok" : null);
+
+        // Losing the runtime suspends strategy without discarding it.
+        await rt.DisposeAsync();
+        await WaitFor(() => _svc.Snapshot.Runtime is null ? "lost" : null, TimeSpan.FromSeconds(12));
+        await WaitFor(() => _svc.Snapshot.StrategyGameConnected ? null : "disconnected");
+        Assert.Equal(SynthNode.Core.Strategy.ControlMode.Directed, _svc.Snapshot.StrategyConfig!.Mode);
+
+        // Stored against the game installation, not the session.
+        using var db = new Database(Path.Combine(_dir.Path, "synthnode.db"));
+        Assert.Equal(SynthNode.Core.Strategy.ControlMode.Directed, db.LoadStrategyConfiguration(GameInstall).Mode);
+        Assert.Contains(db.LoadObjectives(GameInstall), o => o.Type == SynthNode.Core.Strategy.ObjectiveType.HackingLevel && o.TargetValue == 50);
+        Assert.Equal(SynthNode.Core.Strategy.ControlMode.Autonomous, db.LoadStrategyConfiguration("dddddddddddddddddddddddddddddddd").Mode);
+    }
+
+    [Fact]
     public async Task Wrong_key_fails_authentication()
     {
         var (rt0, _, key) = await PairAndAuthenticateAsync();
