@@ -47,6 +47,13 @@ public sealed partial class SynthNodeService
         }
     }
 
+    private static bool IsWarning(StrategicDecision d) => d.Kind switch
+    {
+        DecisionKind.ObjectiveBlocked or DecisionKind.ObjectiveFailed or DecisionKind.AutomationSuspended => true,
+        DecisionKind.ModuleStateChanged => d.Current is not (nameof(ModuleLifecycle.Active) or nameof(ModuleLifecycle.Starting) or nameof(ModuleLifecycle.Eligible)),
+        _ => false,
+    };
+
     private void PersistStrategy()
     {
         var e = _engine;
@@ -62,7 +69,7 @@ public sealed partial class SynthNodeService
                 foreach (var d in decisions)
                 {
                     _decisions.Insert(0, d);
-                    Log(d.Kind is DecisionKind.ObjectiveBlocked or DecisionKind.AutomationSuspended or DecisionKind.ModuleStateChanged ? "warning" : "info", "strategy", d.Summary);
+                    Log(IsWarning(d) ? "warning" : "info", "strategy", d.Summary);
                 }
                 if (_decisions.Count > 200) _decisions.RemoveRange(200, _decisions.Count - 200);
             }
