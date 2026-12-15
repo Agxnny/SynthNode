@@ -1,34 +1,56 @@
 # SynthNode
 
-**Human-directed. AI-developed. Autonomous by design.**
+SynthNode is a free, MIT-licensed automation platform in development for [Bitburner](https://github.com/bitburner-official/bitburner-src). It combines an external desktop application with a lightweight in-game runtime to automate gameplay, manage resources and coordinate player progression.
 
-SynthNode is a planned free, open-source automation platform for the programming game Bitburner. Its goal is to make sophisticated automation accessible to beginners and experienced players alike.
+The desktop application handles strategy, configuration, optimisation and monitoring. The in-game runtime discovers available capabilities and executes authorised game actions through supported Netscript APIs. SynthNode adapts to available RAM, programs and progression unlocks without modifying the game client or bypassing its restrictions.
 
-## Status
-**0.2.0: strategic intelligence and coordination** (on a pull request, under owner review, not released). SynthNode now decides what to pursue: Autonomous, Directed or Manual control, a strategic focus (money, hacking experience or balanced), measurable objectives with an ordered queue, module controls, financial reserves, and an explained decision history. See [STRATEGY.md](docs/architecture/STRATEGY.md), [decision 0005](docs/decisions/0005-strategic-coordination.md) and the [0.2.0 completion report](docs/development/COMPLETION_REPORT_0.2.0.md).
+No account, subscription, AI service or mandatory hosted infrastructure is required.
 
-**Integrated prototype 0.1.0** (pre-release). It covers the full path: install the Windows desktop application → it deploys its own Bitburner runtime through the official Remote API → one `run synthnode/kernel.js` in the game → key-based pairing → basic autonomous hacking across rooted servers, with Run/Pause/Stop and fail-closed behaviour on disconnect.
+## Current features
 
-Tested live on the Bitburner 3.0.2 browser build. The Windows installer is built in CI and awaits owner validation on Windows ([procedure](docs/development/OWNER_VALIDATION.md)).
+Development baseline: **0.2.0 — pre-release software**.
 
-- Install and first steps: [docs/user/INSTALL.md](docs/user/INSTALL.md)
-- How it works: [integrated prototype architecture](docs/architecture/INTEGRATED_PROTOTYPE.md), [protocol](docs/architecture/PROTOCOL.md), [decision 0004](docs/decisions/0004-integrated-prototype-runtime-model.md)
-- Building, tests, installer: [BUILD_AND_PACKAGING.md](docs/development/BUILD_AND_PACKAGING.md)
-- Measurements and results: [RAM.md](docs/development/RAM.md), [TEST_RESULTS.md](docs/development/TEST_RESULTS.md), [COMPLETION_REPORT.md](docs/development/COMPLETION_REPORT.md), [KNOWN_ISSUES.md](docs/development/KNOWN_ISSUES.md)
+| System | Available functionality |
+| --- | --- |
+| Installation | Windows installer, guided setup, automatic game script deployment, file verification and repair through Bitburner's official Remote API. Initial runtime startup requires a terminal command. |
+| Connection and security | Persistent key-based mutual authentication, configurable system IDs, automatic reauthentication and key rotation. |
+| Network automation | Ordinary network discovery, legitimate root acquisition and distributed worker deployment. |
+| Hacking | Basic automated hack, grow and weaken operations across rooted servers, with money, experience and balanced priorities. |
+| Resource management | Per-host RAM inventory, worker allocation, resource reservations and owned-process tracking. |
+| Strategic coordination | Autonomous, Directed and Manual modes, strategic focuses, measurable objectives, objective queues and module priorities. |
+| Budget management | Configurable reserves, spending limits and authorisation. No automated purchasing modules yet. |
+| Monitoring | Desktop dashboard, network and resource views, strategy controls, activity and decision history, optional compact in-game status panel. |
+| Automation controls | Run, Pause and Stop; managed automation stops on connection loss and reconciles state before resuming. |
 
-## Vision
-A self-expanding in-game runtime discovers capabilities and available RAM, executes game actions and communicates with a desktop application that performs strategic planning and computationally intensive work. An Android companion is planned for monitoring and limited remote control.
+Some strategic focuses and objectives are tracked or displayed but cannot yet be achieved automatically. Available actions depend on game progression and resources.
 
-Local operation will require no account, subscription, AI API key or hosted service. All official components are intended to be free and open source. Optional remote connectivity should be self-hostable; a public hosted relay is not promised.
+## Development focus
 
-Users should be able to monitor, learn, configure or automate at their preferred level. Automation remains under user control.
+The next gameplay development priority is expanding basic hacking into a self-tuning system:
 
-## Development
-The project owner directs requirements and acceptance. ChatGPT supports architecture, research and specifications; Claude implements and tests software. AI is a development tool, not a required runtime dependency.
+- Adaptive target selection for money and experience.
+- Target preparation, HWGW batching and overlapping batch execution.
+- Multi-target operation and distributed resource optimisation.
+- Performance measurement, timing calibration, automatic tuning and recovery.
 
-See [architecture](docs/architecture/OVERVIEW.md), [roadmap](docs/development/ROADMAP.md), [workflow](docs/development/WORKFLOW.md) and [contributing](CONTRIBUTING.md).
+Automated pre-release packaging is also being developed ([PR #9](https://github.com/Agxnny/SynthNode/pull/9)).
 
-SynthNode is an independent community project, not an official Bitburner product.
+Subsequent development will expand economic and infrastructure automation, Hacknet, player development, programs, factions, augmentations, coding contracts and specialised game systems. See the [development roadmap](docs/development/ROADMAP.md). These are planned capabilities, not currently available features.
 
-## License
-MIT; see [LICENSE](LICENSE).
+## Installation and compatibility
+
+Download an available Windows installer from [Releases](https://github.com/Agxnny/SynthNode/releases) and follow the [installation guide](docs/user/INSTALL.md). Development builds are pre-release software.
+
+SynthNode is designed to work across Bitburner distributions through a shared runtime. The integrated prototype has been tested with Bitburner 3.0.2 in a locally built browser client and, for version 0.1.0, Steam on Windows. Version 0.2.0 has live browser test results; its Windows installer was built in CI but has not yet been validated on Windows in the recorded tests. The officially hosted browser version and additional desktop platforms remain to be verified.
+
+## Documentation
+
+- [Architecture](docs/architecture/INTEGRATED_PROTOTYPE.md) and [strategic coordination](docs/architecture/STRATEGY.md)
+- [Build and packaging](docs/development/BUILD_AND_PACKAGING.md)
+- [Test results](docs/development/TEST_RESULTS.md), [RAM measurements](docs/development/RAM.md) and [known limitations](docs/development/KNOWN_ISSUES.md)
+- [Development roadmap](docs/development/ROADMAP.md) and [contributing](CONTRIBUTING.md)
+- [Changelog](CHANGELOG.md)
+
+## Licence
+
+[MIT](LICENSE). SynthNode is an independent community project and is not affiliated with the official Bitburner project.
