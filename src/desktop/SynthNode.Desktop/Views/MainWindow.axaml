@@ -252,11 +252,33 @@
               <StackPanel Spacing="16" Margin="0,0,16,0">
                 <Border Classes="panel">
                   <StackPanel Spacing="8">
-                    <TextBlock Classes="h3" Text="STRATEGY"/>
+                    <Grid ColumnDefinitions="*,Auto">
+                      <TextBlock Classes="h3" Text="STRATEGY"/>
+                      <TextBlock Grid.Column="1" Classes="label" Text="{Binding FocusLine}"/>
+                    </Grid>
+                    <TextBlock Text="{Binding DirectionText}" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                    <TextBlock Classes="muted" Text="{Binding ReasonsText}"/>
+                    <TextBlock Classes="muted" Text="{Binding PendingChangeText}" IsVisible="{Binding HasPendingChange}" Foreground="{StaticResource Processing}"/>
+                    <Border Classes="sep"/>
+                    <TextBlock Classes="label" Text="CURRENT OBJECTIVE"/>
+                    <TextBlock Text="{Binding CurrentObjectiveText}" TextWrapping="Wrap"/>
+                    <StackPanel Orientation="Horizontal" Spacing="10" IsVisible="{Binding HasCurrentObjective}">
+                      <ProgressBar Width="240" Height="8" Minimum="0" Maximum="1" Value="{Binding CurrentObjectiveProgress}" Foreground="{StaticResource Accent}" VerticalAlignment="Center"/>
+                      <TextBlock Classes="label" Text="{Binding CurrentObjectiveProgressText}" VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <TextBlock Classes="label" Text="{Binding CurrentObjectiveState}" IsVisible="{Binding HasCurrentObjective}"/>
+                    <Border Classes="sep"/>
+                    <TextBlock Classes="label" Text="HACKING PLAN"/>
                     <TextBlock Text="{Binding StrategyObjective}" FontWeight="SemiBold" TextWrapping="Wrap"/>
                     <TextBlock Text="{Binding StrategyNext}" TextWrapping="Wrap" Foreground="{StaticResource Accent}"/>
                     <TextBlock Classes="muted" Text="{Binding StrategyReason}"/>
                     <TextBlock Classes="muted" Text="{Binding StrategyConstraints}"/>
+                    <Border Classes="sep"/>
+                    <TextBlock Classes="label" Text="BLOCKING CONDITIONS"/>
+                    <TextBlock Classes="muted" Text="{Binding TopIssuesText}"/>
+                    <TextBlock Classes="label" Text="MODULES" Margin="0,4,0,0"/>
+                    <TextBlock Classes="muted" Text="{Binding ActiveModulesText}"/>
+                    <TextBlock Classes="muted" Text="{Binding MeasurementsText}"/>
                     <TextBlock Classes="muted" Text="{Binding PhaseDetail}"/>
                   </StackPanel>
                 </Border>
@@ -303,6 +325,199 @@
                 </Border>
               </StackPanel>
             </Grid>
+          </StackPanel>
+
+          <!-- ======================== Strategy -->
+          <StackPanel IsVisible="{Binding IsStrategy}" Spacing="16" MaxWidth="1100" HorizontalAlignment="Left">
+            <TextBlock Text="{Binding StrategyGameText}" Foreground="{Binding StrategyGameBrush}"/>
+            <TextBlock Classes="muted" Text="{Binding StrategyFeedback}" Foreground="{StaticResource Processing}"/>
+            <Grid ColumnDefinitions="*,*">
+              <Border Classes="panel" Margin="0,0,8,0">
+                <StackPanel Spacing="10">
+                  <TextBlock Classes="h3" Text="CONTROL MODE"/>
+                  <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Button Content="Autonomous" Classes.accent="{Binding IsModeAutonomous}" Command="{Binding SetModeAutonomousCommand}" IsEnabled="{Binding CanEditStrategy}"
+                            ToolTip.Tip="SynthNode chooses focus and objectives from game conditions"/>
+                    <Button Content="Directed" Classes.accent="{Binding IsModeDirected}" Command="{Binding SetModeDirectedCommand}" IsEnabled="{Binding CanEditStrategy}"
+                            ToolTip.Tip="You choose a focus or an objective queue; SynthNode decides how"/>
+                    <Button Content="Manual" Classes.accent="{Binding IsModeManual}" Command="{Binding SetModeManualCommand}" IsEnabled="{Binding CanEditStrategy}"
+                            ToolTip.Tip="You set the emphasis, module enablement and priorities"/>
+                  </StackPanel>
+                  <TextBlock Classes="muted" Text="{Binding ModeMeaning}"/>
+                  <TextBlock Classes="label" Text="Changing mode never enables a module you disabled and never restarts the runtime. Workers already running finish their current operation."/>
+                </StackPanel>
+              </Border>
+              <Border Grid.Column="1" Classes="panel" Margin="8,0,0,0">
+                <StackPanel Spacing="10">
+                  <TextBlock Classes="h3" Text="FOCUS"/>
+                  <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto">
+                    <TextBlock Text="Primary" VerticalAlignment="Center" Margin="0,0,12,6"/>
+                    <ComboBox Grid.Column="1" ItemsSource="{Binding PrimaryFocusChoices}" SelectedItem="{Binding PrimaryFocusInput}" IsEnabled="{Binding CanChooseFocus}" HorizontalAlignment="Stretch" Margin="0,0,0,6"/>
+                    <TextBlock Grid.Row="1" Text="Secondary" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                    <ComboBox Grid.Row="1" Grid.Column="1" ItemsSource="{Binding SecondaryFocusChoices}" SelectedItem="{Binding SecondaryFocusInput}" IsEnabled="{Binding CanChooseFocus}" HorizontalAlignment="Stretch"/>
+                  </Grid>
+                  <Button Content="Apply focus" Command="{Binding ApplyFocusCommand}" IsEnabled="{Binding CanChooseFocus}"/>
+                  <TextBlock Classes="muted" Text="{Binding FocusChooserHint}"/>
+                  <TextBlock Text="{Binding EffectiveFocusText, StringFormat='Current focus: {0}'}" FontWeight="SemiBold"/>
+                  <TextBlock Classes="muted" Text="{Binding ProfileText}"/>
+                </StackPanel>
+              </Border>
+            </Grid>
+
+            <Border Classes="panel">
+              <StackPanel Spacing="8">
+                <Grid ColumnDefinitions="*,Auto">
+                  <TextBlock Classes="h3" Text="CURRENT DIRECTION"/>
+                  <TextBlock Grid.Column="1" Classes="label" Text="{Binding LastChangeText}"/>
+                </Grid>
+                <TextBlock Text="{Binding DirectionText}" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                <TextBlock Classes="muted" Text="{Binding ReasonsText}"/>
+                <TextBlock Classes="muted" Text="{Binding PendingChangeText}" IsVisible="{Binding HasPendingChange}" Foreground="{StaticResource Processing}"/>
+                <TextBlock Classes="label" Text="CURRENT OBJECTIVE" Margin="0,6,0,0"/>
+                <TextBlock Text="{Binding CurrentObjectiveText}" TextWrapping="Wrap"/>
+                <StackPanel Orientation="Horizontal" Spacing="10" IsVisible="{Binding HasCurrentObjective}">
+                  <ProgressBar Width="300" Height="8" Minimum="0" Maximum="1" Value="{Binding CurrentObjectiveProgress}" Foreground="{StaticResource Accent}" VerticalAlignment="Center"/>
+                  <TextBlock Classes="label" Text="{Binding CurrentObjectiveProgressText}" VerticalAlignment="Center"/>
+                </StackPanel>
+                <TextBlock Classes="muted" Text="{Binding CurrentObjectiveBlockers}" IsVisible="{Binding HasObjectiveBlockers}" Foreground="{StaticResource Warning}"/>
+                <TextBlock Classes="label" Text="{Binding MeasurementsText}" Margin="0,6,0,0"/>
+              </StackPanel>
+            </Border>
+
+            <Border Classes="panel">
+              <StackPanel Spacing="10">
+                <TextBlock Classes="h3" Text="OBJECTIVES"/>
+                <TextBlock Classes="muted" Text="Objectives are measurable outcomes checked against game telemetry. In Directed mode SynthNode works through your queue from the top; a blocked objective stays at the top with its reason until you move or suspend it. In other modes the queue is tracked and completions are recognised."/>
+                <WrapPanel Orientation="Horizontal">
+                  <ComboBox ItemsSource="{Binding ObjectiveTypeChoices}" SelectedItem="{Binding ObjectiveTypeInput}" Width="300" IsEnabled="{Binding CanEditStrategy}" Margin="0,0,8,6"/>
+                  <TextBox Text="{Binding ObjectiveValueInput}" Watermark="target value (e.g. 100, 10m, 64)" Width="210" IsVisible="{Binding ObjectiveNeedsValue}" Margin="0,0,8,6"/>
+                  <TextBox Text="{Binding ObjectiveNameInput}" Watermark="name (e.g. BruteSSH.exe, CyberSec)" Width="230" IsVisible="{Binding ObjectiveNeedsName}" Margin="0,0,8,6"/>
+                  <TextBox Text="{Binding ObjectiveReserveInput}" Watermark="reserve $ (optional)" Width="160" Margin="0,0,8,6"
+                           ToolTip.Tip="Money set aside for this objective: future automated spending cannot use it"/>
+                  <Button Classes="accent" Content="Add to queue" Command="{Binding AddObjectiveCommand}" IsEnabled="{Binding CanEditStrategy}" Margin="0,0,0,6"/>
+                </WrapPanel>
+                <TextBlock Classes="label" Text="{Binding ObjectiveTargetHint}" TextWrapping="Wrap"/>
+                <ItemsControl ItemsSource="{Binding ObjectiveRows}">
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:ObjectiveRow">
+                      <Border BorderBrush="{StaticResource Border}" BorderThickness="0,1,0,0" Padding="0,8">
+                        <Grid ColumnDefinitions="56,*,Auto">
+                          <TextBlock Classes="td" Text="{Binding Origin}" Foreground="{StaticResource Muted}" VerticalAlignment="Top"/>
+                          <StackPanel Grid.Column="1" Spacing="4">
+                            <StackPanel Orientation="Horizontal" Spacing="10">
+                              <TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                              <TextBlock Classes="pill" Text="{Binding State}" Foreground="{Binding StateBrush}" VerticalAlignment="Center"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                              <ProgressBar Width="200" Height="6" Minimum="0" Maximum="1" Value="{Binding Progress}" Foreground="{StaticResource Accent}" VerticalAlignment="Center"/>
+                              <TextBlock Classes="label" Text="{Binding ProgressText}"/>
+                            </StackPanel>
+                            <TextBlock Classes="muted" FontSize="12" Text="{Binding Detail}" IsVisible="{Binding HasDetail}"/>
+                          </StackPanel>
+                          <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="4" VerticalAlignment="Top">
+                            <Button Content="▲" ToolTip.Tip="Move up" IsVisible="{Binding CanMove}" Command="{Binding $parent[Window].((vm:MainViewModel)DataContext).ObjectiveUpCommand}" CommandParameter="{Binding Id}"/>
+                            <Button Content="▼" ToolTip.Tip="Move down" IsVisible="{Binding CanMove}" Command="{Binding $parent[Window].((vm:MainViewModel)DataContext).ObjectiveDownCommand}" CommandParameter="{Binding Id}"/>
+                            <Button Content="Suspend" IsVisible="{Binding CanSuspend}" Command="{Binding $parent[Window].((vm:MainViewModel)DataContext).ObjectiveSuspendCommand}" CommandParameter="{Binding Id}"/>
+                            <Button Content="Resume" IsVisible="{Binding CanResume}" Command="{Binding $parent[Window].((vm:MainViewModel)DataContext).ObjectiveResumeCommand}" CommandParameter="{Binding Id}"/>
+                            <Button Content="Cancel" IsVisible="{Binding CanCancel}" Command="{Binding $parent[Window].((vm:MainViewModel)DataContext).ObjectiveCancelCommand}" CommandParameter="{Binding Id}"/>
+                            <Button Content="Remove" IsVisible="{Binding IsPlayer}" Command="{Binding $parent[Window].((vm:MainViewModel)DataContext).ObjectiveRemoveCommand}" CommandParameter="{Binding Id}"/>
+                          </StackPanel>
+                        </Grid>
+                      </Border>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </StackPanel>
+            </Border>
+
+            <Border Classes="panel">
+              <StackPanel Spacing="6">
+                <TextBlock Classes="h3" Text="OPPORTUNITIES, LIMITATIONS AND BLOCKERS"/>
+                <ItemsControl ItemsSource="{Binding Insights}">
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:InsightRow">
+                      <Grid ColumnDefinitions="110,*" Margin="0,3">
+                        <TextBlock Classes="pill" Text="{Binding Kind}" Foreground="{Binding Brush}"/>
+                        <TextBlock Grid.Column="1" Text="{Binding Text}" TextWrapping="Wrap" FontSize="13"/>
+                      </Grid>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </StackPanel>
+            </Border>
+
+            <Grid ColumnDefinitions="*,*">
+              <Border Classes="panel" Margin="0,0,8,0">
+                <StackPanel Spacing="10">
+                  <TextBlock Classes="h3" Text="FINANCIAL POLICY"/>
+                  <TextBlock Classes="muted" Text="{Binding BudgetText}"/>
+                  <StackPanel Orientation="Horizontal" Spacing="8">
+                    <TextBlock Text="Minimum cash reserve" VerticalAlignment="Center"/>
+                    <TextBox Text="{Binding ReserveInput}" Width="120" Watermark="e.g. 1m"/>
+                  </StackPanel>
+                  <CheckBox Content="Allow automated spending (future modules)" IsChecked="{Binding AllowSpendingInput}"/>
+                  <Button Content="Save financial policy" Command="{Binding SaveBudgetCommand}" IsEnabled="{Binding CanEditStrategy}"/>
+                  <TextBlock Classes="label" Text="{Binding SpendingNote}" TextWrapping="Wrap"/>
+                </StackPanel>
+              </Border>
+              <Border Grid.Column="1" Classes="panel" Margin="8,0,0,0">
+                <StackPanel Spacing="10">
+                  <TextBlock Classes="h3" Text="STABILITY AND RESOURCES"/>
+                  <StackPanel Orientation="Horizontal" Spacing="8">
+                    <TextBlock Text="Minimum minutes between automatic focus changes" VerticalAlignment="Center" TextWrapping="Wrap" Width="250"/>
+                    <TextBox Text="{Binding DwellInput}" Width="70"/>
+                  </StackPanel>
+                  <StackPanel Orientation="Horizontal" Spacing="8">
+                    <TextBlock Text="Rooted RAM kept free for your scripts (%)" VerticalAlignment="Center" TextWrapping="Wrap" Width="250"/>
+                    <TextBox Text="{Binding NetworkReserveInput}" Width="70"/>
+                  </StackPanel>
+                  <Button Content="Save" Command="{Binding SaveStabilityCommand}" IsEnabled="{Binding CanEditStrategy}"/>
+                  <TextBlock Classes="label" Text="Your own changes (mode, focus, objectives) apply at once; only rule-driven changes wait. Home headroom is in Settings."/>
+                  <TextBlock Classes="muted" FontSize="12" Text="{Binding ResourcePlanText}"/>
+                </StackPanel>
+              </Border>
+            </Grid>
+
+            <Border Classes="panel">
+              <StackPanel Spacing="6">
+                <TextBlock Classes="h3" Text="FOCUS AVAILABILITY"/>
+                <TextBlock Classes="muted" Text="The full strategic vocabulary. Only implemented focuses can be selected; the others describe future modules and are never shown as running."/>
+                <ItemsControl ItemsSource="{Binding FocusRows}">
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:FocusRow">
+                      <Grid ColumnDefinitions="220,150,*" Margin="0,2">
+                        <TextBlock Text="{Binding Name}"/>
+                        <TextBlock Grid.Column="1" Text="{Binding Availability}" Foreground="{Binding Brush}"/>
+                        <TextBlock Grid.Column="2" Classes="muted" FontSize="12" Text="{Binding Detail}"/>
+                      </Grid>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </StackPanel>
+            </Border>
+
+            <Border Classes="panel">
+              <StackPanel Spacing="6">
+                <TextBlock Classes="h3" Text="DECISION HISTORY"/>
+                <TextBlock Classes="muted" Text="Significant decisions only, with the conditions behind them. Routine evaluations that change nothing are not recorded. Explanations are generated from structured data; no AI service is used."/>
+                <ItemsControl ItemsSource="{Binding DecisionRows}">
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:DecisionRow">
+                      <Border BorderBrush="{StaticResource Border}" BorderThickness="0,1,0,0" Padding="0,6">
+                        <Grid ColumnDefinitions="110,170,*">
+                          <TextBlock Classes="td" Text="{Binding Time}" Foreground="{StaticResource Muted}"/>
+                          <TextBlock Grid.Column="1" Classes="td" Text="{Binding Kind}" Foreground="{Binding Brush}"/>
+                          <StackPanel Grid.Column="2" Spacing="2">
+                            <SelectableTextBlock Text="{Binding Summary}" TextWrapping="Wrap" FontWeight="SemiBold" FontSize="13"/>
+                            <SelectableTextBlock Text="{Binding Details}" TextWrapping="Wrap" FontSize="12" Foreground="{StaticResource Muted}"/>
+                          </StackPanel>
+                        </Grid>
+                      </Border>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </StackPanel>
+            </Border>
           </StackPanel>
 
           <!-- ======================== Connections -->
@@ -479,7 +694,44 @@
           </StackPanel>
 
           <!-- ======================== Automation -->
-          <StackPanel IsVisible="{Binding IsAutomation}" Spacing="16" MaxWidth="980" HorizontalAlignment="Left">
+          <StackPanel IsVisible="{Binding IsAutomation}" Spacing="16" MaxWidth="1100" HorizontalAlignment="Left">
+            <Border Classes="panel">
+              <StackPanel Spacing="8">
+                <Grid ColumnDefinitions="*,Auto">
+                  <TextBlock Classes="h3" Text="MODULES"/>
+                  <TextBlock Grid.Column="1" Classes="label" Text="{Binding FocusLine}"/>
+                </Grid>
+                <TextBlock Classes="muted" Text="Every module takes part in strategic coordination: the strategy sets its emphasis and RAM share; the module plans its own operations. Disabled modules stay disabled in every control mode. Priority decides which module is served first when modules compete for the worker pool."/>
+                <TextBlock Classes="muted" Text="{Binding StrategyFeedback}" Foreground="{StaticResource Processing}"/>
+                <ItemsControl ItemsSource="{Binding ModuleRows}">
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:ModuleRow">
+                      <Border BorderBrush="{StaticResource Border}" BorderThickness="0,1,0,0" Padding="0,8">
+                        <Grid ColumnDefinitions="*,Auto">
+                          <StackPanel Spacing="3">
+                            <StackPanel Orientation="Horizontal" Spacing="10">
+                              <TextBlock Text="{Binding Name}" FontWeight="SemiBold"/>
+                              <TextBlock Classes="pill" Text="{Binding State}" Foreground="{Binding Brush}" VerticalAlignment="Center"/>
+                              <TextBlock Classes="label" Text="{Binding EnabledText}" VerticalAlignment="Center"/>
+                              <TextBlock Classes="label" Text="{Binding Priority, StringFormat='{}{0} priority'}" VerticalAlignment="Center"/>
+                            </StackPanel>
+                            <TextBlock Classes="muted" FontSize="13" Text="{Binding Summary}"/>
+                            <TextBlock FontSize="13" Text="{Binding Contribution}" TextWrapping="Wrap" Foreground="{StaticResource Accent}"/>
+                            <TextBlock Classes="muted" FontSize="12" Text="{Binding Blocking}" IsVisible="{Binding HasBlocking}" Foreground="{StaticResource Warning}"/>
+                            <TextBlock Classes="label" Text="{Binding Details}" TextWrapping="Wrap"/>
+                          </StackPanel>
+                          <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="4" VerticalAlignment="Top">
+                            <Button Content="{Binding ToggleText}" IsVisible="{Binding CanToggle}" Command="{Binding $parent[Window].((vm:MainViewModel)DataContext).ToggleModuleCommand}" CommandParameter="{Binding Id}"/>
+                            <Button Content="Priority −" Command="{Binding $parent[Window].((vm:MainViewModel)DataContext).ModulePriorityDownCommand}" CommandParameter="{Binding Id}"/>
+                            <Button Content="Priority +" Command="{Binding $parent[Window].((vm:MainViewModel)DataContext).ModulePriorityUpCommand}" CommandParameter="{Binding Id}"/>
+                          </StackPanel>
+                        </Grid>
+                      </Border>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </StackPanel>
+            </Border>
             <Border Classes="panel">
               <StackPanel Spacing="8">
                 <TextBlock Classes="h3" Text="BASIC HACKING"/>
