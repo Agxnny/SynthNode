@@ -1,4 +1,4 @@
-# Installing and setting up SynthNode (prototype 0.1.0)
+# Installing and setting up SynthNode (0.2.0)
 
 SynthNode runs on your computer and plays Bitburner's hacking game for you through a small script inside the game. It needs no account and no internet connection after download, and it costs nothing.
 
@@ -6,7 +6,7 @@ SynthNode runs on your computer and plays Bitburner's hacking game for you throu
 
 ## 1. Install
 
-1. Download `SynthNode-0.1.0-win-x64-setup.exe` (and its `.sha256` file) from the project's build artifacts or release page.
+1. Download `SynthNode-0.2.0-win-x64-setup.exe` (and its `.sha256` file) from the project's build artifacts or release page.
 2. Run it. Windows may say "Windows protected your PC", because the prototype is not code-signed. Choose **More info → Run anyway**.
 3. Follow the installer. It installs for your user only and does not ask for administrator rights.
 4. Start **SynthNode** from the Start menu.
@@ -31,6 +31,9 @@ The setup guide walks you through seven screens:
 - **Pause** starts nothing new; running workers finish their current operation.
 - **Stop** ends every SynthNode worker at once. Your own scripts keep running.
 - The status bar shows the connection, authentication and automation state. Values marked *stale* are the last ones seen; *unavailable* means SynthNode has no data yet.
+- **Strategy** decides what automation pursues. In *Autonomous* mode (the default) SynthNode picks the focus itself, for example money for the next port opener, and explains why. In *Directed* mode you choose a focus (money, hacking experience, balanced) or build an objective queue such as "reach hacking level 100, then $10m". In *Manual* mode you set a fixed emphasis. Objectives are checked against the game; ones SynthNode cannot achieve (buying programs, augmentations) are shown as blocked with the reason. A focus change applies to new operations; workers already running finish first, which can take a few minutes early in a game.
+- **Automation › Modules** lets you switch root management or basic hacking off and set their priority. SynthNode never switches a module back on by itself.
+- Strategy settings, objectives and history belong to the game you connected. Another save or installation gets its own.
 - Settings has an optional in-game status panel (1.6 GB of home RAM) and the home RAM SynthNode leaves free for you (4 GB by default).
 
 ## 4. When something happens

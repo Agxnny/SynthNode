@@ -5,7 +5,9 @@
 SynthNode is a planned free, open-source automation platform for the programming game Bitburner. Its goal is to make sophisticated automation accessible to beginners and experienced players alike.
 
 ## Status
-**Integrated prototype 0.1.0** (under owner review, not released). It covers the full path: install the Windows desktop application → it deploys its own Bitburner runtime through the official Remote API → one `run synthnode/kernel.js` in the game → key-based pairing → basic autonomous hacking across rooted servers, with Run/Pause/Stop and fail-closed behaviour on disconnect.
+**0.2.0: strategic intelligence and coordination** (on a pull request, under owner review, not released). SynthNode now decides what to pursue: Autonomous, Directed or Manual control, a strategic focus (money, hacking experience or balanced), measurable objectives with an ordered queue, module controls, financial reserves, and an explained decision history. See [STRATEGY.md](docs/architecture/STRATEGY.md), [decision 0005](docs/decisions/0005-strategic-coordination.md) and the [0.2.0 completion report](docs/development/COMPLETION_REPORT_0.2.0.md).
+
+**Integrated prototype 0.1.0** (pre-release). It covers the full path: install the Windows desktop application → it deploys its own Bitburner runtime through the official Remote API → one `run synthnode/kernel.js` in the game → key-based pairing → basic autonomous hacking across rooted servers, with Run/Pause/Stop and fail-closed behaviour on disconnect.
 
 Tested live on the Bitburner 3.0.2 browser build. The Windows installer is built in CI and awaits owner validation on Windows ([procedure](docs/development/OWNER_VALIDATION.md)).
 

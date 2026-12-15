@@ -1,5 +1,7 @@
 # RAM measurements (Bitburner 3.0.2)
 
+0.2.0 changes no script's RAM. `p-state` now also returns `exp.hacking`, a field of the `getPlayer()` result it already called; the live 0.2.0 run measured every script at its budget again (see [TEST_RESULTS.md](TEST_RESULTS.md)).
+
 **Measurement.** The **game-measured** values come from the official Remote API's `calculateRam`, which SynthNode calls on every deployment. They were captured in the live browser runs (`tests/live`, Bitburner v3.0.2, commit 5b36fe2) and match the static estimate from `tools/ns-ram-estimate.mjs` exactly. The deployment fails the "matches budget" check if any value changes.
 
 | Script | Role | Measured (GB) | Charged Netscript functions (besides 1.6 base) |
@@ -7,7 +9,7 @@
 | `synthnode/kernel.js` | persistent kernel | **3.40** | `exec` 1.3, `kill` 0.5 |
 | `synthnode/panel.js` | optional panel | 1.60 | none (`ui.*`, `print`, `clearLog`, ports are free) |
 | `synthnode/p-network.js` | probe: topology, hosts, processes | 3.00 | `scan`, `ps`, `hasRootAccess`, the `getServer*` getters, `getHackTime`/`getGrowTime`/`getWeakenTime` |
-| `synthnode/p-state.js` | probe: player, programs | 2.20 | `getPlayer`, `fileExists` |
+| `synthnode/p-state.js` | probe: player (including hacking experience from 0.2.0), programs | 2.20 | `getPlayer`, `fileExists` |
 | `synthnode/p-reset.js` | probe: BitNode, resets, Source-Files | 2.60 | `getResetInfo` |
 | `synthnode/p-target.js` | probe: target analysis | 3.80 | `hackAnalyze`, `growthAnalyze`, `getServerMaxMoney`, `getServerMoneyAvailable` |
 | `synthnode/a-root.js` | agent: port openers and NUKE | 2.00 | `brutessh` … `sqlinject`, `nuke`, `fileExists` |
