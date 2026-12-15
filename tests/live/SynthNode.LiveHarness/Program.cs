@@ -5,7 +5,8 @@
 // browser is driven only through player-level actions (Options › Remote API, Terminal, reload).
 // The pairing code is read from the Terminal, exactly as a player would copy it.
 //
-// Usage: dotnet run -- --dist <bitburner-src root> --out <evidence dir> [--minutes 6]
+// Usage: dotnet run -- --dist <bitburner-src root> --out <evidence dir> [--minutes 6] [--only all|strategy]
+// --only strategy runs setup, the strategic-coordination phase, and disconnect/restart persistence.
 using System.Diagnostics;
 using System.Globalization;
 using System.Net.WebSockets;
@@ -18,6 +19,7 @@ using SynthNode.Application.Deployment;
 using SynthNode.Application.Persistence;
 using SynthNode.Application.Security;
 using SynthNode.Core;
+using SynthNode.Core.Strategy;
 
 var argsMap = new Dictionary<string, string>();
 for (var i = 0; i + 1 < args.Length; i += 2) argsMap[args[i].TrimStart('-')] = args[i + 1];
@@ -109,6 +111,215 @@ var activityPump = Task.Run(async () => { while (true) { await Task.Delay(500); 
 var playerScript = "/** @param {NS} ns */\nexport async function main(ns) { for (;;) { await ns.asleep(1000); } }\n";
 var playerNotes = "My own notes. SynthNode must not touch this.\n";
 string Sha(string s) => Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(Encoding.UTF8.GetBytes(s)));
+
+// ------------------------------------------------------------------ strategic coordination phase
+var strategy = new JsonObject();
+results["strategy"] = strategy;
+(int Money, int Experience) Threads(SynthNodeService s) =>
+    (s.Snapshot.Jobs.Where(j => j.Op is not null && j.Purpose != HackPurpose.Experience).Sum(j => j.Threads),
+     s.Snapshot.Jobs.Where(j => j.Op is not null && j.Purpose == HackPurpose.Experience).Sum(j => j.Threads));
+JsonObject Observe(SynthNodeService s, string label)
+{
+    var snap = s.Snapshot;
+    var a = snap.Strategic;
+    var (m, x) = Threads(s);
+    var o = new JsonObject
+    {
+        ["label"] = label, ["mode"] = a?.Mode.ToString(), ["focus"] = a?.EffectiveFocus.ToString(), ["emphasis"] = a?.Profile.Emphasis.ToString(),
+        ["moneyShare"] = a?.Profile.MoneyShare, ["direction"] = a?.Direction, ["reasons"] = new JsonArray((a?.Reasons ?? []).Select(r => (JsonNode?)r).ToArray()),
+        ["objective"] = a?.CurrentObjective is { } co ? $"{co.Description} [{co.State}] {co.CurrentText}" : null,
+        ["moneyThreads"] = m, ["experienceThreads"] = x, ["income"] = snap.IncomePerSec, ["expPerSec"] = snap.ExperiencePerSec,
+        ["hacking"] = snap.Player?.Value.Hacking, ["money"] = snap.Player?.Value.Money,
+        ["measurements"] = new JsonArray((a?.Measurements ?? []).Select(r => (JsonNode?)r).ToArray()),
+        ["modules"] = new JsonArray((a?.Modules ?? []).Select(md => (JsonNode?)$"{md.Name}: {md.Lifecycle} ({md.Summary})").ToArray()),
+    };
+    Note($"strategy[{label}] {o.ToJsonString()}");
+    return o;
+}
+async Task StrategyPhase(SynthNodeService s)
+{
+    // 1. Autonomous decision on a fresh save.
+    Check("strategy: assessment available for the connected game", await WaitFor(() => s.Snapshot.Strategic?.HasTelemetry == true, TimeSpan.FromSeconds(20), "strategy"),
+        $"game {s.Snapshot.StrategyGameName}");
+    var auto = s.Snapshot.Strategic!;
+    strategy["autonomous"] = Observe(s, "autonomous");
+    Check("strategy: Autonomous by default with a rule-based focus and reasons",
+        auto.Mode == ControlMode.Autonomous && auto.EffectiveFocus is FocusId.MoneyGeneration or FocusId.HackingExperience or FocusId.BalancedProgression && auto.Reasons.Count > 0,
+        $"{FocusCatalog.Name(auto.EffectiveFocus)}: {auto.Reasons.FirstOrDefault()}");
+    Check("strategy: decision recorded in history and Activity",
+        s.Snapshot.Decisions.Any(d => d.Kind == DecisionKind.FocusChanged) && s.Snapshot.Activity.Any(a => a.Category == "strategy"),
+        s.Snapshot.Decisions.FirstOrDefault(d => d.Kind == DecisionKind.FocusChanged)?.Summary ?? "");
+    var focuses = auto.Focuses;
+    Check("strategy: focus availability reflects implementation and game capabilities",
+        focuses.Single(f => f.Id == FocusId.MoneyGeneration).Selectable && !focuses.Single(f => f.Id == FocusId.GangDevelopment).Selectable,
+        string.Join("; ", focuses.Select(f => $"{f.Name}={f.Availability}")));
+
+    // 2. Directed Money then Directed Experience: different behaviour in the game.
+    var instance = s.Snapshot.Runtime?.InstanceId;
+    Check("strategy: Directed mode accepted", (await s.SetControlModeAsync(ControlMode.Directed)).Ok);
+    Check("strategy: Money generation selected", (await s.SetFocusAsync(FocusId.MoneyGeneration, null)).Ok);
+    await Task.Delay(TimeSpan.FromSeconds(75));
+    var money = Observe(s, "directed-money");
+    strategy["directedMoney"] = money;
+    var (mm, mx) = Threads(s);
+    Check("strategy: Money focus runs money operations only", s.Snapshot.Strategic!.Profile.Emphasis == HackingEmphasis.Money && mm > 0 && mx == 0,
+        $"{mm} money thread(s), {mx} experience thread(s)");
+
+    Check("strategy: Hacking experience selected", (await s.SetFocusAsync(FocusId.HackingExperience, null)).Ok);
+    var levelBefore = s.Snapshot.Player?.Value.Hacking ?? 0;
+    // Running money workers finish their operation first (they are not killed), so the shift takes as long as
+    // the longest operation in flight: several minutes at hacking level 1-2.
+    var shiftClock = Stopwatch.StartNew();
+    var shifted = await WaitFor(() => Threads(s) is var t && t.Experience > t.Money, TimeSpan.FromMinutes(8), "experience operations to take over");
+    strategy["experienceShiftSeconds"] = Math.Round(shiftClock.Elapsed.TotalSeconds);
+    Note($"experience operations took over after {shiftClock.Elapsed.TotalSeconds:0} s (shifted={shifted})");
+    await WaitFor(() => s.Snapshot.ExperiencePerSec is > 0, TimeSpan.FromMinutes(3), "experience gain");
+    var exp = Observe(s, "directed-experience");
+    strategy["directedExperience"] = exp;
+    var (em, ex) = Threads(s);
+    Check("strategy: Experience focus moves most capacity to experience operations", s.Snapshot.Strategic!.Profile.Emphasis == HackingEmphasis.Experience && ex > em,
+        $"{em} money thread(s), {ex} experience thread(s); {string.Join(" | ", s.Snapshot.Strategic.Measurements)}");
+    Check("strategy: hacking experience is measured from game telemetry", s.Snapshot.ExperiencePerSec is > 0 || (s.Snapshot.Player?.Value.Hacking ?? 0) > levelBefore,
+        $"{s.Snapshot.ExperiencePerSec:0.###} exp/s; level {levelBefore} → {s.Snapshot.Player?.Value.Hacking}");
+
+    Check("strategy: Balanced selected", (await s.SetFocusAsync(FocusId.BalancedProgression, null)).Ok);
+    await Task.Delay(TimeSpan.FromSeconds(60));
+    var bal = Observe(s, "directed-balanced");
+    strategy["directedBalanced"] = bal;
+    var (bm, bx) = Threads(s);
+    Check("strategy: Balanced focus runs both money and experience operations", s.Snapshot.Strategic!.Profile.Emphasis == HackingEmphasis.Balanced && bm > 0 && bx > 0,
+        $"{bm} money thread(s), {bx} experience thread(s)");
+    Check("strategy: focus changes did not disrupt the runtime", s.Snapshot.Runtime?.InstanceId == instance && s.Snapshot.Phase == AutomationPhase.Running);
+
+    // 3. Objectives: tracked, completed from telemetry, blocked with reasons.
+    var level = s.Snapshot.Player?.Value.Hacking ?? 1;
+    Check("strategy: invalid objective refused", !(await s.AddObjectiveAsync(ObjectiveType.HackingLevel, 0, null, 0)).Ok);
+    Check("strategy: hacking level objective added", (await s.AddObjectiveAsync(ObjectiveType.HackingLevel, level + 2, null, 0)).Ok, $"target level {level + 2}");
+    var moneyTarget = Math.Ceiling((s.Snapshot.Player?.Value.Money ?? 0) + 20_000);
+    Check("strategy: money objective added", (await s.AddObjectiveAsync(ObjectiveType.Money, moneyTarget, null, 0)).Ok, Fmt.Money(moneyTarget));
+    Check("strategy: program objective added", (await s.AddObjectiveAsync(ObjectiveType.Program, null, "BruteSSH.exe", 0)).Ok);
+    Check("strategy: augmentation objective added", (await s.AddObjectiveAsync(ObjectiveType.Augmentation, null, "CashRoot Starter Kit", 0)).Ok);
+    await WaitFor(() => s.Snapshot.Strategic?.CurrentObjective?.Type == ObjectiveType.HackingLevel, TimeSpan.FromSeconds(10), "level objective active");
+    Check("strategy: the level objective directs strategy toward experience", s.Snapshot.Strategic?.EffectiveFocus == FocusId.HackingExperience,
+        s.Snapshot.Strategic?.Reasons.FirstOrDefault() ?? "");
+    Check("strategy: hacking level objective completed from game telemetry",
+        await WaitFor(() => s.Snapshot.Strategic?.Objectives.Any(o => o.Type == ObjectiveType.HackingLevel && o.State == ObjectiveState.Completed) == true, TimeSpan.FromMinutes(6), "level objective"),
+        s.Snapshot.Decisions.FirstOrDefault(d => d.Kind == DecisionKind.ObjectiveCompleted)?.Summary ?? Observe(s, "level-timeout")["objective"]?.ToString() ?? "");
+    Check("strategy: money objective completed from game telemetry",
+        await WaitFor(() => s.Snapshot.Strategic?.Objectives.Any(o => o.Type == ObjectiveType.Money && o.Origin == ObjectiveOrigin.Player && o.State == ObjectiveState.Completed) == true, TimeSpan.FromMinutes(6), "money objective"),
+        s.Snapshot.Decisions.FirstOrDefault(d => d.Kind == DecisionKind.ObjectiveCompleted)?.Summary ?? Observe(s, "money-timeout")["objective"]?.ToString() ?? "");
+    var program = await WaitFor(() => s.Snapshot.Strategic?.CurrentObjective is { Type: ObjectiveType.Program, State: ObjectiveState.Blocked }, TimeSpan.FromSeconds(20), "program objective blocked");
+    Check("strategy: program objective blocked with a reason (SynthNode does not buy programs)", program && s.Snapshot.Strategic!.CurrentObjective!.Blockers.Any(b => b.Contains("does not buy")),
+        string.Join(" ", s.Snapshot.Strategic?.CurrentObjective?.Blockers ?? []));
+    Check("strategy: unsupported augmentation objective reported, not attempted",
+        s.Snapshot.Strategic!.Insights.Any(i => i.Kind == InsightKind.Blocker && i.Text.Contains("CashRoot")),
+        string.Join(" | ", s.Snapshot.Strategic.Insights.Where(i => i.Text.Contains("CashRoot")).Select(i => i.Text)));
+    strategy["objectives"] = Observe(s, "objectives");
+    strategy["objectiveList"] = new JsonArray(s.Snapshot.Strategic.Objectives.Select(o => (JsonNode?)$"{o.Description} [{o.Origin}/{o.State}] {o.CurrentText} {string.Join(" ", o.Blockers)}").ToArray());
+
+    // 4. Module control: a disabled module stays disabled across a mode change.
+    Check("strategy: required network module cannot be disabled", !(await s.SetModulePreferenceAsync(ModuleIds.Network, false, null)).Ok);
+    Check("strategy: hacking module disabled", (await s.SetModulePreferenceAsync(ModuleIds.Hacking, false, null)).Ok);
+    var launches = s.Snapshot.Activity.Count(a => a.Message.StartsWith("Launched", StringComparison.Ordinal));
+    await Task.Delay(TimeSpan.FromSeconds(20));
+    Check("strategy: disabled hacking starts no new operations",
+        s.Snapshot.Activity.Count(a => a.Message.StartsWith("Launched", StringComparison.Ordinal)) == launches && s.Snapshot.Strategic!.Modules.Single(m => m.Id == ModuleIds.Hacking).Lifecycle == ModuleLifecycle.Disabled);
+    Check("strategy: Manual mode accepted", (await s.SetControlModeAsync(ControlMode.Manual)).Ok);
+    Check("strategy: Autonomous mode accepted", (await s.SetControlModeAsync(ControlMode.Autonomous)).Ok);
+    await Task.Delay(TimeSpan.FromSeconds(3));
+    Check("strategy: mode changes never re-enable a disabled module", s.Snapshot.StrategyConfig!.Module(ModuleIds.Hacking).Enabled == false
+        && s.Snapshot.Strategic!.Modules.Single(m => m.Id == ModuleIds.Hacking).Lifecycle == ModuleLifecycle.Disabled);
+    Check("strategy: hacking module re-enabled by the user", (await s.SetModulePreferenceAsync(ModuleIds.Hacking, true, null)).Ok);
+    Check("strategy: hacking resumes after re-enabling", await WaitFor(() => s.Snapshot.Jobs.Any(j => j.Op is not null), TimeSpan.FromSeconds(30), "hacking resumes"));
+    strategy["autonomousAgain"] = Observe(s, "autonomous-again");
+
+    // 5. Budget: authorisation only, no spending.
+    var budgetSaved = (await s.SetBudgetPolicyAsync(100_000, false)).Ok;
+    await WaitFor(() => s.Snapshot.Strategic?.Directive.Budget.Reserved >= 100_000, TimeSpan.FromSeconds(5), "budget view");
+    var bv = s.Snapshot.Strategic!.Directive.Budget;
+    Check("strategy: financial policy saved (spending stays authorisation-only)", budgetSaved && bv.Reserved >= 100_000 && s.Snapshot.StrategyConfig?.Budget.AllowAutomatedSpending == false,
+        $"reserved {Fmt.Money(bv.Reserved)}; {JsonSerializer.Serialize(bv)}");
+
+    // 6. Pause and Stop are reflected in the strategy.
+    await s.SetIntentAsync(AutomationIntent.Paused);
+    await Task.Delay(TimeSpan.FromSeconds(3));
+    Check("strategy: pause reported", s.Snapshot.Strategic!.Insights.Any(i => i.Code == "paused"));
+    await s.SetIntentAsync(AutomationIntent.Stopped);
+    await Task.Delay(TimeSpan.FromSeconds(3));
+    Check("strategy: stop reported and nothing runs", s.Snapshot.Strategic!.Insights.Any(i => i.Code == "stopped") && !s.Snapshot.Jobs.Any(j => j.Op is not null));
+    await s.SetIntentAsync(AutomationIntent.Running);
+    await WaitFor(() => s.Snapshot.Jobs.Count(j => j.Op is not null) >= 1, TimeSpan.FromSeconds(30), "running again");
+
+    // Leave a recognisable configuration for the persistence check after the desktop restarts.
+    await s.SetControlModeAsync(ControlMode.Directed);
+    await s.SetFocusAsync(FocusId.HackingExperience, FocusId.MoneyGeneration);
+    await Task.Delay(TimeSpan.FromSeconds(2));
+}
+void StrategyPersisted(SynthNodeService s)
+{
+    var c = s.Snapshot.StrategyConfig;
+    Check("strategy: configuration restored after desktop restart", c is { Mode: ControlMode.Directed, PrimaryFocus: FocusId.HackingExperience, SecondaryFocus: FocusId.MoneyGeneration },
+        c is null ? "none" : $"{c.Mode}, {c.PrimaryFocus} + {c.SecondaryFocus}");
+    Check("strategy: objectives and history restored after desktop restart",
+        s.Snapshot.Strategic?.Objectives.Any(o => o.Type == ObjectiveType.Program && o.Origin == ObjectiveOrigin.Player) == true && s.Snapshot.Decisions.Count > 5,
+        $"{s.Snapshot.Strategic?.Objectives.Count} objective(s), {s.Snapshot.Decisions.Count} decision(s)");
+    Check("strategy: desktop shutdown recorded in decision history", s.Snapshot.Decisions.Any(d => d.Kind == DecisionKind.AutomationSuspended),
+        s.Snapshot.Decisions.FirstOrDefault(d => d.Kind == DecisionKind.AutomationSuspended)?.Summary ?? "");
+}
+
+// Optional: hand the live game over to the real desktop application (same data directory, so the stored
+// pairing authenticates) and capture its pages with xdotool + ImageMagick under the current DISPLAY.
+async Task CaptureDesktopUi(string dll)
+{
+    async Task<string> Sh(string cmd)
+    {
+        using var p = Process.Start(new ProcessStartInfo("bash", ["-c", cmd]) { RedirectStandardOutput = true, UseShellExecute = false })!;
+        var o = await p.StandardOutput.ReadToEndAsync();
+        await p.WaitForExitAsync();
+        return o.Trim();
+    }
+    await svc!.DisposeAsync();
+    svc = null;
+    var psi = new ProcessStartInfo("dotnet", [dll]) { UseShellExecute = false, RedirectStandardOutput = true, RedirectStandardError = true };
+    psi.Environment["SYNTHNODE_DATA_DIR"] = dataDir;
+    using var app = Process.Start(psi)!;
+    app.OutputDataReceived += (_, _) => { };
+    app.ErrorDataReceived += (_, _) => { };
+    app.BeginOutputReadLine();
+    app.BeginErrorReadLine();
+    try
+    {
+        await Task.Delay(TimeSpan.FromSeconds(10));
+        var win = (await Sh("xdotool search --name SynthNode | head -1"));
+        Note($"desktop UI window {win}");
+        await Sh($"xdotool windowmove {win} 0 0 windowsize {win} 1600 1000");
+        await Task.Delay(1000);
+        await Sh("import -window root " + Path.Combine(outDir, "ui-0-setup.png"));
+        await Sh("xdotool mousemove 139 965 click 1"); // Skip setup for now
+        await Task.Delay(TimeSpan.FromSeconds(60)); // re-authentication, reconciliation, a few strategy evaluations
+        async Task Page(int y, string name, int scrolls = 0)
+        {
+            await Sh($"xdotool mousemove 60 {y} click 1");
+            await Task.Delay(1500);
+            await Sh("import -window root " + Path.Combine(outDir, $"ui-{name}.png"));
+            for (var i = 1; i <= scrolls; i++)
+            {
+                await Sh("xdotool mousemove 800 600 " + string.Concat(Enumerable.Repeat("click 5 ", 8)));
+                await Task.Delay(800);
+                await Sh("import -window root " + Path.Combine(outDir, $"ui-{name}-{i}.png"));
+            }
+        }
+        await Page(84, "1-overview", 1);
+        await Page(119, "2-strategy", 4);
+        await Page(259, "3-automation", 1);
+        await Page(294, "4-activity");
+        Check("desktop UI: live game captured in the real application", File.Exists(Path.Combine(outDir, "ui-2-strategy.png")));
+    }
+    finally
+    {
+        try { app.Kill(true); } catch { }
+    }
+}
 
 try
 {
@@ -227,6 +438,24 @@ try
     Check("workers distributed across several rooted hosts", await WaitFor(() => svc.Snapshot.Jobs.Where(j => j.Op is not null).Select(j => j.Host).Distinct().Count() >= 3, TimeSpan.FromSeconds(90), "distributed workers"),
         string.Join(", ", svc.Snapshot.Jobs.Where(j => j.Op is not null).GroupBy(j => j.Host).Select(g => $"{g.Key}×{g.Sum(j => j.Threads)}")));
     var homeWorkers = svc.Snapshot.Jobs.Where(j => j.Op is not null && j.Host == "home").Sum(j => j.Threads);
+    if (only == "strategy")
+    {
+        await StrategyPhase(svc);
+        var jobsAtLoss = svc.Snapshot.Jobs.Count(j => j.Op is not null);
+        await svc.DisposeAsync();
+        svc = null;
+        await Task.Delay(TimeSpan.FromSeconds(3));
+        var psS = await Terminal("ps", 500);
+        Check("strategy: connection loss stops managed automation", !psS.Contains("synthnode/w-"), $"{jobsAtLoss} job(s) before the desktop exited");
+        svc = await StartService();
+        lastActivity = 0;
+        Check("strategy: runtime re-authenticates after desktop restart", await WaitFor(() => svc.Snapshot.Runtime is not null && svc.Snapshot.Strategic?.HasTelemetry == true, TimeSpan.FromSeconds(40), "re-auth"));
+        StrategyPersisted(svc);
+        strategy["afterRestart"] = Observe(svc, "after-restart");
+        await Drive("screenshot", new { file = Path.Combine(outDir, "game-terminal.png") });
+        if (argsMap.TryGetValue("ui", out var uiDll)) await CaptureDesktopUi(uiDll);
+        goto Done;
+    }
     Note($"strategy: {svc.Snapshot.Strategy?.Objective} / {svc.Snapshot.Strategy?.NextAction} / {svc.Snapshot.Strategy?.Reason}");
 
 
@@ -367,6 +596,7 @@ try
         ["money"] = svc.Snapshot.Player?.Value.Money, ["hacking"] = svc.Snapshot.Player?.Value.Hacking, ["hackedTotal"] = svc.Snapshot.HackedTotal,
         ["rootedHosts"] = svc.Snapshot.Network?.Value.Hosts.Count(h => h.Rooted), ["totalRam"] = svc.Snapshot.Resources?.TotalRam,
     };
+Done:;
 }
 catch (Exception e)
 {
