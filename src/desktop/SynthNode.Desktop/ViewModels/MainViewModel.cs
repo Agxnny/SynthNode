@@ -41,12 +41,13 @@ public sealed partial class MainViewModel : ObservableObject
     private readonly string[] _displayProperties;
     private AppSnapshot? _s;
 
-    public MainViewModel(SynthNodeService? service, string? startupError = null)
+    public MainViewModel(SynthNodeService? service, string? startupError = null, Application.Updates.UpdateService? updates = null, Func<Task>? closeForUpdate = null)
     {
         _svc = service;
         StartupError = startupError;
         _displayProperties = typeof(MainViewModel).GetProperties(BindingFlags.Public | BindingFlags.Instance)
             .Where(p => p.SetMethod is null && p.Name is not nameof(StartupError)).Select(p => p.Name).ToArray();
+        InitUpdates(updates, closeForUpdate);
         if (service is not null)
         {
             DesktopIdInput = service.Snapshot.Desktop.SystemId;
