@@ -5,7 +5,7 @@ name: Automatic release
 # AUTO_RELEASE_PRERELEASE is set to "false". The version rules are in docs/development/RELEASES.md.
 #
 # Order of steps, so that a failed build never leaves a public release without its installer:
-#   1. compute the next version and stop if the commit already has a release tag;
+#   1. compute the next version, and stop if the commit is already in a released commit's history;
 #   2. create a draft release (the tag does not exist yet);
 #   3. build the installer from the commit and attach it (release.yml, called as a reusable workflow);
 #   4. publish the draft, which creates the tag on that commit.
@@ -59,9 +59,12 @@ jobs:
           set -euo pipefail
           sha="$(git rev-parse HEAD)"
           echo "sha=$sha" >> "$GITHUB_OUTPUT"
-          existing="$(git tag --points-at "$sha" | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' || true)"
+          # Stop if this commit is already part of a release: tagged itself, or an ancestor of a
+          # released commit (builds can finish out of order, and an older commit must never get
+          # a higher version than code that already contains it).
+          existing="$(git tag --list 'v*' --contains "$sha" | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | paste -sd ' ' - || true)"
           if [ -n "$existing" ]; then
-            echo "Commit $sha already has release tag $existing; nothing to do."
+            echo "Commit $sha is already contained in release tag(s) $existing; nothing to do."
             echo "skip=true" >> "$GITHUB_OUTPUT"
             exit 0
           fi

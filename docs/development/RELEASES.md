@@ -6,7 +6,7 @@ Every change merged to `main` produces a GitHub release automatically. The owner
 
 `.github/workflows/auto-release.yml` runs after the *Build and test* workflow finishes successfully for a push to `main`. It can also be started by hand from the Actions tab (*Automatic release → Run workflow*).
 
-1. **Version.** It computes the next version (rules below). If the commit already carries a release tag, for example because a person released it by hand, it stops.
+1. **Version.** It computes the next version (rules below). If the commit is already part of a release (it carries a release tag, or a released commit already contains it because builds finished out of order), it stops.
 2. **Draft.** It creates a draft release `vX.Y.Z` targeting the commit, titled `SynthNode X.Y.Z`, with a short note and GitHub's generated list of merged pull requests since the previous release.
 3. **Installer.** It calls `release.yml`, which runs the desktop tests on Windows, builds the unsigned installer with that version, and attaches `SynthNode-X.Y.Z-win-x64-setup.exe` and its `.sha256` file to the draft.
 4. **Publish.** It publishes the draft. Publishing creates the tag on the commit.
