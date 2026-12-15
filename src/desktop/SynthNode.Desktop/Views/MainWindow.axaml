@@ -91,6 +91,7 @@
                 <TextBlock Grid.Row="1" Text="Port" Classes="label" VerticalAlignment="Center" Margin="0,0,16,0"/>
                 <SelectableTextBlock Grid.Row="1" Grid.Column="1" Classes="mono" Text="{Binding RemoteApiPortText}"/>
               </Grid>
+              <TextBlock Classes="body" Text="4. Recommended: set 'Reconnection delay' to 5 (seconds) on the same page. The game's default of 0 means it never reconnects by itself, so after SynthNode restarts you would have to press Connect again."/>
               <TextBlock Classes="muted" Text="Leave 'Use wss' off. The Remote API lets SynthNode copy and check script files. It cannot start scripts; you start the runtime yourself in a later step."/>
               <Border Classes="panel">
                 <StackPanel Spacing="4">

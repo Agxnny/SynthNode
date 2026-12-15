@@ -10,9 +10,9 @@ This page records what was executed, where, and what the results were. "Automate
 | Node runtime tests (`tests/runtime`) | Linux, Node 22 | 36 of 36 passed |
 | Live scenario (`tests/live`) | Bitburner 3.0.2 browser build, headless Chromium, fresh save | 49 of 49 checks passed |
 | Self-contained Windows publish (`dotnet publish -r win-x64`) | Linux cross-publish | Succeeded |
-| Windows installer build (Inno Setup) | GitHub Actions `windows-latest` | Defined in CI; not run from this environment |
-| Windows install and desktop behaviour | Windows | **Not tested.** See [OWNER_VALIDATION.md](OWNER_VALIDATION.md) |
-| Steam build of the game | Windows | **Not tested** for this prototype |
+| Windows installer build (Inno Setup) | GitHub Actions `windows-latest` | Built by CI and attached to pre-release v0.1.0; desktop tests (including DPAPI) passed on Windows |
+| Windows install and desktop behaviour | Windows 26H2, by the owner | Passed (manual), see below |
+| Steam build of the game | Windows 26H2, by the owner | Passed (manual), see below |
 
 The integration tests in `IntegrationTests.cs` are simulated: they run the real Kestrel host, protocol, authentication and service loop, with a scripted runtime in place of the game.
 
@@ -57,6 +57,21 @@ After fixing two review findings (grow demand from stale analysis, and stale obs
 
 Earlier runs on the same build found problems that are now fixed: a kernel restart was refused after a kill, `--new-key` repeated after a reload, probes had no room on a fresh home, and the planner earned nothing in 16 minutes on a fresh save. The last of these led to the early-income share in the planner (25 % of capacity hacks the target while it is being prepared).
 
+## Owner validation on Windows (2026-12-15)
+
+The owner ran [OWNER_VALIDATION.md](OWNER_VALIDATION.md) with the v0.1.0 pre-release installer on Windows 26H2 and the Steam build of Bitburner. These results are manual and reported by the owner; they were not observed by the developer.
+
+| Section | Result |
+| --- | --- |
+| A. Install | Passed. No administrator prompt; per-user install. |
+| B. Onboarding (Remote API, deployment, kernel start, pairing, mistyped code, identities) | Passed. |
+| C. Automation (Run, other scripts counted as unrelated, Pause, Stop) | Passed. |
+| D. Connection loss, re-authentication, in-game panel, reload | Passed, with one finding: after SynthNode was restarted, the game's Remote API had to be reconnected by pressing *Connect*. The runtime re-authenticated by itself. Cause: Bitburner's *Reconnection delay* defaults to 0 (no automatic reconnect). The setup guide and docs now recommend setting it to 5 seconds. |
+| E. Reinstall keeps pairing and closes the running app | Passed. |
+| E. Uninstall removes the program and keeps `%LOCALAPPDATA%\SynthNode` | Passed (as designed). The owner noticed the remaining DPAPI credential file; the uninstaller now asks whether to delete the data too. That new prompt has not yet been run on Windows. |
+| E. Pairing code not present in plain text in `%LOCALAPPDATA%\SynthNode` | Passed (search for the code with and without separators found nothing). |
+| Key rotation with `--new-key` and re-pairing | Passed. |
+
 ## How to reproduce
 
 - Automated: see [BUILD_AND_PACKAGING.md](BUILD_AND_PACKAGING.md).
@@ -65,7 +80,6 @@ Earlier runs on the same build found problems that are now fixed: a kernel resta
 
 ## Not verified
 
-- Windows installation, Windows desktop behaviour and DPAPI credential storage on a real Windows machine.
-- The Steam (Electron) build of the game with this prototype.
+- The uninstaller's new question about deleting user data (added after the Windows validation).
 - The desktop UI showing live data from a game. The UI was rendered on Linux under Xvfb with no game connected (see the screenshots in `images/`). The live run drives the same service the UI reads from, but not the UI itself.
 - Throttling of the game in a background browser tab.

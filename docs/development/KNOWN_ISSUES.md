@@ -2,9 +2,8 @@
 
 ## Not yet verified
 
-- **Windows.** The installer and the desktop application have not been run on Windows. The installer is built only in CI (`windows-latest`). The UI has been rendered only on Linux under Xvfb, with no game connected. Use the owner validation procedure: [OWNER_VALIDATION.md](OWNER_VALIDATION.md).
-- **Steam build.** Live tests used the browser build of Bitburner 3.0.2. The runtime uses only APIs that both builds share, and the earlier feasibility prototype ran on Steam, but this integrated runtime has not run on Steam yet. The validation procedure covers it.
-- **The desktop UI with live game data.** The live harness drives the same `SynthNodeService` that the UI binds to, but the Avalonia views have not been exercised against a live game.
+- **Uninstaller data question.** Added after the owner's Windows validation (which passed on Windows 26H2 with Steam Bitburner; see [TEST_RESULTS.md](TEST_RESULTS.md)); not yet run on Windows.
+- **Remote API reconnect.** Bitburner's *Reconnection delay* defaults to 0, so the game does not reconnect its Remote API after SynthNode restarts unless the player sets it. The setup guide recommends 5 seconds; SynthNode cannot change game settings.
 - **Browser background-tab throttling.** A hidden tab can delay timers beyond the 5 s heartbeat timeout. The expected result is a fail-closed stop followed by automatic recovery. This has not been measured.
 
 ## Known limitations

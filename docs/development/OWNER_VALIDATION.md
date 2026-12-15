@@ -6,7 +6,7 @@ Record each result as pass or fail with a note, and attach screenshots where hel
 
 ## A. Install
 
-1. Download `SynthNode-0.1.0-win-x64-setup` from the pull request's CI run (Actions → *Build and test* → Artifacts). Compare the installer's SHA-256 (`Get-FileHash .\SynthNode-0.1.0-win-x64-setup.exe`) with the `.sha256` file.
+1. Download `SynthNode-0.1.0-win-x64-setup.exe` and its `.sha256` file from the release's assets (or, for an unreleased build, from the CI run's artifacts). Compare the installer's SHA-256 (`Get-FileHash .\SynthNode-0.1.0-win-x64-setup.exe`) with the `.sha256` file.
 2. Run the installer as a normal user. **Expect:** a SmartScreen warning (the installer is unsigned) and no administrator (UAC) prompt. The install goes to `%LOCALAPPDATA%\Programs\SynthNode`, with a Start menu entry and an optional desktop icon.
 3. Start SynthNode from the Start menu. **Expect:** a dark window with the setup guide (Welcome screen), no console window, and no firewall prompt (it listens on 127.0.0.1 only).
 4. Check that `%LOCALAPPDATA%\SynthNode\synthnode.db` was created.
@@ -14,7 +14,7 @@ Record each result as pass or fail with a note, and attach screenshots where hel
 ## B. Onboarding with Steam Bitburner
 
 5. Name the desktop (or press *Generate*) and continue.
-6. In Bitburner (Steam), go to Options → Remote API, set `127.0.0.1` / `12525`, and Connect. **Expect:** "Remote API connected" and the environment "Steam / desktop (Electron) build".
+6. In Bitburner (Steam), go to Options → Remote API, set `127.0.0.1` / `12525`, set *Reconnection delay* to `5`, and Connect. **Expect:** "Remote API connected" and the environment "Steam / desktop (Electron) build".
 7. Install the runtime. **Expect:** "Deployed runtime 0.1.0 to home: 14 written … verified by SHA-256", and a kernel RAM line reading 3.40 GB.
 8. In the game Terminal, run `run synthnode/kernel.js`. **Expect:** a pairing code in the Terminal, and SynthNode showing the runtime waiting for pairing.
 9. Paste a code with one character changed. **Expect:** refused with a message. Then paste the correct code. **Expect:** "Paired", then authenticated. Both IDs are visible on Connections and in the sidebar.
@@ -37,7 +37,7 @@ Record each result as pass or fail with a note, and attach screenshots where hel
 ## E. Update, uninstall, data
 
 19. Run the same installer again (simulated update). **Expect:** it closes SynthNode if it is running; afterwards the pairing and settings are still there (no new pairing needed).
-20. Uninstall via Settings → Apps. **Expect:** the program folder is removed, and `%LOCALAPPDATA%\SynthNode` remains (documented).
+20. Uninstall via Settings → Apps. **Expect:** a question whether to also delete your SynthNode data, with *No* as the default. Answer *No*: the program folder is removed and `%LOCALAPPDATA%\SynthNode` remains. Reinstall, uninstall again and answer *Yes*: `%LOCALAPPDATA%\SynthNode` is removed too.
 21. Search `%LOCALAPPDATA%\SynthNode` for the pairing code text. **Expect:** not found. Keys are DPAPI-encrypted in `credentials\`.
 
 ## F. Report back

@@ -122,7 +122,7 @@ public sealed partial class MainViewModel : ObservableObject
         return a.TotalSeconds < 60 ? $"{a.TotalSeconds:0} s ago" : a.TotalMinutes < 60 ? $"{a.TotalMinutes:0} min ago" : $"{a.TotalHours:0.#} h ago";
     }
 
-    private string Fresh<T>(Observed<T>? o) => o is null ? "unavailable" : S.Runtime is null ? $"stale · {Age(o.At)}" : o.Age > StaleAfter ? $"stale · {Age(o.At)}" : "live";
+    private string Fresh<T>(Observed<T>? o) => o is null ? "unavailable" : S.Runtime is null ? $"stale · {Age(o.At)}" : o.Age > StaleAfter ? $"stale · {Age(o.At)}" : $"live · {Age(o.At)}";
     private IBrush FreshBrush<T>(Observed<T>? o) => o is null ? Inactive : S.Runtime is null || o.Age > StaleAfter ? Warn : Healthy;
 
     public static string Money(double? v)
@@ -268,7 +268,7 @@ public sealed partial class MainViewModel : ObservableObject
     // ------------------------------------------------------------------ connections page
     public string RemoteApiDetail => S.RemoteApiConnected
         ? $"Connected since {S.RemoteApiSince?.ToLocalTime():HH:mm:ss}. Environment: {S.RemoteApiEnvironment}. Used for deployment, verification and RAM measurement only."
-        : $"Waiting for Bitburner. In the game open Options › Remote API, set hostname 127.0.0.1 and port {S.RemoteApiPort}, then press Connect.";
+        : $"Waiting for Bitburner. In the game open Options › Remote API, set hostname 127.0.0.1 and port {S.RemoteApiPort}, then press Connect. Set 'Reconnection delay' there to 5 so the game reconnects by itself after SynthNode restarts.";
     public string RemoteApiPortText => S.RemoteApiPort.ToString(CultureInfo.InvariantCulture);
     public string RuntimeDetail => S.Runtime is { } rt
         ? $"Game {rt.GameSystemId} · Bitburner {rt.GameVersion} ({rt.GamePlatform}) · runtime {rt.RuntimeVersion} · instance {rt.InstanceId[..8]} · key id {rt.KeyId} · kernel RAM {(rt.KernelRam is { } k ? Gb(k) : "—")}"

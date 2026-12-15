@@ -21,7 +21,7 @@ public sealed record ServiceOptions
     public TimeSpan Tick { get; init; } = TimeSpan.FromMilliseconds(250);
     public TimeSpan NetworkProbeInterval { get; init; } = TimeSpan.FromSeconds(10);
     public TimeSpan NetworkProbeIdleInterval { get; init; } = TimeSpan.FromSeconds(30);
-    public TimeSpan StateProbeInterval { get; init; } = TimeSpan.FromSeconds(15);
+    public TimeSpan StateProbeInterval { get; init; } = TimeSpan.FromSeconds(5);
     public TimeSpan PlanInterval { get; init; } = TimeSpan.FromSeconds(2);
 }
 
@@ -401,7 +401,7 @@ public sealed class SynthNodeService : IAsyncDisposable
     {
         if (!RemoteApi.IsConnected)
         {
-            Log("warning", "remote-api", "Bitburner Remote API disconnected. Deployment and new hosts are unavailable until it reconnects.");
+            Log("warning", "remote-api", "Bitburner Remote API disconnected. Deployment and new hosts are unavailable until it reconnects. The game reconnects by itself only if Options › Remote API › Reconnection delay is above 0; otherwise press Connect there.");
             return;
         }
         Log("info", "remote-api", $"Bitburner Remote API connected ({RemoteApi.Environment}).");
