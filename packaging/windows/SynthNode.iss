@@ -1,9 +1,9 @@
 ; SynthNode Windows installer (Inno Setup 6).
 ;
 ; Per-user installation: no administrator rights, installs to %LOCALAPPDATA%\Programs\SynthNode.
-; Application data (database, settings, pairing credentials) lives in %LOCALAPPDATA%\SynthNode and
-; is never written or removed by this installer, so updates and reinstalls keep configuration and
-; pairings. The installer is unsigned in this prototype; see docs/development/BUILD_AND_PACKAGING.md.
+; Application data (database, settings, pairing credentials) lives in %LOCALAPPDATA%\SynthNode. The
+; installer never writes it, so updates and reinstalls keep configuration and pairings. On an interactive
+; uninstall the user is asked whether to delete it as well (default: keep); a silent uninstall keeps it. The installer is unsigned in this prototype; see docs/development/BUILD_AND_PACKAGING.md.
 ;
 ; Build (from the repository root, after `dotnet publish`, see build-installer.ps1):
 ;   iscc /DAppVersion=0.1.0 /DPublishDir=..\..\artifacts\publish\win-x64 packaging\windows\SynthNode.iss
@@ -72,6 +72,27 @@ Name: "{autodesktop}\SynthNode"; Filename: "{app}\SynthNode.exe"; WorkingDir: "{
 Filename: "{app}\SynthNode.exe"; Description: "{cm:LaunchProgram,SynthNode}"; Flags: nowait postinstall skipifsilent
 
 [UninstallDelete]
-; Only the application folder. %LOCALAPPDATA%\SynthNode (settings, history, pairing credentials) is kept;
-; docs/user/INSTALL.md explains how to remove it.
+; Only the application folder. %LOCALAPPDATA%\SynthNode (settings, history, pairing credentials) is kept
+; unless the user chooses to delete it in the question below; docs/user/INSTALL.md explains manual removal.
 Type: dirifempty; Name: "{app}"
+
+[Code]
+procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
+var
+  DataDir: String;
+begin
+  if (CurUninstallStep = usPostUninstall) and (not UninstallSilent) then
+  begin
+    DataDir := ExpandConstant('{localappdata}\SynthNode');
+    if DirExists(DataDir) and
+       (MsgBox('Also delete your SynthNode data?' + #13#10#13#10 +
+               'This removes pairing keys, settings and activity history in ' + DataDir + '.' + #13#10 +
+               'Choose No to keep them, so a later reinstall stays paired with your game.' + #13#10#13#10 +
+               'Your Bitburner save and its files are not affected either way.',
+               mbConfirmation, MB_YESNO or MB_DEFBUTTON2) = IDYES) then
+    begin
+      if not DelTree(DataDir, True, True, True) then
+        MsgBox('Some files in ' + DataDir + ' could not be deleted. You can delete the folder by hand.', mbError, MB_OK);
+    end;
+  end;
+end;

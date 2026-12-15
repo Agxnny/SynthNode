@@ -401,7 +401,7 @@ public sealed class SynthNodeService : IAsyncDisposable
     {
         if (!RemoteApi.IsConnected)
         {
-            Log("warning", "remote-api", "Bitburner Remote API disconnected. Deployment and new hosts are unavailable until it reconnects.");
+            Log("warning", "remote-api", "Bitburner Remote API disconnected. Deployment and new hosts are unavailable until it reconnects. The game reconnects by itself only if Options › Remote API › Reconnection delay is above 0; otherwise press Connect there.");
             return;
         }
         Log("info", "remote-api", $"Bitburner Remote API connected ({RemoteApi.Environment}).");

@@ -11,7 +11,7 @@ SynthNode runs on your computer and plays Bitburner's hacking game for you throu
 3. Follow the installer. It installs for your user only and does not ask for administrator rights.
 4. Start **SynthNode** from the Start menu.
 
-To uninstall, use Windows Settings → Apps → SynthNode. Your settings and pairing stay in `%LOCALAPPDATA%\SynthNode`; delete that folder too to remove everything.
+To uninstall, use Windows Settings → Apps → SynthNode. The uninstaller asks whether to also delete your data (pairing keys, settings and history in `%LOCALAPPDATA%\SynthNode`). The default is to keep it, so a reinstall stays paired. You can also delete that folder by hand later. Your Bitburner save is not affected either way.
 
 ## 2. First start
 
@@ -19,7 +19,7 @@ The setup guide walks you through seven screens:
 
 1. **Welcome.**
 2. **Name this desktop.** Type a name such as `MAIN-PC`, or press *Generate*. It is only a label.
-3. **Connect the Remote API.** In Bitburner, open *Options → Remote API*, enter hostname `127.0.0.1` and port `12525`, and press *Connect*. SynthNode shows "Remote API connected" and whether you use the Steam or the browser version.
+3. **Connect the Remote API.** In Bitburner, open *Options → Remote API*, enter hostname `127.0.0.1` and port `12525`, and press *Connect*. SynthNode shows "Remote API connected" and whether you use the Steam or the browser version. Also set *Reconnection delay* on that page to `5`. Its default of `0` means the game never reconnects by itself, so after SynthNode restarts you would have to press *Connect* again.
 4. **Install the runtime.** SynthNode checks your home computer for an existing installation and offers *Install*, *Repair* or *Update*. It copies its scripts into the `synthnode/` folder and checks each one. Your own scripts are never changed or deleted. If a file in `synthnode/` was not created by SynthNode, SynthNode stops and asks before replacing it.
 5. **Start the runtime.** In the game's Terminal, type the command shown, `run synthnode/kernel.js`. SynthNode cannot start scripts in the game by itself; this one command is the only one you type.
 6. **Pair.** The runtime prints a pairing code in the Terminal (13 groups of four letters and digits). Copy it into SynthNode and press *Pair*. You do this once per game. Lost the code? Run `run synthnode/kernel.js --show-code`.
@@ -38,7 +38,7 @@ The setup guide walks you through seven screens:
 | Situation | What SynthNode does |
 |---|---|
 | You close SynthNode or the connection drops | The game runtime stops all SynthNode workers within about 5 seconds and waits. Nothing runs unattended. |
-| You restart SynthNode | The runtime reconnects automatically. SynthNode checks the game state and resumes if it was running. |
+| You restart SynthNode | The runtime reconnects automatically. SynthNode checks the game state and resumes if it was running. The Remote API reconnects by itself only if its *Reconnection delay* is above 0; otherwise press *Connect* in the game. |
 | You reload the game | The game restarts the runtime; it reconnects by itself. |
 | You install augmentations or start a new BitNode | Run `run synthnode/kernel.js` again after the reset. SynthNode never changes your autoexec setting. |
 | A pairing code leaked, or you want a new one | Run `run synthnode/kernel.js --new-key` in the game and enter the new code in Connections. |
