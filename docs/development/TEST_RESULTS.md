@@ -43,11 +43,15 @@ The run used a fresh save with an 8 GB home and a player-owned script (`hog.js`,
 | Silent loss (network emulated offline): runtime silence before detection | 5,006 ms (heartbeat timeout 5 s) |
 | Time to stop managed workers once detected | 0 ms in both cases (9 and 8 workers killed) |
 | Desktop-side detection of a silent loss | Within the heartbeat timeout; the check took 14.3 s including setup |
-| First hack income on a fresh save | Within 2 minutes (sample at 120 s) |
-| Money hacked in 10 minutes, fresh save | $208,905 (hacking level 1 to 35) |
+| First hack income on a fresh save | Within 2 minutes (sample at 120 s); 7 minutes in the re-run below |
+| Money hacked in 10 minutes, fresh save | $208,905 (hacking level 1 to 35); $94,906 in the re-run |
 | Workers and hosts during the run | 50 workers on 7 hosts, 108 GB total RAM |
 
 Timings come from a single run on a shared cloud machine. They show the order of magnitude, not a benchmark.
+
+### Re-run after the review fixes (2026-12-15)
+
+After fixing two review findings (grow demand from stale analysis, and stale observations on reconnect), the same scenario passed 49 of 49 checks again. Income started later in this run: the first early hack had 3 threads instead of 12, because the game's hack analysis arrived before the first plan, and at hacking level 1 most hacks fail. Time to first income on a fresh save therefore varies between runs; two runs measured 2 and 7 minutes. The evidence folder holds the first run only.
 
 ### Earlier runs
 

@@ -140,8 +140,10 @@ public sealed class HackingPlanner(HackingSettings? settings = null)
             else if (h.Money < h.MaxMoney * Settings.MoneyThreshold)
             {
                 action = "grow"; reason = $"money is {Pct(h.Money, h.MaxMoney)} of maximum";
-                // Without the game's analysis yet, grow with the capacity available; with it, grow only as needed.
-                var growNeed = a is not null ? (int)Math.Ceiling(a.GrowThreadsToMax * 1.1) : int.MaxValue;
+                // Without the game's analysis yet, grow with the capacity available. With it, estimate from the
+                // threads needed to double money, applied to the money now: the cached GrowThreadsToMax was
+                // measured at the money of the analysis and is stale once a hack has landed.
+                var growNeed = GrowThreadsNeeded(a, h.Money, h.MaxMoney);
                 var budget = Allocator.CapacityThreads(capacity, ramG, consumed);
                 var g = Math.Min(growNeed - Flying(HackOp.Grow), (int)Math.Floor(budget * 0.85));
                 if (g > 0)
@@ -188,6 +190,15 @@ public sealed class HackingPlanner(HackingSettings? settings = null)
         var placements = Allocator.Place(capacity, ram, threads, consumed);
         foreach (var p in placements) steps.Add(new WorkerStep(script, p.Host, p.Threads, target, op));
         return placements.Sum(p => p.Threads);
+    }
+
+    /// <summary>Grow threads needed to bring <paramref name="money"/> back to <paramref name="maxMoney"/>, with a 10 % margin.</summary>
+    public static int GrowThreadsNeeded(TargetAnalysis? a, double money, double maxMoney)
+    {
+        if (a is null || a.GrowThreadsDouble <= 0 || money <= 0 || maxMoney <= 0) return int.MaxValue;
+        if (money >= maxMoney) return 0;
+        var threads = a.GrowThreadsDouble * Math.Log2(maxMoney / money) * 1.1;
+        return threads >= int.MaxValue ? int.MaxValue : Math.Max(1, (int)Math.Ceiling(threads));
     }
 
     private static string Pct(double v, double max) => max <= 0 ? "—" : $"{100 * v / max:0}%";
