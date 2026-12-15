@@ -147,7 +147,9 @@ public sealed class StrategyEngine
         Config = Config with { Mode = mode };
         Epoch++;
         _pending = null;
-        if (mode != ControlMode.Autonomous) CancelAutomatic(now, $"control mode changed to {mode}");
+        // Directed mode with automatic progression keeps rule-based direction, so its automatic objective stays valid.
+        var keepsRules = mode == ControlMode.Autonomous || (mode == ControlMode.Directed && Config.PrimaryFocus == FocusId.AutomaticProgression);
+        if (!keepsRules) CancelAutomatic(now, $"control mode changed to {mode}");
         Record(now, DecisionKind.ModeChanged, Explain.ModeChanged(previous, mode), [Explain.ModeMeaning(mode), "Module enablement and priorities are unchanged; workers already running finish their current operation."],
             previous: previous.ToString(), current: mode.ToString(), modules: [ModuleIds.Hacking]);
         Force("control mode changed by you");
@@ -286,7 +288,7 @@ public sealed class StrategyEngine
     // ================================================================== events
 
     /// <summary>The authenticated runtime connection was lost: pending plans and commitments are invalid.</summary>
-    public void OnDisconnected(DateTimeOffset now)
+    public void OnDisconnected(DateTimeOffset now, bool desktopClosing = false)
     {
         _pending = null;
         _budget.ReleaseAll();
@@ -294,7 +296,9 @@ public sealed class StrategyEngine
         Epoch++;
         if (_suspendedLogged) return;
         _suspendedLogged = true;
-        Record(now, DecisionKind.AutomationSuspended, "Automation suspended because the runtime connection was lost.",
+        Record(now, DecisionKind.AutomationSuspended, desktopClosing
+                ? "Automation suspended because SynthNode Desktop closed."
+                : "Automation suspended because the runtime connection was lost.",
             ["The runtime stops all SynthNode work when the connection is lost. Strategy is reassessed from fresh telemetry after reconnection."],
             modules: ModuleCoordinator.Descriptors.Select(d => d.Name).ToList());
         Force("runtime reconnected");
@@ -638,8 +642,9 @@ public sealed class StrategyEngine
         var openers = Programs.OpenerCount(game.Programs);
         var nuke = game.Programs.Contains(Programs.Nuke);
         bool Accessible(HostInfo h) => !h.IsHome && h.MaxMoney > 0 && (h.Rooted || (nuke && h.PortsRequired <= openers));
-        var hackable = net.Hosts.Where(h => !h.IsHome && h.Rooted && h.MaxMoney > 0 && h.RequiredHackingLevel <= level).ToList();
         var accessible = net.Hosts.Where(Accessible).ToList();
+        // Rooted, or rootable now with owned programs (root management roots them when automation runs).
+        var hackable = accessible.Where(h => h.RequiredHackingLevel <= level).ToList();
 
         // R1: nothing to hack within the current level.
         if (hackable.Count == 0)
@@ -677,7 +682,7 @@ public sealed class StrategyEngine
         {
             if (game.Player.Money < price)
                 return new Candidate(FocusId.MoneyGeneration, "r3-openers", "Generate money for the next port opener",
-                    [$"Money generation prioritised because insufficient funds are limiting progression: {portLocked} reachable server(s) need more port openers than the {openers} you own.",
+                    [$"Money generation prioritised because insufficient funds are limiting progression: {portLocked} server(s) need more port openers than the {openers} you own.",
                      $"The next opener, {nextOpener}, costs {Fmt.Money(price)} on the darkweb (the TOR router costs {Fmt.Money(Programs.TorRouterPrice)} if you do not own it). SynthNode does not buy programs; buy it in game."],
                     Profile(FocusId.MoneyGeneration, null, "port openers need money"), With(cond, ("next port opener", $"{nextOpener} ({Fmt.Money(price)})")),
                     ObjectiveType.Money, price, true);

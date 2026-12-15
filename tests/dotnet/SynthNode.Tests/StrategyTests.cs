@@ -79,6 +79,22 @@ internal static class S
 public class AutonomousDirectorTests
 {
     [Fact]
+    public void Fresh_save_before_rooting_counts_rootable_targets_and_hacking_waits_for_root_management()
+    {
+        // Live finding: before Run, nothing but home is rooted. Rootable level-1 servers are still targets.
+        var unrooted = Net.Snapshot(0, S.EarlyNet().Hosts.Select(h => h.IsHome || h.PortsRequired > 0 ? h : h with { Rooted = false }).ToArray());
+        var a = S.Engine().Evaluate(S.In(S.G(1, 1000), unrooted, S.T0, OperationalState.Stopped));
+        Assert.Equal(FocusId.MoneyGeneration, a.EffectiveFocus); // R3, not "no automation can contribute" or R1
+        var hacking = a.Modules.Single(m => m.Id == ModuleIds.Hacking);
+        Assert.Equal(ModuleLifecycle.WaitingForDependencies, hacking.Lifecycle);
+        Assert.Contains(hacking.Blocking, b => b.Contains("root management can root"));
+
+        // With root management disabled the lack of a target is a real lock.
+        var e = S.Engine(new StrategyConfiguration { Modules = new Dictionary<string, ModulePreference> { [ModuleIds.Root] = new(false) } });
+        Assert.Equal(ModuleLifecycle.Locked, e.Evaluate(S.In(S.G(1, 1000), unrooted, S.T0, OperationalState.Stopped)).Modules.Single(m => m.Id == ModuleIds.Hacking).Lifecycle);
+    }
+
+    [Fact]
     public void Fresh_save_prioritises_money_because_port_openers_are_unaffordable()
     {
         var e = S.Engine();
@@ -208,6 +224,26 @@ public class ControlModeTests
         Assert.Equal(FocusId.HackingExperience, a.EffectiveFocus);
         Assert.Equal(HackingProfile.ExperienceShare, a.Profile.MoneyShare);
         Assert.Contains(e.TakeDecisions(), d => d.Kind == DecisionKind.FocusChanged && d.Reasons.Any(r => r.Contains("you selected Hacking experience")));
+    }
+
+    [Fact]
+    public void Directed_automatic_progression_keeps_the_automatic_objective_without_churn()
+    {
+        var e = S.Engine();
+        var a = e.Evaluate(S.In(S.G(1, 1000), S.EarlyNet(), S.T0));
+        var auto = a.CurrentObjective!;
+        Assert.Equal(ObjectiveOrigin.Automatic, auto.Origin);
+        e.TakeDecisions();
+        Assert.True(e.SetMode(ControlMode.Directed, S.T0.AddSeconds(1)).Ok);
+        a = e.Evaluate(S.In(S.G(1, 1000), S.EarlyNet(), S.T0.AddSeconds(2)));
+        Assert.Equal(auto.Id, a.CurrentObjective!.Id); // the same objective, not cancelled and re-created
+        Assert.DoesNotContain(e.TakeDecisions(), d => d.Kind == DecisionKind.ObjectiveActivated);
+
+        // A fixed focus replaces rule-based direction, so the automatic objective is withdrawn.
+        Assert.True(e.SetFocus(FocusId.HackingExperience, null, S.T0.AddSeconds(3)).Ok);
+        a = e.Evaluate(S.In(S.G(1, 1000), S.EarlyNet(), S.T0.AddSeconds(4)));
+        Assert.Null(a.CurrentObjective);
+        Assert.Equal(ObjectiveState.Cancelled, e.Objectives.Single(o => o.Id == auto.Id).State);
     }
 
     [Fact]

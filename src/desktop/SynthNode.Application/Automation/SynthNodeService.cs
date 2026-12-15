@@ -160,6 +160,13 @@ public sealed partial class SynthNodeService : IAsyncDisposable
         _work.Writer.TryComplete();
         if (_loop is not null) { try { await _loop.ConfigureAwait(false); } catch (OperationCanceledException) { } }
         if (_server is not null) await _server.DisposeAsync().ConfigureAwait(false);
+        // The loop has ended, so the engine is no longer shared. Closing the desktop ends the runtime session
+        // (the runtime stops SynthNode work); record that in the decision history.
+        if (_session is not null && _engine is not null)
+        {
+            _engine.OnDisconnected(DateTimeOffset.UtcNow, desktopClosing: true);
+            PersistStrategy();
+        }
         Db.Dispose();
     }
 

@@ -105,9 +105,9 @@ public static class ModuleCoordinator
     public static ModuleDescriptor Descriptor(string id) => Descriptors.First(d => d.Id == id);
 
     public static IReadOnlyList<ModuleReport> Evaluate(ModuleFacts f, StrategyConfiguration config) =>
-        Descriptors.Select(d => EvaluateOne(d, f, config.Module(d.Id))).ToList();
+        Descriptors.Select(d => EvaluateOne(d, f, config.Module(d.Id), config.Module(ModuleIds.Root).Enabled)).ToList();
 
-    private static ModuleReport EvaluateOne(ModuleDescriptor d, ModuleFacts f, ModulePreference pref)
+    private static ModuleReport EvaluateOne(ModuleDescriptor d, ModuleFacts f, ModulePreference pref, bool rootEnabled)
     {
         var enabled = d.Required || pref.Enabled;
         var failures = f.ConsecutiveFailures.GetValueOrDefault(d.Id);
@@ -148,7 +148,7 @@ public static class ModuleCoordinator
         else if (d.Id == ModuleIds.Root)
             (state, summary) = Root(f, blocking);
         else
-            (state, summary) = Hacking(f, blocking);
+            (state, summary) = Hacking(f, blocking, rootEnabled);
 
         var health = state == ModuleLifecycle.Failed ? ModuleHealth.Failed
             : f.State == OperationalState.Disconnected ? ModuleHealth.Unknown
@@ -167,17 +167,23 @@ public static class ModuleCoordinator
         if (f.RootJobRunning) return (ModuleLifecycle.Active, "rooting servers now");
         if (f.RootCandidates > 0) return (ModuleLifecycle.Starting, $"{f.RootCandidates} server(s) can be rooted now");
         var openers = Programs.OpenerCount(f.Programs);
-        if (f.PortLockedServers > 0) blocking.Add($"{f.PortLockedServers} reachable server(s) need more port openers than the {openers} you own.");
+        if (f.PortLockedServers > 0) blocking.Add($"{f.PortLockedServers} server(s) need more port openers than the {openers} you own.");
         return (ModuleLifecycle.Active, f.PortLockedServers > 0
             ? $"all servers reachable with {openers} port opener(s) are rooted; {f.PortLockedServers} need more openers"
             : "every reachable server is rooted");
     }
 
-    private static (ModuleLifecycle, string) Hacking(ModuleFacts f, List<string> blocking)
+    private static (ModuleLifecycle, string) Hacking(ModuleFacts f, List<string> blocking, bool rootEnabled)
     {
         var cap = f.Capabilities.FirstOrDefault(c => c.Id == "hacking.basic");
         if (cap is { Status: CapabilityStatus.MissingPrerequisite } && f.HackingWorkerThreads == 0)
         {
+            // Not a game lock when root management can provide a target with the programs already owned.
+            if (rootEnabled && f.RootCandidates > 0)
+            {
+                blocking.Add($"No rooted target within hacking level yet; root management can root {f.RootCandidates} server(s) when automation runs.");
+                return (ModuleLifecycle.WaitingForDependencies, "waiting for root management to provide a target");
+            }
             blocking.Add(Capital(cap.Detail) + ".");
             return (ModuleLifecycle.Locked, cap.Detail);
         }
