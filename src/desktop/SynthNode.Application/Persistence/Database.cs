@@ -33,11 +33,11 @@ public sealed record InstallationRecord(string Host, string RuntimeVersion, stri
 /// SQLite persistence for configuration, identity, pairing records (no key material), installation
 /// records, activity and basic statistics. Credentials are stored separately (see Security).
 /// </summary>
-public sealed class Database : IDisposable
+public sealed partial class Database : IDisposable
 {
     private readonly SqliteConnection _db;
     private readonly object _gate = new();
-    public const int SchemaVersion = 1;
+    public const int SchemaVersion = 2;
 
     public Database(string path)
     {
@@ -83,12 +83,45 @@ public sealed class Database : IDisposable
                     at TEXT NOT NULL, money REAL, hacking INTEGER, income REAL, managed_ram REAL, workers INTEGER NOT NULL);
                 INSERT INTO meta(key, value) VALUES ('schema', '1');
                 """);
+            v = "1";
         }
-        else if (int.Parse(v, CultureInfo.InvariantCulture) > SchemaVersion)
-        {
+        var version = int.Parse(v, CultureInfo.InvariantCulture);
+        if (version > SchemaVersion)
             throw new InvalidOperationException($"The SynthNode database was created by a newer version (schema {v}). Update SynthNode Desktop.");
-        }
+        if (version < 2) MigrateToStrategy();
     }
+
+    /// <summary>
+    /// Schema 2 (SynthNode 0.2.0): strategic configuration, objectives and decision history, each keyed by
+    /// the game installation ID. Additive only: schema 1 data is untouched. One transaction, so an
+    /// interrupted migration leaves schema 1 intact and is retried on the next start.
+    /// </summary>
+    private void MigrateToStrategy() => Exec("""
+        BEGIN;
+        CREATE TABLE IF NOT EXISTS strategy_settings (
+            game_install_id TEXT NOT NULL, key TEXT NOT NULL, value TEXT NOT NULL,
+            PRIMARY KEY (game_install_id, key));
+        CREATE TABLE IF NOT EXISTS objectives (
+            id TEXT PRIMARY KEY,
+            game_install_id TEXT NOT NULL,
+            origin TEXT NOT NULL,
+            state TEXT NOT NULL,
+            position INTEGER NOT NULL,
+            updated_at TEXT NOT NULL,
+            json TEXT NOT NULL);
+        CREATE INDEX IF NOT EXISTS ix_objectives_game ON objectives(game_install_id);
+        CREATE TABLE IF NOT EXISTS decisions (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            decision_id TEXT NOT NULL,
+            game_install_id TEXT NOT NULL,
+            at TEXT NOT NULL,
+            kind TEXT NOT NULL,
+            summary TEXT NOT NULL,
+            json TEXT NOT NULL);
+        CREATE INDEX IF NOT EXISTS ix_decisions_game ON decisions(game_install_id, id);
+        UPDATE meta SET value='2' WHERE key='schema';
+        COMMIT;
+        """);
 
     // ------------------------------------------------------------------ settings
     public string? GetSetting(string key) => Scalar("SELECT value FROM settings WHERE key=$k", ("$k", key));
