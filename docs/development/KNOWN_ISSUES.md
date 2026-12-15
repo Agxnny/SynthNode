@@ -9,7 +9,7 @@
 
 ## Known limitations
 
-1. **Simple early-game targeting.** On a fresh save the planner targets `foodnstuff`, the best money-to-security server within half the player's level. While it is being prepared, a quarter of capacity hacks it anyway, so income starts within about 2 minutes (measured, see [TEST_RESULTS.md](TEST_RESULTS.md)). A target choice that accounts for preparation time is a candidate improvement.
+1. **Simple early-game targeting.** On a fresh save the planner targets `foodnstuff`, the best money-to-security server within half the player's level. While it is being prepared, a quarter of capacity hacks it anyway, so income starts within minutes (2 and 7 minutes in two measured runs, see [TEST_RESULTS.md](TEST_RESULTS.md)). A target choice that accounts for preparation time is a candidate improvement.
 2. **Basic strategy only.** There is no HWGW batching, no timing alignment, and no Formulas.exe use (out of scope).
 3. **One game at a time.** A second runtime is refused while one is active (close code 4009).
 4. **The in-game panel** is a tail window. It is restarted automatically only after a refused start (not enough RAM). If the player kills it, it stays closed until the runtime restarts or the setting is toggled.

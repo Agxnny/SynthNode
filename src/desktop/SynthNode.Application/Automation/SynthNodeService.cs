@@ -426,6 +426,11 @@ public sealed class SynthNodeService : IAsyncDisposable
         _ledger.ReleaseAll();
         _hostDeploy.Clear();
         _networkProbeJob = _stateProbeJob = _resetProbeJob = _targetProbeJob = _rootJob = null;
+        // Observations from an earlier session must not decide where reconciliation probes run, nor stand in for
+        // them: drop them so the first probes bootstrap on home and planning waits for fresh data.
+        _network = null;
+        _game = null;
+        _analysis.Clear();
         _runtime = new RuntimeView(rt.GameInstallId, Validate.Display(rt.SystemId, 32), rt.InstanceId, Validate.Display(rt.Version, 16),
             Validate.Display(h.Game?.Version, 16), Validate.Display(h.Game?.Platform, 16), OriginPolicy.DescribeEnvironment(s.Origin),
             s.AuthenticatedAt ?? DateTimeOffset.UtcNow, null, null, h.KeyId!);

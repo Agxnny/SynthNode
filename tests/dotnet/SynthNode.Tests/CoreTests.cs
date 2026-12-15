@@ -251,6 +251,30 @@ public class HackingPlannerTests
     }
 
     [Fact]
+    public void Grow_demand_follows_current_money_not_the_cached_analysis()
+    {
+        // Analysed at full money (0 threads to max), then hacked down to half: grow must still be planned.
+        var n = Net.Snapshot(0, Net.Host("home", 8), Net.Host("big", 1024), Net.Host("n00dles", 4, maxMoney: 70000, money: 35000, minSec: 1, sec: 1));
+        var stale = new Dictionary<string, TargetAnalysis> { ["n00dles"] = new(0, "n00dles", 0.01, 0, 10) };
+        var d = new HackingPlanner(new HackingSettings { EarlyIncomeShare = 0 }).Plan(n, Net.Game(1, "NUKE.exe"), Caps(n), Ram, [], stale);
+        Assert.Equal(11, d.Steps.Where(s => s.Op == HackOp.Grow).Sum(s => s.Threads)); // 10 per doubling x 1 doubling x 1.1
+    }
+
+    [Theory]
+    [InlineData(70000, 0)]
+    [InlineData(35000, 11)]
+    [InlineData(17500, 22)]
+    public void Grow_threads_needed_scales_with_doublings(double money, int expected) =>
+        Assert.Equal(expected, HackingPlanner.GrowThreadsNeeded(new TargetAnalysis(0, "t", 0.01, 0, 10), money, 70000));
+
+    [Fact]
+    public void Grow_threads_needed_is_unbounded_without_analysis_or_money()
+    {
+        Assert.Equal(int.MaxValue, HackingPlanner.GrowThreadsNeeded(null, 100, 70000));
+        Assert.Equal(int.MaxValue, HackingPlanner.GrowThreadsNeeded(new TargetAnalysis(0, "t", 0.01, 0, 10), 0, 70000));
+    }
+
+    [Fact]
     public void Threads_already_in_flight_are_not_planned_again()
     {
         var n = Net.Snapshot(0, Net.Host("home", 8), Net.Host("big", 1024), Net.Host("n00dles", 4, maxMoney: 70000, money: 70000, minSec: 1, sec: 3));
