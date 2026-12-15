@@ -34,6 +34,7 @@ public sealed partial class SynthNodeService
         var recent = Db.RecentDecisions(gameInstallId, 200);
         _engine = new StrategyEngine(gameInstallId, config, Db.LoadObjectives(gameInstallId), recent);
         _engineGameName = gameName;
+        _savedConfig = _engine.Config;
         _decisions.Clear();
         _decisions.AddRange(recent);
         _plannerEpoch = -1;
@@ -54,12 +55,22 @@ public sealed partial class SynthNodeService
         _ => false,
     };
 
+    /// <summary>The configuration last written to the database (the engine replaces it on every change).</summary>
+    private StrategyConfiguration? _savedConfig;
+
     private void PersistStrategy()
     {
         var e = _engine;
         if (e is null) return;
         try
         {
+            // Evaluation can change the configuration itself (a "return to automatic progression" objective
+            // switches the mode), so changes are saved here as well as after player commands.
+            if (!ReferenceEquals(e.Config, _savedConfig))
+            {
+                Db.SaveStrategyConfiguration(e.GameInstallId, e.Config);
+                _savedConfig = e.Config;
+            }
             var decisions = e.TakeDecisions();
             var (changed, deleted) = e.TakeDirtyObjectives();
             if (changed.Count > 0 || deleted.Count > 0) Db.SaveObjectives(changed, deleted);
@@ -181,7 +192,11 @@ public sealed partial class SynthNodeService
     {
         if (_engine is null) return Task.FromResult((false, "Connect a game first: strategy settings belong to a game installation."));
         var r = action(_engine, DateTimeOffset.UtcNow);
-        if (r.Ok) Db.SaveStrategyConfiguration(_engine.GameInstallId, _engine.Config);
+        if (r.Ok)
+        {
+            Db.SaveStrategyConfiguration(_engine.GameInstallId, _engine.Config);
+            _savedConfig = _engine.Config;
+        }
         EvaluateStrategy();
         return Task.FromResult(r);
     });

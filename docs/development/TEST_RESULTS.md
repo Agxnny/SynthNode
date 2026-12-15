@@ -8,7 +8,7 @@ This page records what was executed, where, and what the results were. "Automate
 
 | Kind | Where | Result |
 | --- | --- | --- |
-| .NET unit and simulated integration tests (`tests/dotnet`) | Linux, .NET 10 SDK | 170 of 170 passed (103 existing + 67 new) |
+| .NET unit and simulated integration tests (`tests/dotnet`) | Linux, .NET 10 SDK | 172 of 172 passed (103 existing + 69 new) |
 | Node runtime tests (`tests/runtime`) | Linux, Node 22 | 36 of 36 passed |
 | Live strategy scenario (`tests/live`, `--only strategy --ui`) | Bitburner 3.0.2 browser build, headless Chromium, fresh save | 65 of 65 checks passed (final run; an earlier run also passed 65 of 65) |
 | Live 0.1.0 regression scenario (`tests/live`, default) | Same | 49 of 49 checks passed |

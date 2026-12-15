@@ -611,6 +611,24 @@ public class BudgetManagerTests
     }
 
     [Fact]
+    public void Objective_reserve_never_creates_purchasing_power()
+    {
+        // Review finding: $100 observed, $50 minimum reserve, $1,000 objective reserve.
+        var b = Budget(money: 100, reserve: 50, policy: new ModuleSpendingPolicy(true, null, null));
+        b.SetObjectiveReserves([("o1", 1000)]);
+        var big = b.Authorize("servers", 1000, "server", S.T0, "o1");
+        Assert.False(big.Approved);
+        Assert.Equal(BudgetRejection.InsufficientFunds, big.Rejection);
+        var ok = b.Authorize("servers", 50, "server", S.T0, "o1"); // cash 100 − minimum 50
+        Assert.True(ok.Approved);
+        Assert.False(b.Authorize("servers", 1, "server", S.T0, "o1").Approved);
+
+        // Revalidation applies the same bound after the money drops.
+        b.Observe(60, 2000, fresh: true);
+        Assert.False(b.Revalidate(ok.CommitmentId!).Approved);
+    }
+
+    [Fact]
     public void View_distinguishes_actual_reserved_pending_and_discretionary()
     {
         var b = Budget();

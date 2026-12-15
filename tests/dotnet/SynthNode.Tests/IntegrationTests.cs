@@ -202,6 +202,22 @@ public sealed class RuntimeEndpointIntegrationTests : IAsyncLifetime
     }
 
     [Fact]
+    public async Task Mode_change_made_by_the_objective_queue_is_persisted()
+    {
+        // Review finding: a "return to automatic progression" objective switches the mode during evaluation;
+        // that configuration change must be saved like a player command.
+        var (rt, _, _) = await PairAndAuthenticateAsync();
+        await WaitFor(() => _svc.Snapshot.StrategyConfig);
+        Assert.True((await _svc.SetControlModeAsync(SynthNode.Core.Strategy.ControlMode.Directed)).Ok);
+        Assert.True((await _svc.AddObjectiveAsync(SynthNode.Core.Strategy.ObjectiveType.ReturnToAutomatic, null, null, 0)).Ok);
+        await WaitFor(() => _svc.Snapshot.StrategyConfig?.Mode == SynthNode.Core.Strategy.ControlMode.Autonomous ? "auto" : null);
+        await _svc.SetIntentAsync(AutomationIntent.Stopped); // a round trip through the loop: the evaluation has been persisted
+        using (var db = new Database(Path.Combine(_dir.Path, "synthnode.db")))
+            Assert.Equal(SynthNode.Core.Strategy.ControlMode.Autonomous, db.LoadStrategyConfiguration(GameInstall).Mode);
+        await rt.DisposeAsync();
+    }
+
+    [Fact]
     public async Task Wrong_key_fails_authentication()
     {
         var (rt0, _, key) = await PairAndAuthenticateAsync();

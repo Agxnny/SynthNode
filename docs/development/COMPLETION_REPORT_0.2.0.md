@@ -97,7 +97,7 @@ Modules do not implement global strategy; they read the directive.
 
 | Kind | Result |
 | --- | --- |
-| .NET unit and simulated integration tests | 170 of 170 passed (103 existing and 67 new) |
+| .NET unit and simulated integration tests | 172 of 172 passed (103 existing and 69 new) |
 | Node runtime tests | 36 of 36 passed |
 | Live strategy scenario, Bitburner 3.0.2 browser build | 65 of 65 checks passed (twice), including the real desktop app on the live game |
 | Live 0.1.0 regression scenario on 0.2.0 | 49 of 49 checks passed |

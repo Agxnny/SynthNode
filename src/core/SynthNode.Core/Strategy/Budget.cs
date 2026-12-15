@@ -77,18 +77,25 @@ public sealed class BudgetManager
     private BudgetView Compute(string? excludeCommitment)
     {
         var objectiveReserves = _objectiveReserves.Values.Sum();
-        // A commitment made for an objective draws from that objective's reserve first, so it is not counted twice.
-        var remaining = new Dictionary<string, double>(_objectiveReserves, StringComparer.Ordinal);
-        double outside = 0, pending = 0;
-        foreach (var c in _commitments.Values.Where(c => c.Id != excludeCommitment).OrderBy(c => c.CreatedAt))
-        {
-            pending += c.Amount;
-            var drawn = c.ObjectiveId is not null && remaining.TryGetValue(c.ObjectiveId, out var r) ? Math.Min(r, c.Amount) : 0;
-            if (c.ObjectiveId is not null && drawn > 0) remaining[c.ObjectiveId] = remaining[c.ObjectiveId] - drawn;
-            outside += c.Amount - drawn;
-        }
+        var pending = _commitments.Values.Where(c => c.Id != excludeCommitment).Sum(c => c.Amount);
+        var outside = OutsideReserves(excludeCommitment);
         var discretionary = _money is { } m ? Math.Max(0, m - Policy.MinimumReserve - objectiveReserves - outside) : 0;
         return new BudgetView(_money, Policy.MinimumReserve, objectiveReserves, pending, discretionary, _fresh && _money is not null, _commitments.Count);
+    }
+
+    /// <summary>Commitments not covered by their objective's reserve. A commitment made for an objective draws
+    /// from that reserve first, so it is not counted twice.</summary>
+    private double OutsideReserves(string? excludeCommitment)
+    {
+        var remaining = new Dictionary<string, double>(_objectiveReserves, StringComparer.Ordinal);
+        double outside = 0;
+        foreach (var c in _commitments.Values.Where(c => c.Id != excludeCommitment).OrderBy(c => c.CreatedAt))
+        {
+            var drawn = c.ObjectiveId is not null && remaining.TryGetValue(c.ObjectiveId, out var r) ? Math.Min(r, c.Amount) : 0;
+            if (drawn > 0) remaining[c.ObjectiveId!] = remaining[c.ObjectiveId!] - drawn;
+            outside += c.Amount - drawn;
+        }
+        return outside;
     }
 
     private double ObjectiveRemaining(string? objectiveId, string? excludeCommitment)
@@ -150,7 +157,12 @@ public sealed class BudgetManager
         if (_money is null) return Reject(BudgetRejection.NoTelemetry, "No money telemetry yet.");
         if (!_fresh) return Reject(BudgetRejection.StaleTelemetry, "Money telemetry is stale; the game's current money is unknown.");
         var view = Compute(excludeCommitment);
-        var available = view.Discretionary + ObjectiveRemaining(objectiveId, excludeCommitment);
+        // An objective's reserve earmarks money the player already has; it never adds purchasing power. So the
+        // unclamped headroom (money − minimum reserve − all objective reserves − commitments outside reserves)
+        // is credited with this objective's unused reserve, and the result can never exceed actual cash minus
+        // the minimum reserve, other objectives' reserves and other commitments.
+        var headroom = view.Actual!.Value - Policy.MinimumReserve - view.ObjectiveReserves - OutsideReserves(excludeCommitment);
+        var available = Math.Max(0, headroom + ObjectiveRemaining(objectiveId, excludeCommitment));
         if (amount > available)
             return Reject(BudgetRejection.InsufficientFunds,
                 $"{Fmt.Money(amount)} exceeds the available {Fmt.Money(available)} (money {Fmt.Money(view.Actual)}, reserved {Fmt.Money(view.Reserved)}, committed {Fmt.Money(view.PendingCommitments)}).");
