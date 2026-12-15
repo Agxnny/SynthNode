@@ -344,7 +344,7 @@
                             ToolTip.Tip="You set the emphasis, module enablement and priorities"/>
                   </StackPanel>
                   <TextBlock Classes="muted" Text="{Binding ModeMeaning}"/>
-                  <TextBlock Classes="label" Text="Changing mode never enables a module you disabled and never restarts the runtime. Workers already running finish their current operation."/>
+                  <TextBlock Classes="label" TextWrapping="Wrap" Text="Changing mode never enables a module you disabled and never restarts the runtime. Workers already running finish their current operation."/>
                 </StackPanel>
               </Border>
               <Border Grid.Column="1" Classes="panel" Margin="8,0,0,0">
@@ -380,7 +380,7 @@
                   <TextBlock Classes="label" Text="{Binding CurrentObjectiveProgressText}" VerticalAlignment="Center"/>
                 </StackPanel>
                 <TextBlock Classes="muted" Text="{Binding CurrentObjectiveBlockers}" IsVisible="{Binding HasObjectiveBlockers}" Foreground="{StaticResource Warning}"/>
-                <TextBlock Classes="label" Text="{Binding MeasurementsText}" Margin="0,6,0,0"/>
+                <TextBlock Classes="label" TextWrapping="Wrap" Text="{Binding MeasurementsText}" Margin="0,6,0,0"/>
               </StackPanel>
             </Border>
 
@@ -472,7 +472,7 @@
                     <TextBox Text="{Binding NetworkReserveInput}" Width="70"/>
                   </StackPanel>
                   <Button Content="Save" Command="{Binding SaveStabilityCommand}" IsEnabled="{Binding CanEditStrategy}"/>
-                  <TextBlock Classes="label" Text="Your own changes (mode, focus, objectives) apply at once; only rule-driven changes wait. Home headroom is in Settings."/>
+                  <TextBlock Classes="label" TextWrapping="Wrap" Text="Your own changes (mode, focus, objectives) apply at once; only rule-driven changes wait. Home headroom is in Settings."/>
                   <TextBlock Classes="muted" FontSize="12" Text="{Binding ResourcePlanText}"/>
                 </StackPanel>
               </Border>

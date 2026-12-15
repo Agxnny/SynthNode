@@ -27,15 +27,16 @@ public sealed partial class MainViewModel
 
     public string[] PrimaryFocusChoices { get; } = PrimaryChoiceIds.Select(FocusCatalog.Name).ToArray();
     public string[] SecondaryFocusChoices { get; } = new[] { "None" }.Concat(SecondaryChoiceIds.Select(FocusCatalog.Name)).ToArray();
-    public string[] ObjectiveTypeChoices { get; } = ObjectiveChoiceIds.Select(t =>
+    private static readonly string[] ObjectiveTypeNames = ObjectiveChoiceIds.Select(t =>
     {
         var i = ObjectiveCatalog.Get(t);
         return i.Name + i.Support switch { ObjectiveSupport.TrackedOnly => " (tracked only)", ObjectiveSupport.Unsupported => " (unsupported)", ObjectiveSupport.Partial => " (partly automated)", _ => "" };
     }).ToArray();
+    public string[] ObjectiveTypeChoices => ObjectiveTypeNames;
 
     [ObservableProperty] private string _primaryFocusInput = FocusCatalog.Name(FocusId.AutomaticProgression);
     [ObservableProperty] private string _secondaryFocusInput = "None";
-    [ObservableProperty] private string _objectiveTypeInput = "";
+    [ObservableProperty] private string _objectiveTypeInput = ObjectiveTypeNames[0];
     [ObservableProperty] private string _objectiveValueInput = "";
     [ObservableProperty] private string _objectiveNameInput = "";
     [ObservableProperty] private string _objectiveReserveInput = "";
@@ -61,7 +62,6 @@ public sealed partial class MainViewModel
         AllowSpendingInput = c.Budget.AllowAutomatedSpending;
         DwellInput = c.MinimumFocusDwell.TotalMinutes.ToString("0", CultureInfo.InvariantCulture);
         NetworkReserveInput = (c.NetworkReserveShare * 100).ToString("0", CultureInfo.InvariantCulture);
-        if (ObjectiveTypeInput.Length == 0) ObjectiveTypeInput = ObjectiveTypeChoices[0];
     }
 
     private StrategyAssessment? A => S.Strategic;
