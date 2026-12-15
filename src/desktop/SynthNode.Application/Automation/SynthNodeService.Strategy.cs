@@ -122,6 +122,8 @@ public sealed partial class SynthNodeService
                 PortLockedServers = net?.Hosts.Count(h => !h.IsHome && !h.Rooted && h.PortsRequired > openers) ?? 0,
                 FreeWorkerRam = capacity.Where(c => c.Eligibility == HostEligibility.Eligible).Sum(c => c.Free),
                 MinWorkerRam = minWorker,
+                HostsAwaitingWorkerFiles = capacity.Count(c => c.Eligibility == HostEligibility.NotDeployed),
+                RemoteApiConnected = RemoteApi.IsConnected,
                 ConsecutiveFailures = new Dictionary<string, int>(_moduleFailures),
             },
             WorkerCapacity = capacity,

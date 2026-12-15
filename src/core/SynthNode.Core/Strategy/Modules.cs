@@ -73,6 +73,10 @@ public sealed record ModuleFacts
     public int PortLockedServers { get; init; }
     public double FreeWorkerRam { get; init; }
     public double MinWorkerRam { get; init; } = 1.75;
+    /// <summary>Rooted hosts that cannot take workers until SynthNode's worker files are copied and verified there.</summary>
+    public int HostsAwaitingWorkerFiles { get; init; }
+    /// <summary>The game's Remote API is connected (needed to copy worker files).</summary>
+    public bool RemoteApiConnected { get; init; } = true;
     /// <summary>Consecutive refused or failed operations per module id (reset by a success).</summary>
     public IReadOnlyDictionary<string, int> ConsecutiveFailures { get; init; } = new Dictionary<string, int>();
 }
@@ -192,6 +196,10 @@ public static class ModuleCoordinator
         if (f.FreeWorkerRam < f.MinWorkerRam)
         {
             blocking.Add($"Only {f.FreeWorkerRam:0.##} GB of worker RAM is free; a worker needs {f.MinWorkerRam:0.##} GB.");
+            if (f.HostsAwaitingWorkerFiles > 0)
+                blocking.Add(f.RemoteApiConnected
+                    ? $"{f.HostsAwaitingWorkerFiles} rooted host(s) are waiting for worker files to be copied and verified."
+                    : $"{f.HostsAwaitingWorkerFiles} rooted host(s) need worker files, which are copied through the game's Remote API. Connect it in the game (Options › Remote API › Connect).");
             return (ModuleLifecycle.WaitingForResources, "no free execution RAM for workers");
         }
         return (ModuleLifecycle.Starting, "planning the first operations");

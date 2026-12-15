@@ -390,7 +390,7 @@
                 <TextBlock Classes="muted" Text="Objectives are measurable outcomes checked against game telemetry. In Directed mode SynthNode works through your queue from the top; a blocked objective stays at the top with its reason until you move or suspend it. In other modes the queue is tracked and completions are recognised."/>
                 <WrapPanel Orientation="Horizontal">
                   <ComboBox ItemsSource="{Binding ObjectiveTypeChoices}" SelectedItem="{Binding ObjectiveTypeInput}" Width="300" IsEnabled="{Binding CanEditStrategy}" Margin="0,0,8,6"/>
-                  <TextBox Text="{Binding ObjectiveValueInput}" Watermark="target value (e.g. 100, 10m, 64)" Width="210" IsVisible="{Binding ObjectiveNeedsValue}" Margin="0,0,8,6"/>
+                  <TextBox Text="{Binding ObjectiveValueInput}" Watermark="target value (e.g. 100, 10m, 64)" Width="250" IsVisible="{Binding ObjectiveNeedsValue}" Margin="0,0,8,6"/>
                   <TextBox Text="{Binding ObjectiveNameInput}" Watermark="name (e.g. BruteSSH.exe, CyberSec)" Width="230" IsVisible="{Binding ObjectiveNeedsName}" Margin="0,0,8,6"/>
                   <TextBox Text="{Binding ObjectiveReserveInput}" Watermark="reserve $ (optional)" Width="160" Margin="0,0,8,6"
                            ToolTip.Tip="Money set aside for this objective: future automated spending cannot use it"/>

@@ -518,6 +518,15 @@ public class ModuleCoordinatorTests
     }
 
     [Fact]
+    public void Waiting_for_resources_names_hosts_that_need_worker_files_and_the_remote_api()
+    {
+        var m = M(Facts(free: 0) with { HostsAwaitingWorkerFiles = 7, RemoteApiConnected = false }, ModuleIds.Hacking);
+        Assert.Equal(ModuleLifecycle.WaitingForResources, m.Lifecycle);
+        Assert.Contains(m.Blocking, b => b.StartsWith("7 rooted host(s) need worker files", StringComparison.Ordinal) && b.Contains("Remote API"));
+        Assert.Contains(M(Facts(free: 0) with { HostsAwaitingWorkerFiles = 2 }, ModuleIds.Hacking).Blocking, b => b.Contains("waiting for worker files"));
+    }
+
+    [Fact]
     public void Locked_hacking_reports_the_capability_reason()
     {
         var f = Facts() with { Capabilities = [new CapabilityView("hacking.basic", "Basic hacking", "Hacking", CapabilityStatus.MissingPrerequisite, "no rooted target within hacking level")] };

@@ -599,7 +599,7 @@ public sealed class StrategyEngine
                 {
                     ObjectiveSupport.Automated => $"{FocusCatalog.Name(focus)} serves it directly.",
                     ObjectiveSupport.Partial => $"{info.Note} {FocusCatalog.Name(focus)} supports the rest.",
-                    _ => $"SynthNode cannot complete it automatically ({info.Note}). {FocusCatalog.Name(focus)} continues in support until you complete it in game.",
+                    _ => $"SynthNode cannot complete it automatically ({info.Note.TrimEnd('.')}). {FocusCatalog.Name(focus)} continues in support until you complete it in game.",
                 });
                 if (!hacking.CanContribute) reasons.Add($"{hacking.Name} cannot contribute: {hacking.Summary}.");
                 return new Candidate(focus, $"objective:{head.Id}", $"Objective: {head.Description}", reasons, Profile(focus, null, "objective"), cond);
