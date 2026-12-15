@@ -6,4 +6,4 @@ For each task: inspect current repository; agree requirements and acceptance cri
 
 Keep specifications in docs/specifications, experiments in prototypes and reusable code in src. Distinguish proposed decisions from accepted decisions and measured findings from assumptions. No credentials or personal game data in commits.
 
-Branching and versioning policies are not yet finalized. Coordinate work to avoid overlapping changes; never force-push shared history. Public release and repository visibility changes require owner approval.
+Every change merged to `main` is released automatically as a pre-release; the version rules are in [RELEASES.md](RELEASES.md). The branching policy is not yet finalized. Coordinate work to avoid overlapping changes; never force-push shared history. Public release and repository visibility changes require owner approval.

@@ -26,3 +26,4 @@
   - Desktop: an Overview strategy card, a Strategy page and module controls on the Automation page.
   - `p-state` also reports hacking experience (RAM unchanged at 2.20 GB). Runtime and desktop version 0.2.0.
 - Proposed decision 0005 (strategic coordination layer).
+- Automatic releases: every change merged to `main` is released as a GitHub pre-release with the Windows installer attached, after the automated tests pass. Versions continue the patch series from the latest tag (`v0.2.1`, `v0.2.2`, …) unless `Directory.Build.props` starts a new line. See [RELEASES.md](docs/development/RELEASES.md).
