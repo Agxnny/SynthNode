@@ -118,6 +118,8 @@ The desktop decides everything; workers do one operation and exit.
 5. **Reassess** every 2 s; refresh the network every 10 s and the player every 15 s. Expansion happens automatically when new hosts become rooted.
 6. **Report.** Money hacked and income (60 s window of observed hack results) appear on the dashboard and in Activity.
 
+From 0.2.0 the strategic layer decides the hacking emphasis (money, balanced or experience) and passes a directive to the planner. Money operations follow steps 3–4 within their share of capacity; experience operations use a separate target. See [STRATEGY.md](STRATEGY.md).
+
 **Pause** accepts no new worker plans (the kernel refuses non-probe plans while paused); running workers finish. **Stop** kills every SynthNode job in the game. Neither touches player scripts.
 
 ## 9. Disconnected operation and recovery

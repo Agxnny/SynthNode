@@ -15,3 +15,14 @@
   - Per-user Inno Setup installer built in CI.
   - Node and .NET automated tests and a live browser-game harness.
 - Proposed decision 0004 (integrated prototype runtime model). No release has been published.
+- Added strategic intelligence and coordination (0.2.0, not released):
+  - A deterministic, rule-based strategy engine with Autonomous, Directed and Manual control modes, stability rules and template explanations ([STRATEGY.md](docs/architecture/STRATEGY.md)).
+  - The 20-category focus vocabulary with computed availability; primary and secondary priorities.
+  - Measurable objectives and an ordered objective queue, measured against game telemetry and stored per game installation.
+  - A module coordinator for network discovery, root management and basic hacking, with per-game enablement and priorities.
+  - A Budget Manager (reserves, permissions, limits, commitments, authorisation; no spending) and a Resource Coordinator on top of the resource ledger.
+  - The hacking planner splits capacity between money and experience operations according to the strategic focus.
+  - Decision history in the Strategy page and in Activity; schema v2 migration.
+  - Desktop: an Overview strategy card, a Strategy page and module controls on the Automation page.
+  - `p-state` also reports hacking experience (RAM unchanged at 2.20 GB). Runtime and desktop version 0.2.0.
+- Proposed decision 0005 (strategic coordination layer).

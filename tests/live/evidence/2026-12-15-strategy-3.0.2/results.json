@@ -1,0 +1,696 @@
+{
+  "strategy": {
+    "autonomous": {
+      "label": "autonomous",
+      "mode": "Autonomous",
+      "focus": "MoneyGeneration",
+      "emphasis": "Money",
+      "moneyShare": 1,
+      "direction": "Generate money for the next port opener",
+      "reasons": [
+        "Money generation prioritised because insufficient funds are limiting progression: 62 server(s) need more port openers than the 0 you own.",
+        "The next opener, BruteSSH.exe, costs $500k on the darkweb (the TOR router costs $200k if you do not own it). SynthNode does not buy programs; buy it in game."
+      ],
+      "objective": "Accumulate $500k [Active] $1.26k of $500k",
+      "moneyThreads": 50,
+      "experienceThreads": 0,
+      "income": null,
+      "expPerSec": null,
+      "hacking": 1,
+      "money": 1262,
+      "measurements": [
+        "Hacking level 1"
+      ],
+      "modules": [
+        "Network discovery: Active (network observed by temporary probes)",
+        "Root management: Active (all servers reachable with 0 port opener(s) are rooted; 62 need more openers)",
+        "Basic hacking: Starting (planning the first operations)"
+      ]
+    },
+    "directedMoney": {
+      "label": "directed-money",
+      "mode": "Directed",
+      "focus": "MoneyGeneration",
+      "emphasis": "Money",
+      "moneyShare": 1,
+      "direction": "Directed: Money generation",
+      "reasons": [
+        "Directed: you selected Money generation.",
+        "Use hacking capacity for the most productive money targets."
+      ],
+      "objective": null,
+      "moneyThreads": 50,
+      "experienceThreads": 0,
+      "income": 375.00000000000006,
+      "expPerSec": 0.6255764712006577,
+      "hacking": 2,
+      "money": 23762.000000000004,
+      "measurements": [
+        "Income $375/s (observed hacks, 60 s)",
+        "Hacking experience 0.7/s (player telemetry)",
+        "Hacking level 2"
+      ],
+      "modules": [
+        "Network discovery: Active (network observed by temporary probes)",
+        "Root management: Active (all servers reachable with 0 port opener(s) are rooted; 62 need more openers)",
+        "Basic hacking: Active (50 worker thread(s) running)"
+      ]
+    },
+    "experienceShiftSeconds": 132,
+    "directedExperience": {
+      "label": "directed-experience",
+      "mode": "Directed",
+      "focus": "HackingExperience",
+      "emphasis": "Experience",
+      "moneyShare": 0.1,
+      "direction": "Directed: Hacking experience",
+      "reasons": [
+        "Directed: you selected Hacking experience.",
+        "Use hacking capacity mainly for experience-efficient operations."
+      ],
+      "objective": null,
+      "moneyThreads": 9,
+      "experienceThreads": 41,
+      "income": null,
+      "expPerSec": 4.1144558980811015,
+      "hacking": 14,
+      "money": 46007.391875,
+      "measurements": [
+        "Hacking experience 0/s (player telemetry)",
+        "Hacking level 3"
+      ],
+      "modules": [
+        "Network discovery: Active (network observed by temporary probes)",
+        "Root management: Active (all servers reachable with 0 port opener(s) are rooted; 62 need more openers)",
+        "Basic hacking: Active (50 worker thread(s) running)"
+      ]
+    },
+    "directedBalanced": {
+      "label": "directed-balanced",
+      "mode": "Directed",
+      "focus": "BalancedProgression",
+      "emphasis": "Balanced",
+      "moneyShare": 0.5,
+      "direction": "Directed: Balanced progression",
+      "reasons": [
+        "Directed: you selected Balanced progression.",
+        "Split hacking capacity between money and hacking experience."
+      ],
+      "objective": null,
+      "moneyThreads": 9,
+      "experienceThreads": 41,
+      "income": null,
+      "expPerSec": 0.9744559140291539,
+      "hacking": 16,
+      "money": 46007.391875,
+      "measurements": [
+        "Hacking experience 0.97/s (player telemetry)",
+        "Hacking level 16"
+      ],
+      "modules": [
+        "Network discovery: Active (network observed by temporary probes)",
+        "Root management: Active (all servers reachable with 0 port opener(s) are rooted; 62 need more openers)",
+        "Basic hacking: Active (50 worker thread(s) running)"
+      ]
+    },
+    "objectives": {
+      "label": "objectives",
+      "mode": "Directed",
+      "focus": "MoneyGeneration",
+      "emphasis": "Money",
+      "moneyShare": 1,
+      "direction": "Objective: Acquire BruteSSH.exe",
+      "reasons": [
+        "Directed: pursuing your objective \u0027Acquire BruteSSH.exe\u0027.",
+        "SynthNode cannot complete it automatically (Tracked only: buy or create the program in game. SynthNode prioritises money meanwhile). Money generation continues in support until you complete it in game."
+      ],
+      "objective": "Acquire BruteSSH.exe [Blocked] not owned",
+      "moneyThreads": 12,
+      "experienceThreads": 38,
+      "income": null,
+      "expPerSec": 1.407458872684881,
+      "hacking": 26,
+      "money": 66482.68478685898,
+      "measurements": [
+        "Hacking experience 1.41/s (player telemetry)",
+        "Hacking level 26"
+      ],
+      "modules": [
+        "Network discovery: Active (network observed by temporary probes)",
+        "Root management: Active (all servers reachable with 0 port opener(s) are rooted; 62 need more openers)",
+        "Basic hacking: Active (50 worker thread(s) running)"
+      ]
+    },
+    "objectiveList": [
+      "Reach hacking level 18 [Player/Completed] level 24 of 18 ",
+      "Accumulate $66.01k [Player/Completed] $66.48k of $66.01k ",
+      "Acquire BruteSSH.exe [Player/Blocked] not owned SynthNode does not buy or create programs. Buy it in game from the darkweb for $500k (needs the TOR router, $200k) or create it; ownership is detected automatically.",
+      "Acquire augmentation CashRoot Starter Kit [Player/Pending] not observable Unsupported: owned augmentations are not observed by this version (it needs the Singularity API).",
+      "Accumulate $500k [Automatic/Cancelled] $1.26k of $500k "
+    ],
+    "autonomousAgain": {
+      "label": "autonomous-again",
+      "mode": "Autonomous",
+      "focus": "BalancedProgression",
+      "emphasis": "Balanced",
+      "moneyShare": 0.5,
+      "direction": "No automation can contribute",
+      "reasons": [
+        "Basic hacking cannot contribute: disabled by you; SynthNode will not start it. The focus is kept until it can."
+      ],
+      "objective": "Acquire BruteSSH.exe [Pending] not owned",
+      "moneyThreads": 12,
+      "experienceThreads": 0,
+      "income": 121.40194068784565,
+      "expPerSec": 0.6496283936113595,
+      "hacking": 26,
+      "money": 66482.68478685898,
+      "measurements": [
+        "Income $121.4/s (observed hacks, 60 s)",
+        "Hacking experience 0.65/s (player telemetry)",
+        "Hacking level 26"
+      ],
+      "modules": [
+        "Network discovery: Active (network observed by temporary probes)",
+        "Root management: Active (all servers reachable with 0 port opener(s) are rooted; 62 need more openers)",
+        "Basic hacking: Disabled (disabled by you; SynthNode will not start it)"
+      ]
+    },
+    "afterRestart": {
+      "label": "after-restart",
+      "mode": "Directed",
+      "focus": "MoneyGeneration",
+      "emphasis": "Money",
+      "moneyShare": 1,
+      "direction": "Objective: Acquire BruteSSH.exe",
+      "reasons": [
+        "Directed: pursuing your objective \u0027Acquire BruteSSH.exe\u0027.",
+        "SynthNode cannot complete it automatically (Tracked only: buy or create the program in game. SynthNode prioritises money meanwhile). Money generation continues in support until you complete it in game."
+      ],
+      "objective": "Acquire BruteSSH.exe [Blocked] not owned",
+      "moneyThreads": 0,
+      "experienceThreads": 0,
+      "income": null,
+      "expPerSec": null,
+      "hacking": 32,
+      "money": 66482.68478685898,
+      "measurements": [
+        "Hacking level 32"
+      ],
+      "modules": [
+        "Network discovery: Active (network observed by temporary probes)",
+        "Root management: Active (all servers reachable with 0 port opener(s) are rooted; 62 need more openers)",
+        "Basic hacking: WaitingForResources (no free execution RAM for workers)"
+      ]
+    }
+  },
+  "banner": "Bitburner v3.0.2 (5b36fe2)",
+  "ram": {
+    "synthnode/kernel.js": {
+      "measured": 3.4,
+      "expected": 3.4
+    },
+    "synthnode/panel.js": {
+      "measured": 1.6,
+      "expected": 1.6
+    },
+    "synthnode/p-network.js": {
+      "measured": 3,
+      "expected": 3
+    },
+    "synthnode/p-state.js": {
+      "measured": 2.2,
+      "expected": 2.2
+    },
+    "synthnode/p-reset.js": {
+      "measured": 2.6,
+      "expected": 2.6
+    },
+    "synthnode/p-target.js": {
+      "measured": 3.8,
+      "expected": 3.8
+    },
+    "synthnode/a-root.js": {
+      "measured": 2,
+      "expected": 2
+    },
+    "synthnode/w-hack.js": {
+      "measured": 1.7,
+      "expected": 1.7
+    },
+    "synthnode/w-grow.js": {
+      "measured": 1.75,
+      "expected": 1.75
+    },
+    "synthnode/w-weaken.js": {
+      "measured": 1.75,
+      "expected": 1.75
+    }
+  },
+  "memKernel": "[home /]\u003E mem synthnode/kernel.js\nThis script requires 3.40GB of RAM to run for 1 thread(s)\n  1.60GB | baseCost (misc)\n  1.30GB | exec (fn)\n  0.50GB | kill (fn)",
+  "runtime": {
+    "GameInstallId": "2d40b6b051716456d0861c5bc23a68ef",
+    "GameSystemId": "GAME-2D40B6",
+    "InstanceId": "725e2aaeed8e3ec7f9b1b91bf3acad3e",
+    "RuntimeVersion": "0.2.0",
+    "GameVersion": "3.0.2",
+    "GamePlatform": "Browser",
+    "Environment": "Browser build (http://127.0.0.1:8017)",
+    "AuthenticatedAt": "2026-12-15T03:29:37.476081\u002B00:00",
+    "LatencyMs": null,
+    "KernelRam": null,
+    "KeyId": "4826b7ff50257b75"
+  },
+  "freeAfterKernel": "[home /]\u003E free\nTotal:     8.00GB\nUsed:      5.00GB (62.50%)\nAvailable: 3.00GB",
+  "capabilities": [
+    {
+      "Id": "link.remote-api",
+      "Status": "Active",
+      "Detail": "connected (deployment and RAM measurement)"
+    },
+    {
+      "Id": "game.version",
+      "Status": "Supported",
+      "Detail": "Bitburner 3.0.2 is tested"
+    },
+    {
+      "Id": "runtime.kernel",
+      "Status": "Active",
+      "Detail": "authenticated"
+    },
+    {
+      "Id": "network.discovery",
+      "Status": "Active",
+      "Detail": "70 host(s) reachable"
+    },
+    {
+      "Id": "hacking.root",
+      "Status": "Unlocked",
+      "Detail": "0/5 port openers owned; 7 server(s) can be rooted now"
+    },
+    {
+      "Id": "program.brutessh.exe",
+      "Status": "MissingPrerequisite",
+      "Detail": "create or buy it in game"
+    },
+    {
+      "Id": "program.ftpcrack.exe",
+      "Status": "MissingPrerequisite",
+      "Detail": "create or buy it in game"
+    },
+    {
+      "Id": "program.relaysmtp.exe",
+      "Status": "MissingPrerequisite",
+      "Detail": "create or buy it in game"
+    },
+    {
+      "Id": "program.httpworm.exe",
+      "Status": "MissingPrerequisite",
+      "Detail": "create or buy it in game"
+    },
+    {
+      "Id": "program.sqlinject.exe",
+      "Status": "MissingPrerequisite",
+      "Detail": "create or buy it in game"
+    },
+    {
+      "Id": "hacking.basic",
+      "Status": "MissingPrerequisite",
+      "Detail": "no rooted target within hacking level"
+    },
+    {
+      "Id": "hacking.formulas",
+      "Status": "MissingPrerequisite",
+      "Detail": "not owned"
+    },
+    {
+      "Id": "game.singularity",
+      "Status": "MissingPrerequisite",
+      "Detail": "requires BitNode 4 or Source-File 4"
+    },
+    {
+      "Id": "game.gang",
+      "Status": "MissingPrerequisite",
+      "Detail": "requires BitNode 2 or Source-File 2"
+    },
+    {
+      "Id": "game.corporation",
+      "Status": "MissingPrerequisite",
+      "Detail": "requires BitNode 3 or Source-File 3"
+    },
+    {
+      "Id": "game.bladeburner",
+      "Status": "MissingPrerequisite",
+      "Detail": "requires BitNode 6 or Source-File 7"
+    },
+    {
+      "Id": "game.hacknet-servers",
+      "Status": "MissingPrerequisite",
+      "Detail": "requires BitNode 9 or Source-File 9"
+    },
+    {
+      "Id": "game.sleeves",
+      "Status": "MissingPrerequisite",
+      "Detail": "requires BitNode 10 or Source-File 10"
+    },
+    {
+      "Id": "game.stanek",
+      "Status": "MissingPrerequisite",
+      "Detail": "requires BitNode 13 or Source-File 13"
+    },
+    {
+      "Id": "ui.panel",
+      "Status": "Disabled",
+      "Detail": "off (enable in Settings)"
+    }
+  ],
+  "hogStart": "[foodnstuff /]\u003E run hog.js -t 1\nRunning script with 1 thread, pid 7 and args: [].",
+  "checks": [
+    {
+      "check": "desktop starts with a generated desktop system ID",
+      "pass": true,
+      "detail": "DESK-88391E"
+    },
+    {
+      "check": "Remote API connection detected",
+      "pass": true,
+      "detail": "Browser build (http://127.0.0.1:8017)"
+    },
+    {
+      "check": "fresh save: SynthNode not installed",
+      "pass": true,
+      "detail": "SynthNode is not installed in this game."
+    },
+    {
+      "check": "foreign file at a SynthNode path detected as conflict",
+      "pass": true,
+      "detail": "1 file(s) at SynthNode paths were not created by SynthNode. They are left untouched unless you choose to replace them."
+    },
+    {
+      "check": "deployment refuses to overwrite the foreign file",
+      "pass": true,
+      "detail": "Nothing was written: 1 file(s) are not owned by SynthNode: synthnode/w-hack.js. Confirm replacement to continue."
+    },
+    {
+      "check": "automatic deployment of runtime files with SHA-256 verification",
+      "pass": true,
+      "detail": "Deployed runtime 0.2.0 to home: 14 written, 0 already current, all 14 verified by SHA-256."
+    },
+    {
+      "check": "kernel native RAM measured at ~3.40 GB",
+      "pass": true,
+      "detail": "3.40 GB"
+    },
+    {
+      "check": "all executables match their RAM budget",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "installation verified as current",
+      "pass": true,
+      "detail": "SynthNode runtime 0.2.0 is installed and verified (14 files)."
+    },
+    {
+      "check": "modified owned file detected",
+      "pass": true,
+      "detail": "Installation needs repair: 0 missing, 1 modified."
+    },
+    {
+      "check": "repair requires confirmation, then restores the file",
+      "pass": true,
+      "detail": "Deployed runtime 0.2.0 to home: 1 written, 13 already current, all 14 verified by SHA-256."
+    },
+    {
+      "check": "missing file detected and repaired",
+      "pass": true,
+      "detail": "Installation needs repair: 1 missing, 0 modified."
+    },
+    {
+      "check": "runtime prints a pairing code in the Terminal",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "desktop detects the runtime waiting for pairing",
+      "pass": true,
+      "detail": "GAME-2D40B6"
+    },
+    {
+      "check": "mistyped pairing code is refused",
+      "pass": true,
+      "detail": "This code does not match the runtime that is waiting (expected key id 4826b7ff50257b75, the code gives e703eb6088a3c64a). Check for typos."
+    },
+    {
+      "check": "no command was executed before authentication",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "pairing code accepted",
+      "pass": true,
+      "detail": "Paired. Waiting for the runtime to authenticate\u2026"
+    },
+    {
+      "check": "mutual authentication succeeds",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "identities exchanged: game and desktop",
+      "pass": true,
+      "detail": "game GAME-2D40B6 (3.0.2, Browser); desktop Live Test Desk"
+    },
+    {
+      "check": "state reconciled before automation",
+      "pass": true,
+      "detail": "phase Stopped"
+    },
+    {
+      "check": "unauthenticated command rejected and connection closed",
+      "pass": true,
+      "detail": "{\u0022code\u0022:\u0022unauthenticated\u0022,\u0022message\u0022:\u0022authenticate first\u0022,\u0022type\u0022:\u0022error\u0022} / close 4003 4003"
+    },
+    {
+      "check": "capabilities discovered (BitNode, programs, network)",
+      "pass": true,
+      "detail": "link.remote-api=Active; game.version=Supported; runtime.kernel=Active; network.discovery=Active; hacking.root=Unlocked; program.brutessh.exe=MissingPrerequisite; program.ftpcrack.exe=MissingPrerequisite; program.relaysmtp.exe=MissingPrerequisite"
+    },
+    {
+      "check": "automation running",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "root access gained on reachable 0-port servers",
+      "pass": true,
+      "detail": "7 remote host(s) rooted"
+    },
+    {
+      "check": "workers distributed across several rooted hosts",
+      "pass": true,
+      "detail": "harakiri-sushi\u00D79, hong-fang-tea\u00D79, joesguns\u00D79, nectar-net\u00D79, sigma-cosmetics\u00D79, foodnstuff\u00D73, n00dles\u00D72"
+    },
+    {
+      "check": "strategy: assessment available for the connected game",
+      "pass": true,
+      "detail": "game GAME-2D40B6"
+    },
+    {
+      "check": "strategy: Autonomous by default with a rule-based focus and reasons",
+      "pass": true,
+      "detail": "Money generation: Money generation prioritised because insufficient funds are limiting progression: 62 server(s) need more port openers than the 0 you own."
+    },
+    {
+      "check": "strategy: decision recorded in history and Activity",
+      "pass": true,
+      "detail": "Strategic focus: Money generation. Generate money for the next port opener."
+    },
+    {
+      "check": "strategy: focus availability reflects implementation and game capabilities",
+      "pass": true,
+      "detail": "Automatic progression=Available; Balanced progression=Available; Money generation=Available; Hacking experience=Available; Infrastructure expansion=Partial; Program acquisition=NotImplemented; Player development=NotImplemented; Faction reputation=NotImplemented; Augmentation acquisition=NotImplemented; Hacknet development=NotImplemented; Stock market development=NotImplemented; Gang development=NotImplemented; Sleeve development=NotImplemented; Bladeburner progression=NotImplemented; Corporation development=NotImplemented; Stanek development=NotImplemented; IPvGO progression=NotImplemented; Darknet progression=NotImplemented; BitNode completion=NotImplemented; Custom objectives=Available"
+    },
+    {
+      "check": "strategy: Directed mode accepted",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "strategy: Money generation selected",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "strategy: Money focus runs money operations only",
+      "pass": true,
+      "detail": "50 money thread(s), 0 experience thread(s)"
+    },
+    {
+      "check": "strategy: Hacking experience selected",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "strategy: Experience focus moves most capacity to experience operations",
+      "pass": true,
+      "detail": "9 money thread(s), 41 experience thread(s); Hacking experience 0/s (player telemetry) | Hacking level 3"
+    },
+    {
+      "check": "strategy: hacking experience is measured from game telemetry",
+      "pass": true,
+      "detail": "4.114 exp/s; level 2 \u2192 14"
+    },
+    {
+      "check": "strategy: Balanced selected",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "strategy: Balanced focus runs both money and experience operations",
+      "pass": true,
+      "detail": "9 money thread(s), 41 experience thread(s)"
+    },
+    {
+      "check": "strategy: focus changes did not disrupt the runtime",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "strategy: invalid objective refused",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "strategy: hacking level objective added",
+      "pass": true,
+      "detail": "target level 18"
+    },
+    {
+      "check": "strategy: money objective added",
+      "pass": true,
+      "detail": "$66.01k"
+    },
+    {
+      "check": "strategy: program objective added",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "strategy: augmentation objective added",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "strategy: the level objective directs strategy toward experience",
+      "pass": true,
+      "detail": "Directed: pursuing your objective \u0027Reach hacking level 18\u0027."
+    },
+    {
+      "check": "strategy: hacking level objective completed from game telemetry",
+      "pass": true,
+      "detail": "Objective completed because the required hacking level was reached: Reach hacking level 18."
+    },
+    {
+      "check": "strategy: money objective completed from game telemetry",
+      "pass": true,
+      "detail": "Objective completed because the money target was reached: Accumulate $66.01k."
+    },
+    {
+      "check": "strategy: program objective blocked with a reason (SynthNode does not buy programs)",
+      "pass": true,
+      "detail": "SynthNode does not buy or create programs. Buy it in game from the darkweb for $500k (needs the TOR router, $200k) or create it; ownership is detected automatically."
+    },
+    {
+      "check": "strategy: unsupported augmentation objective reported, not attempted",
+      "pass": true,
+      "detail": "Acquire augmentation CashRoot Starter Kit: Unsupported: owned augmentations are not observed by this version (it needs the Singularity API)."
+    },
+    {
+      "check": "strategy: required network module cannot be disabled",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "strategy: hacking module disabled",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "strategy: disabled hacking starts no new operations",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "strategy: Manual mode accepted",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "strategy: Autonomous mode accepted",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "strategy: mode changes never re-enable a disabled module",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "strategy: hacking module re-enabled by the user",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "strategy: hacking resumes after re-enabling",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "strategy: financial policy saved (spending stays authorisation-only)",
+      "pass": true,
+      "detail": "reserved $100k; {\u0022Actual\u0022:66482.68478685898,\u0022MinimumReserve\u0022:100000,\u0022ObjectiveReserves\u0022:0,\u0022PendingCommitments\u0022:0,\u0022Discretionary\u0022:0,\u0022Fresh\u0022:true,\u0022OpenCommitments\u0022:0,\u0022Reserved\u0022:100000}"
+    },
+    {
+      "check": "strategy: pause reported",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "strategy: stop reported and nothing runs",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "strategy: connection loss stops managed automation",
+      "pass": true,
+      "detail": "8 job(s) before the desktop exited"
+    },
+    {
+      "check": "strategy: runtime re-authenticates after desktop restart",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "strategy: configuration restored after desktop restart",
+      "pass": true,
+      "detail": "Directed, HackingExperience \u002B MoneyGeneration"
+    },
+    {
+      "check": "strategy: objectives and history restored after desktop restart",
+      "pass": true,
+      "detail": "6 objective(s), 28 decision(s)"
+    },
+    {
+      "check": "strategy: desktop shutdown recorded in decision history",
+      "pass": true,
+      "detail": "Automation suspended because SynthNode Desktop closed."
+    },
+    {
+      "check": "desktop UI: live game captured in the real application",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "failures": 0
+}

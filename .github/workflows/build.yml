@@ -62,10 +62,10 @@ jobs:
         run: dotnet test tests/dotnet/SynthNode.Tests/SynthNode.Tests.csproj -c Release
       - name: Build installer
         shell: pwsh
-        run: ./packaging/windows/build-installer.ps1 -Version 0.1.0
+        run: ./packaging/windows/build-installer.ps1 -Version 0.2.0
       - uses: actions/upload-artifact@v4
         with:
-          name: SynthNode-0.1.0-win-x64-setup
+          name: SynthNode-0.2.0-win-x64-setup
           path: |
             artifacts/installer/*.exe
             artifacts/installer/*.sha256

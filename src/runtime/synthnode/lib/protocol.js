@@ -4,7 +4,7 @@
 // Keep in sync with SynthNode.Protocol on the desktop side and docs/architecture/PROTOCOL.md.
 
 export const PROTOCOL_VERSION = 1;
-export const RUNTIME_VERSION = "0.1.0";
+export const RUNTIME_VERSION = "0.2.0";
 export const MAX_MESSAGE_CHARS = 262144;
 export const MAX_PLAN_STEPS = 400;
 export const MAX_THREADS = 1000000;

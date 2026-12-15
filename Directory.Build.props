@@ -4,8 +4,8 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <LangVersion>latest</LangVersion>
-    <Version>0.1.0</Version>
-    <InformationalVersion>0.1.0-prototype</InformationalVersion>
+    <Version>0.2.0</Version>
+    <InformationalVersion>0.2.0-prototype</InformationalVersion>
     <Authors>SynthNode contributors</Authors>
     <Copyright>Copyright (c) SynthNode contributors. MIT License.</Copyright>
     <TreatWarningsAsErrors>false</TreatWarningsAsErrors>

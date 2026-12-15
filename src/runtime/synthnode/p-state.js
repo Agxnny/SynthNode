@@ -15,6 +15,7 @@ export async function main(ns) {
       money: p.money,
       hacking: p.skills.hacking,
       skills: p.skills,
+      exp: p.exp,
       city: p.city,
       totalPlaytime: p.totalPlaytime,
       playtimeSinceLastAug: p.playtimeSinceLastAug,

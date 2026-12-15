@@ -9,6 +9,7 @@ using SynthNode.Application.RemoteApi;
 using SynthNode.Application.Runtime;
 using SynthNode.Application.Security;
 using SynthNode.Core;
+using SynthNode.Core.Strategy;
 using SynthNode.Protocol;
 
 namespace SynthNode.Application.Automation;
@@ -31,7 +32,7 @@ public sealed record ServiceOptions
 /// The desktop decides strategy and authorises plans; the runtime validates and executes them; the
 /// game remains authoritative for state and admission.
 /// </summary>
-public sealed class SynthNodeService : IAsyncDisposable
+public sealed partial class SynthNodeService : IAsyncDisposable
 {
     private readonly ServiceOptions _options;
     private readonly Channel<Func<Task>> _work = Channel.CreateUnbounded<Func<Task>>(new UnboundedChannelOptions { SingleReader = true });
@@ -88,6 +89,10 @@ public sealed class SynthNodeService : IAsyncDisposable
         _ledger.FileRam = Catalog.Files.Where(f => f.ExpectedRam is not null).ToDictionary(f => f.Path, f => f.ExpectedRam!.Value, StringComparer.Ordinal);
         Intent = Enum.TryParse<AutomationIntent>(Db.GetSetting("automation.intent"), out var i) ? i : AutomationIntent.Stopped;
         foreach (var a in Db.RecentActivity(200).Reverse()) _activity.Add(new ActivityEntry(a.At, a.Severity, a.Category, a.Message));
+        if (double.TryParse(Db.GetSetting("resources.homeHeadroom"), NumberStyles.Float, CultureInfo.InvariantCulture, out var headroom) && headroom is >= 0 and <= 1024)
+            _ledger.HomeHeadroom = headroom;
+        // Show the strategy of the last paired game until a runtime connects (it is labelled as such).
+        if (Db.AllPairings().FirstOrDefault(p => p.Status == "active") is { } last) LoadStrategy(last.GameInstallId, last.GameSystemId);
 
         RemoteApi.Changed += () => Post(OnRemoteApiChangedAsync);
         Pairing.Changed += () => Post(() => Task.CompletedTask);
@@ -155,6 +160,13 @@ public sealed class SynthNodeService : IAsyncDisposable
         _work.Writer.TryComplete();
         if (_loop is not null) { try { await _loop.ConfigureAwait(false); } catch (OperationCanceledException) { } }
         if (_server is not null) await _server.DisposeAsync().ConfigureAwait(false);
+        // The loop has ended, so the engine is no longer shared. Closing the desktop ends the runtime session
+        // (the runtime stops SynthNode work); record that in the decision history.
+        if (_session is not null && _engine is not null)
+        {
+            _engine.OnDisconnected(DateTimeOffset.UtcNow, desktopClosing: true);
+            PersistStrategy();
+        }
         Db.Dispose();
     }
 
@@ -220,22 +232,21 @@ public sealed class SynthNodeService : IAsyncDisposable
         SnapshotChanged?.Invoke(s);
     }
 
-    private AppSnapshot BuildSnapshot()
+    /// <summary>Observed hacking income over the last 60 s; null until 5 s of observations exist.</summary>
+    private double? IncomeRate()
+    {
+        if (_hackIncome.Count == 0 && _phase != AutomationPhase.Running) return null;
+        var since = _hackIncome.Count > 0 ? _hackIncome.Peek().At : DateTimeOffset.UtcNow;
+        var window = Math.Min(60, Math.Max(0, (DateTimeOffset.UtcNow - since).TotalSeconds));
+        return window >= 5 ? _hackIncome.Sum(h => h.Value) / 60.0 : null;
+    }
+
+    private CapabilityFacts CapabilityFactsNow()
     {
         var resources = _network is null ? null : _ledger.Summary(_runtime?.KernelRam ?? 0);
         var workerThreads = _jobs.Values.Where(j => Scripts.IsWorker(j.Script)).Sum(j => j.Threads);
-        double? income = null;
-        double window = 0;
-        if (_hackIncome.Count > 0 || _phase == AutomationPhase.Running)
-        {
-            var since = _hackIncome.Count > 0 ? _hackIncome.Peek().At : DateTimeOffset.UtcNow;
-            window = Math.Min(60, Math.Max(0, (DateTimeOffset.UtcNow - since).TotalSeconds));
-            income = window >= 5 ? _hackIncome.Sum(h => h.Value) / 60.0 : null;
-            window = 60;
-        }
-        var pending = Pairing.Pending;
         var homeCap = _network is null ? null : _ledger.Capacity("home", _runtime?.KernelRam ?? 0);
-        var facts = new CapabilityFacts
+        return new CapabilityFacts
         {
             RemoteApiConnected = RemoteApi.IsConnected,
             GameVersion = _runtime?.GameVersion,
@@ -251,6 +262,15 @@ public sealed class SynthNodeService : IAsyncDisposable
             PanelEnabled = PanelEnabled,
             PanelRunning = _session?.IsAuthenticated == true && (_panelShown || (_session.LastState?.PanelPid ?? 0) > 0),
         };
+    }
+
+    private AppSnapshot BuildSnapshot()
+    {
+        var resources = _network is null ? null : _ledger.Summary(_runtime?.KernelRam ?? 0);
+        var income = IncomeRate();
+        var window = _hackIncome.Count > 0 || _phase == AutomationPhase.Running ? 60 : 0;
+        var pending = Pairing.Pending;
+        var facts = CapabilityFactsNow();
         var activePairing = _runtime is not null ? Db.ActivePairing(_runtime.GameInstallId) : _lastRuntime is not null ? Db.ActivePairing(_lastRuntime.GameInstallId) : Db.AllPairings().FirstOrDefault(p => p.Status == "active");
         return new AppSnapshot
         {
@@ -292,6 +312,13 @@ public sealed class SynthNodeService : IAsyncDisposable
             ResumeAfterReconnect = ResumeAfterReconnect,
             CredentialStore = Credentials.Description,
             DataDirectory = Paths.Root,
+            Strategic = _engine?.Current,
+            StrategyConfig = _engine?.Config,
+            StrategyGameName = _engine is null ? null : _engineGameName,
+            StrategyGameConnected = _engine is not null && _runtime?.GameInstallId == _engine.GameInstallId && _session?.IsAuthenticated == true,
+            Decisions = _decisions.Take(100).ToList(),
+            ExperiencePerSec = ExperienceRate(),
+            HomeHeadroom = _ledger.HomeHeadroom,
         };
     }
 
@@ -438,6 +465,10 @@ public sealed class SynthNodeService : IAsyncDisposable
         _runtimeState = RuntimeLinkState.Authenticated;
         _runtimeDetail = null;
         Pairing.MarkAuthenticated(rt.GameInstallId, _runtime.GameSystemId);
+        LoadStrategy(rt.GameInstallId, _runtime.GameSystemId);
+        _expSamples.Clear();
+        _moduleFailures.Clear();
+        _lastHacking = null;
         var previous = Db.Game(rt.GameInstallId);
         Db.UpsertGame(new GameRecord(rt.GameInstallId, _runtime.GameSystemId, _runtime.GameVersion, _runtime.GamePlatform, _runtime.RuntimeVersion, DateTimeOffset.UtcNow, null, null, null));
         var restart = previous is not null && _lastShutdown is null;
@@ -471,6 +502,8 @@ public sealed class SynthNodeService : IAsyncDisposable
         _allocationByStep.Clear();
         _networkProbeJob = _stateProbeJob = _resetProbeJob = _targetProbeJob = _rootJob = null;
         Log("warning", "connection", $"Runtime connection lost ({why}). Pending plans were invalidated.");
+        _engine?.OnDisconnected(DateTimeOffset.UtcNow);
+        EvaluateStrategy();
         return Task.CompletedTask;
     }
 
@@ -663,12 +696,14 @@ public sealed class SynthNodeService : IAsyncDisposable
     }
 
     /// <summary>Reserve, send one plan, then confirm or reject each reservation from the runtime's reply.</summary>
-    private async Task<IReadOnlyList<StepResult>> SendPlanAsync(RuntimeSession s, IReadOnlyList<PlanStep> steps, double ramPerThreadDefault, string purpose)
+    private async Task<IReadOnlyList<StepResult>> SendPlanAsync(RuntimeSession s, IReadOnlyList<PlanStep> steps, double ramPerThreadDefault, string purpose,
+        IReadOnlyDictionary<string, HackPurpose>? stepPurpose = null)
     {
         var planId = s.NewId("plan");
         var allocations = new Dictionary<string, Allocation>(StringComparer.Ordinal);
         foreach (var st in steps)
-            allocations[st.Id] = _ledger.Reserve(st.Host, st.Script, st.Threads, _scriptRam.GetValueOrDefault(st.Script, ramPerThreadDefault), purpose);
+            allocations[st.Id] = _ledger.Reserve(st.Host, st.Script, st.Threads, _scriptRam.GetValueOrDefault(st.Script, ramPerThreadDefault),
+                stepPurpose?.TryGetValue(st.Id, out var hp) == true ? (hp == HackPurpose.Experience ? "hacking.experience" : "hacking.money") : purpose);
         ReplyMessage reply;
         try
         {
@@ -695,7 +730,8 @@ public sealed class SynthNodeService : IAsyncDisposable
             {
                 _ledger.Confirm(alloc.Id, res.JobId, res.LaunchedAt);
                 var op = step.Script switch { Scripts.Hack => HackOp.Hack, Scripts.Grow => HackOp.Grow, Scripts.Weaken => HackOp.Weaken, _ => (HackOp?)null };
-                _jobs[res.JobId] = new JobView(res.JobId, step.Script, step.Host, step.Threads, step.Target, op, res.LaunchedAt);
+                _jobs[res.JobId] = new JobView(res.JobId, step.Script, step.Host, step.Threads, step.Target, op, res.LaunchedAt,
+                    stepPurpose?.TryGetValue(res.Id, out var jp) == true ? jp : null);
             }
             else
             {
@@ -725,8 +761,10 @@ public sealed class SynthNodeService : IAsyncDisposable
         if (!j.Ok)
         {
             Log("warning", "jobs", $"{j.Script} on {j.Host} failed: {Validate.Display(j.Error, 160)}");
+            if (j.Script == Scripts.Root) ModuleFailed(ModuleIds.Root);
             return;
         }
+        if (j.Script == Scripts.Root) ModuleSucceeded(ModuleIds.Root);
         if (j.Data is not { } data) return;
         try
         {
@@ -785,6 +823,7 @@ public sealed class SynthNodeService : IAsyncDisposable
         var newlyRooted = _network is null ? [] : hosts.Where(h => h.Rooted && _network.Value.Find(h.Hostname) is { Rooted: false }).Select(h => h.Hostname).ToList();
         _network = new Observed<NetworkSnapshot>(snap, DateTimeOffset.UtcNow);
         _ledger.ApplySnapshot(snap);
+        RetryFailedModules();
         if (firstTime) Log("info", "network", $"Network discovered: {hosts.Count} reachable host(s), {hosts.Count(h => h.Rooted)} rooted, {hosts.Where(h => h.Rooted).Sum(h => h.MaxRam):0.##} GB rooted RAM.");
         if (newlyRooted.Count > 0) Log("info", "network", $"New execution host(s) available: {string.Join(", ", newlyRooted)}.");
     }
@@ -792,8 +831,14 @@ public sealed class SynthNodeService : IAsyncDisposable
     private void ApplyState(JsonElement data)
     {
         var p = data.GetProperty("player");
+        // Optional fields: experience from runtime 0.2.0; factions from every runtime version.
+        double? exp = p.TryGetProperty("exp", out var ex) && ex.ValueKind == JsonValueKind.Object && ex.TryGetProperty("hacking", out var hx) && hx.ValueKind == JsonValueKind.Number ? hx.GetDouble() : null;
+        var factions = p.TryGetProperty("factions", out var fs) && fs.ValueKind == JsonValueKind.Array
+            ? fs.EnumerateArray().Where(f => f.ValueKind == JsonValueKind.String).Select(f => Validate.Display(f.GetString(), 64)).Take(64).ToList()
+            : [];
+        RecordExperience(exp);
         var game = new GameState(data.GetProperty("at").GetDouble(),
-            new PlayerState(p.GetProperty("money").GetDouble(), p.GetProperty("hacking").GetInt32(), Validate.Display(p.GetProperty("city").GetString(), 32)),
+            new PlayerState(p.GetProperty("money").GetDouble(), p.GetProperty("hacking").GetInt32(), Validate.Display(p.GetProperty("city").GetString(), 32), exp, factions),
             _reset,
             data.GetProperty("programs").EnumerateArray().Select(x => x.GetString()!).ToHashSet(StringComparer.Ordinal));
         var prevGame = _game?.Value;
@@ -821,6 +866,10 @@ public sealed class SynthNodeService : IAsyncDisposable
                 : "Augmentation installation (soft reset) detected. Host inventory and analysis were reset; remote hosts need root access again.");
             _hostDeploy.Clear();
             _analysis.Clear();
+            _planner.ResetTargets();
+            _expSamples.Clear();
+            _engine?.OnProgressionReset(Math.Abs(node - _reset.LastNodeReset) > 1, _reset.CurrentNode, DateTimeOffset.UtcNow);
+            PersistStrategy();
         }
         Db.UpsertGame(new GameRecord(_runtime.GameInstallId, _runtime.GameSystemId, _runtime.GameVersion, _runtime.GamePlatform, _runtime.RuntimeVersion,
             DateTimeOffset.UtcNow, _reset.LastAugReset, _reset.LastNodeReset, _reset.CurrentNode));
@@ -831,6 +880,7 @@ public sealed class SynthNodeService : IAsyncDisposable
     {
         var now = DateTimeOffset.UtcNow;
         while (_hackIncome.Count > 0 && now - _hackIncome.Peek().At > TimeSpan.FromSeconds(60)) _hackIncome.Dequeue();
+        if (now >= _nextStrategy) EvaluateStrategy();
         var s = _session;
         if (s is null || !s.IsAuthenticated || !_reconciled) return;
 
@@ -902,37 +952,56 @@ public sealed class SynthNodeService : IAsyncDisposable
 
         // Workers leave room on one host for probes and agents, so analysis keeps working once the network
         // is full of workers: room for the two largest, because the network probe and target analysis overlap.
-        var probeRam = _scriptRam.Where(kv => Scripts.IsProbe(kv.Key) || kv.Key == Scripts.Root).Select(kv => kv.Value)
-            .OrderDescending().Take(2).DefaultIfEmpty(3.8).Sum();
-        var capacity = Allocator.WithoutControlReserve(_ledger.AllCapacities(_runtime?.KernelRam ?? 0), probeRam);
-        var inflight = _jobs.Values.Where(j => j.Op is not null && j.Target is not null).Select(j => new InFlight(j.Target!, j.Op!.Value, j.Threads)).ToList();
-        var decision = _planner.Plan(net, game, capacity, _scriptRam, inflight, _analysis);
-        _strategy = decision.Explanation;
+        var capacity = Allocator.WithoutControlReserve(_ledger.AllCapacities(_runtime?.KernelRam ?? 0), ControlReserveRam());
 
-        if (decision.RootCandidates.Count > 0 && _rootJob is null)
+        // The strategic layer decides the emphasis, module enablement and RAM grants; the planner decides the operations.
+        var assessment = EvaluateStrategy(capacity);
+        var directive = assessment?.Directive;
+        if (directive is not null && directive.Epoch != _plannerEpoch)
+        {
+            // Mode change, reset or reconnect: plans built under the previous strategy are not continued.
+            if (_plannerEpoch >= 0) _planner.ResetTargets();
+            _plannerEpoch = directive.Epoch;
+        }
+        var rootEnabled = directive?.IsEnabled(ModuleIds.Root) ?? true;
+        var hackingEnabled = directive?.IsEnabled(ModuleIds.Hacking) ?? true;
+        var inflight = _jobs.Values.Where(j => j.Op is not null && j.Target is not null)
+            .Select(j => new InFlight(j.Target!, j.Op!.Value, j.Threads, j.Purpose ?? HackPurpose.Money)).ToList();
+        var decision = _planner.Plan(net, game, capacity, _scriptRam, inflight, _analysis, directive?.Hacking);
+        _lastHacking = decision;
+        _strategy = hackingEnabled ? decision.Explanation
+            : new StrategyExplanation("Basic hacking is disabled", "No worker operations", "Disabled by you in Automation.", decision.Explanation.Constraints);
+
+        if (rootEnabled && decision.RootCandidates.Count > 0 && _rootJob is null)
         {
             _rootJob = await LaunchProbeAsync(s, Scripts.Root, hosts: decision.RootCandidates).ConfigureAwait(false);
             if (_rootJob is not null) Log("info", "hacking", $"Attempting root access on {decision.RootCandidates.Count} server(s) with owned programs.");
         }
+        if (!hackingEnabled) return;
         if (decision.AnalysisNeeded.Count > 0 && _targetProbeJob is null)
             _targetProbeJob = await LaunchProbeAsync(s, Scripts.TargetProbe, target: decision.AnalysisNeeded[0]).ConfigureAwait(false);
 
         if (decision.Steps.Count == 0) return;
-        var steps = decision.Steps.Take(400).Select((w, i) =>
+        var planned = decision.Steps.Take(400).ToList();
+        var steps = planned.Select((w, i) =>
         {
             var t = net.Find(w.Target)!;
             var opMs = w.Op switch { HackOp.Hack => t.HackTime, HackOp.Grow => t.GrowTime, _ => t.WeakenTime };
             var maxMs = (int)Math.Clamp(opMs + 30_000, 5_000, 86_000_000);
             return new PlanStep($"s{i}", w.Script, w.Host, w.Threads, w.Target, null, 0, maxMs);
         }).ToList();
-        var results = await SendPlanAsync(s, steps, 1.75, "worker").ConfigureAwait(false);
+        var purposes = planned.Select((w, i) => (Id: $"s{i}", w.Purpose)).ToDictionary(x => x.Id, x => x.Purpose, StringComparer.Ordinal);
+        var results = await SendPlanAsync(s, steps, 1.75, "worker", purposes).ConfigureAwait(false);
         var ok = results.Where(r => r.Ok).ToList();
         if (ok.Count > 0)
         {
-            var byOp = decision.Steps.Take(400).Select((w, i) => (w, r: results.FirstOrDefault(r => r.Id == $"s{i}"))).Where(x => x.r?.Ok == true)
-                .GroupBy(x => (x.w.Op, x.w.Target)).Select(g => $"{g.Key.Op.ToString().ToLowerInvariant()} {g.Key.Target} ×{g.Sum(x => x.w.Threads)}");
+            ModuleSucceeded(ModuleIds.Hacking);
+            var byOp = planned.Select((w, i) => (w, r: results.FirstOrDefault(r => r.Id == $"s{i}"))).Where(x => x.r?.Ok == true)
+                .GroupBy(x => (x.w.Op, x.w.Target, x.w.Purpose))
+                .Select(g => $"{g.Key.Op.ToString().ToLowerInvariant()} {g.Key.Target} ×{g.Sum(x => x.w.Threads)}{(g.Key.Purpose == HackPurpose.Experience ? " (experience)" : "")}");
             Log("info", "hacking", $"Launched {ok.Count} worker(s) on {ok.Select(r => steps.First(st => st.Id == r.Id).Host).Distinct().Count()} host(s): {string.Join(", ", byOp)}.");
         }
+        else ModuleFailed(ModuleIds.Hacking);
         var refused = results.Count - ok.Count;
         if (refused > 0)
         {

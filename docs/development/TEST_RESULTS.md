@@ -1,6 +1,111 @@
-# Test results: integrated prototype 0.1.0
+# Test results
 
 This page records what was executed, where, and what the results were. "Automated" tests run without the game. "Simulated" tests drive the real desktop service against a fake runtime. "Live" tests run the real runtime scripts inside the real game.
+
+# 0.2.0: strategic intelligence and coordination (2026-12-15)
+
+## Summary
+
+| Kind | Where | Result |
+| --- | --- | --- |
+| .NET unit and simulated integration tests (`tests/dotnet`) | Linux, .NET 10 SDK | 172 of 172 passed (103 existing + 69 new) |
+| Node runtime tests (`tests/runtime`) | Linux, Node 22 | 36 of 36 passed |
+| Live strategy scenario (`tests/live`, `--only strategy --ui`) | Bitburner 3.0.2 browser build, headless Chromium, fresh save | 65 of 65 checks passed (final run; an earlier run also passed 65 of 65) |
+| Live 0.1.0 regression scenario (`tests/live`, default) | Same | 49 of 49 checks passed |
+| Real desktop application against the live game | Avalonia app under Xvfb, same data directory and pairing | Screenshots of every main page (below) |
+| Self-contained Windows publish (`dotnet publish -r win-x64`) | Linux cross-publish | Succeeded |
+| Windows installer | GitHub Actions `windows-latest` (`build.yml`) on the pull request | Built by CI; not installed on Windows in this block |
+
+The new automated tests are in `StrategyTests.cs`, with one simulated service test in `IntegrationTests.cs`. They cover:
+
+- the Autonomous rules, including the fresh-save case before anything is rooted.
+- stability: the confirmation window, the minimum dwell, and fluctuations.
+- the three control modes and their transitions. Disabled modules stay disabled, and the automatic objective is kept or withdrawn correctly.
+- objective creation and validation, progress, completion only on fresh telemetry, queue order, blocked and unsupported objectives, suspend, resume, move, cancel and remove, and faction tracking.
+- module lifecycle, enablement and priorities, and the worker-file and Remote API wait reasons.
+- focus availability by implementation and capability.
+- the budget: reserves, authorisation and each rejection reason, commitments with no double counting, revalidation, and release on disconnect.
+- resource coordination: priority tiers, weights and the user reserve.
+- the hacking planner under money, balanced and experience directives, with no-directive regression.
+- progression resets and disconnects.
+- explanation templates.
+- persistence across restarts, separation by game identity, the v1 to v2 migration, and unreadable rows.
+- through the real service and WebSocket host: strategy loading for the authenticated game, command persistence and loss handling.
+
+## Live strategy run
+
+The evidence is in [`tests/live/evidence/2026-12-15-strategy-3.0.2/`](../../tests/live/evidence/2026-12-15-strategy-3.0.2/):
+
+- `results.json`: the checks and strategy observations.
+- `transcript.txt`: pairing codes redacted.
+- `ui/`: screenshots of the real desktop application.
+- `regression/`: the 0.1.0 scenario.
+
+The game-side Terminal screenshot was not kept, because it shows the pairing code.
+
+The run starts from a fresh save. Deployment, pairing, authentication and Run behave as in 0.1.0. Then:
+
+| Step | Observed in the game |
+| --- | --- |
+| Autonomous (default), level 1, $1,262 | Money generation: "62 server(s) need more port openers than the 0 you own"; next opener BruteSSH.exe $500k. Automatic objective "Accumulate $500k". 50 threads, all on money operations. |
+| Directed › Money generation (75 s) | 50 money threads, 0 experience threads. |
+| Directed › Hacking experience | Experience operations took over after **132 s**, once the running money operations finished (they are not killed). Then 41 experience threads and 9 money threads. Experience rose from 0.6 to 4.1 per second; level went from 2 to 14. |
+| Directed › Balanced | Both kinds of operation running (9 money, 41 experience; the mix had not yet rebalanced 60 s later, again because running workers finish first). |
+| Objectives | Queue: level 18 → money $66.01k → BruteSSH.exe → augmentation. Level 18 completed from telemetry in 1 min 19 s; then the money objective became the head and switched the focus to money; it completed 1 min 56 s later. BruteSSH.exe then stayed at the head, blocked with its price. The augmentation was reported as unsupported. An invalid objective (level 0) was refused. |
+| Modules | Disabling network discovery was refused. Disabling basic hacking stopped new launches (no launches in 20 s). Switching to Manual and then Autonomous left it disabled. Re-enabling it resumed hacking. |
+| Budget | Minimum reserve set to $100k with game-reported money of $66.5k: reserved $100k, discretionary $0, no commitments. Automated spending stayed off (no module spends, by design). |
+| Pause / Stop | Pause and Stop were shown as strategy insights; Stop left no SynthNode workers. |
+| Desktop exit | No SynthNode workers in `ps` afterwards; the kernel stayed alive; "Automation suspended because SynthNode Desktop closed." was recorded. |
+| Desktop restart | Re-authenticated by itself. Directed mode, primary Hacking experience, secondary Money generation, 6 objectives and 28 decisions were restored. |
+| Real desktop app | Started on the same data directory; the player reconnected the Remote API; worker files were re-verified, and 50 threads ran on 7 hosts. Screenshots below. |
+
+Runtime RAM was measured by the game on deployment, and all ten scripts matched their budgets: the kernel is 3.40 GB and `p-state` is 2.20 GB, both unchanged.
+
+### Findings fixed during live testing
+
+The first live run passed 60 of 64 checks. The failures and the changes they led to:
+
+- **Experience shift.** The harness waited 90 s for experience operations, but running money operations at level 2 take longer than that. This is a harness timing issue; the wait now runs until the shift happens, and the time is recorded (132 s).
+- **Budget view.** The harness read the budget view before the next evaluation. This is also a harness timing issue.
+- **Disconnect decision.** No decision was recorded when the desktop itself closed. This is a product fix: the desktop now records "Automation suspended because SynthNode Desktop closed."
+- **Fresh save before Run.** The first assessment, before anything was rooted, said "No automation can contribute" and treated a rootable level-1 target as a lock. This is a product fix: servers that root management can root now count as targets, and hacking waits for root management instead of reporting a lock.
+- **Mode switch churn.** Switching from Autonomous to Directed with automatic progression cancelled the automatic objective and re-created it. This is a product fix.
+
+The first capture of the real app (a separate run) found two more issues, which were also fixed:
+
+- After a desktop restart without the game's Remote API, hacking said only that execution resources were unavailable. It now names the hosts that are waiting for worker files and the Remote API.
+- A reason was punctuated twice, and the objective value box was too narrow.
+
+After the final run, Activity severity was refined: a module returning to Active is now logged as info rather than a warning.
+
+### Desktop application against the live game
+
+| Page | Screenshot |
+| --- | --- |
+| Overview | [ui-1-overview.png](../../tests/live/evidence/2026-12-15-strategy-3.0.2/ui/ui-1-overview.png) |
+| Strategy (top, queue, insights, availability and history) | [ui-2-strategy.png](../../tests/live/evidence/2026-12-15-strategy-3.0.2/ui/ui-2-strategy.png), [-1](../../tests/live/evidence/2026-12-15-strategy-3.0.2/ui/ui-2-strategy-1.png) … [-4](../../tests/live/evidence/2026-12-15-strategy-3.0.2/ui/ui-2-strategy-4.png) |
+| Automation (modules) | [ui-3-automation.png](../../tests/live/evidence/2026-12-15-strategy-3.0.2/ui/ui-3-automation.png) |
+| Activity | [ui-4-activity.png](../../tests/live/evidence/2026-12-15-strategy-3.0.2/ui/ui-4-activity.png) |
+
+The controls themselves were exercised through the service commands that the UI's buttons call. Clicking each control in the UI was not automated.
+
+## Regression: the 0.1.0 live scenario on 0.2.0
+
+The full 0.1.0 scenario passed 49 of 49 checks on 0.2.0, with strategy in its default Autonomous mode. Highlights:
+
+- $125,266 was hacked in 6 minutes on a fresh save.
+- On a socket-close loss, the loss was detected after 302 ms of silence and 8 workers were stopped in 1 ms.
+- On a silent loss, it was detected after 5,007 ms and 8 workers were stopped in 0 ms.
+- Key rotation, the panel, reload and kernel kill all behaved as in 0.1.0.
+
+## Not verified in 0.2.0
+
+- **The Windows installer.** It is built by CI but was not installed or run on Windows in this block.
+- **The Steam build.**
+- **Clicking through the Strategy controls in the UI.** Only the service commands behind them were exercised.
+- **Long sessions.** No run lasted longer than about 15 minutes, and no BitNode or augmentation reset was done in the game. Reset handling is covered by automated tests only.
+
+# 0.1.0: integrated prototype
 
 ## Summary
 

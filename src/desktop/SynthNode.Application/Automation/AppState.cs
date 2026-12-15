@@ -2,6 +2,7 @@ using SynthNode.Application.Deployment;
 using SynthNode.Application.Persistence;
 using SynthNode.Application.Runtime;
 using SynthNode.Core;
+using SynthNode.Core.Strategy;
 using SynthNode.Protocol;
 
 namespace SynthNode.Application.Automation;
@@ -33,7 +34,7 @@ public sealed record RuntimeView(
     double? KernelRam,
     string KeyId);
 
-public sealed record JobView(string JobId, string Script, string Host, int Threads, string? Target, HackOp? Op, double LaunchedAt);
+public sealed record JobView(string JobId, string Script, string Host, int Threads, string? Target, HackOp? Op, double LaunchedAt, HackPurpose? Purpose = null);
 
 /// <summary>Immutable snapshot of everything the desktop interface displays.</summary>
 public sealed record AppSnapshot
@@ -77,4 +78,15 @@ public sealed record AppSnapshot
     public bool ResumeAfterReconnect { get; init; }
     public string CredentialStore { get; init; } = "";
     public string DataDirectory { get; init; } = "";
+
+    // Strategic coordination (null until a game installation is known).
+    public StrategyAssessment? Strategic { get; init; }
+    public StrategyConfiguration? StrategyConfig { get; init; }
+    /// <summary>Display name of the game installation the strategy belongs to.</summary>
+    public string? StrategyGameName { get; init; }
+    /// <summary>The strategy's game is the one connected now (otherwise it is the last known game's).</summary>
+    public bool StrategyGameConnected { get; init; }
+    public IReadOnlyList<StrategicDecision> Decisions { get; init; } = [];
+    public double? ExperiencePerSec { get; init; }
+    public double HomeHeadroom { get; init; }
 }

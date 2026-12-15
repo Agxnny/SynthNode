@@ -6,10 +6,10 @@
 ; uninstall the user is asked whether to delete it as well (default: keep); a silent uninstall keeps it. The installer is unsigned in this prototype; see docs/development/BUILD_AND_PACKAGING.md.
 ;
 ; Build (from the repository root, after `dotnet publish`, see build-installer.ps1):
-;   iscc /DAppVersion=0.1.0 /DPublishDir=..\..\artifacts\publish\win-x64 packaging\windows\SynthNode.iss
+;   iscc /DAppVersion=0.2.0 /DPublishDir=..\..\artifacts\publish\win-x64 packaging\windows\SynthNode.iss
 
 #ifndef AppVersion
-  #define AppVersion "0.1.0"
+  #define AppVersion "0.2.0"
 #endif
 #ifndef PublishDir
   #define PublishDir "..\..\artifacts\publish\win-x64"

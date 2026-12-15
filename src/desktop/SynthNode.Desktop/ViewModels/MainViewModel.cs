@@ -68,8 +68,9 @@ public sealed partial class MainViewModel : ObservableObject
     [ObservableProperty] private bool _showOnboarding;
     [ObservableProperty] private string _page = "Overview";
     [ObservableProperty] private bool _sidebarExpanded = true;
-    public string[] Pages { get; } = ["Overview", "Connections", "Network", "Resources", "Automation", "Activity", "Settings"];
+    public string[] Pages { get; } = ["Overview", "Strategy", "Connections", "Network", "Resources", "Automation", "Activity", "Settings"];
     public bool IsOverview => Page == "Overview";
+    public bool IsStrategy => Page == "Strategy";
     public bool IsConnections => Page == "Connections";
     public bool IsNetwork => Page == "Network";
     public bool IsResources => Page == "Resources";
@@ -106,6 +107,7 @@ public sealed partial class MainViewModel : ObservableObject
     {
         if (_svc is null) return;
         _s = _svc.Snapshot;
+        SyncStrategyInputs();
         RaiseAll();
     }
 
@@ -365,13 +367,10 @@ public sealed partial class MainViewModel : ObservableObject
     }
 
     [RelayCommand]
-    private void SaveHeadroom()
+    private async Task SaveHeadroom()
     {
-        if (double.TryParse(HeadroomInput, NumberStyles.Float, CultureInfo.InvariantCulture, out var h) && h is >= 0 and <= 1024)
-        {
-            _svc!.Ledger.HomeHeadroom = h;
-            Feedback = $"Home headroom set to {h:0.##} GB.";
-        }
+        if (double.TryParse(HeadroomInput, NumberStyles.Float, CultureInfo.InvariantCulture, out var h))
+            Feedback = (await _svc!.SetHomeHeadroomAsync(h)).Message;
         else Feedback = "Enter a number of GB between 0 and 1024.";
     }
 

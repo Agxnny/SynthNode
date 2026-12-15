@@ -40,7 +40,14 @@ public sealed record NetworkSnapshot(double At, IReadOnlyList<HostInfo> Hosts)
     public HostInfo? Find(string host) => Hosts.FirstOrDefault(h => h.Hostname == host);
 }
 
-public sealed record PlayerState(double Money, int Hacking, string City);
+/// <summary>
+/// Player telemetry from the state probe. <see cref="HackingExp"/> is reported by runtime 0.2.0 and later
+/// (null from older runtimes); <see cref="Factions"/> lists joined factions (empty when unknown).
+/// </summary>
+public sealed record PlayerState(double Money, int Hacking, string City, double? HackingExp = null, IReadOnlyList<string>? Factions = null)
+{
+    public IReadOnlyList<string> JoinedFactions => Factions ?? [];
+}
 
 public sealed record ResetState(int CurrentNode, double LastAugReset, double LastNodeReset, IReadOnlyDictionary<int, int> SourceFiles)
 {
@@ -60,6 +67,24 @@ public static class Programs
     public const string Nuke = "NUKE.exe";
     public static readonly string[] PortOpeners = ["BruteSSH.exe", "FTPCrack.exe", "relaySMTP.exe", "HTTPWorm.exe", "SQLInject.exe"];
     public const string Formulas = "Formulas.exe";
+
+    /// <summary>Programs whose ownership the state probe reports (src/runtime/synthnode/p-state.js).</summary>
+    public static readonly string[] Observable = ["NUKE.exe", "BruteSSH.exe", "FTPCrack.exe", "relaySMTP.exe", "HTTPWorm.exe", "SQLInject.exe", "Formulas.exe", "AutoLink.exe", "DeepscanV1.exe", "DeepscanV2.exe", "ServerProfiler.exe"];
+
+    /// <summary>
+    /// Darkweb prices of the port openers in Bitburner 3.0.2 (src/DarkWeb/DarkWebItems.ts), used only to
+    /// explain money bottlenecks. SynthNode does not buy programs.
+    /// </summary>
+    public static readonly IReadOnlyDictionary<string, double> DarkwebPrice = new Dictionary<string, double>
+    {
+        ["BruteSSH.exe"] = 500e3, ["FTPCrack.exe"] = 1.5e6, ["relaySMTP.exe"] = 5e6, ["HTTPWorm.exe"] = 30e6, ["SQLInject.exe"] = 250e6, ["Formulas.exe"] = 5e9,
+    };
+
+    /// <summary>TOR router price in Bitburner 3.0.2 (src/Constants.ts, TorRouterCost).</summary>
+    public const double TorRouterPrice = 200e3;
+
+    /// <summary>The cheapest port opener the player does not own, or null when all five are owned.</summary>
+    public static string? NextOpener(IReadOnlySet<string> owned) => PortOpeners.FirstOrDefault(p => !owned.Contains(p));
 
     public static int OpenerCount(IReadOnlySet<string> owned) => PortOpeners.Count(owned.Contains);
 }

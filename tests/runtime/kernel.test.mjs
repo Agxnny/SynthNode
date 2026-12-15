@@ -67,7 +67,7 @@ test("mutual authentication succeeds and the session starts with automation stop
   const { sim, kernel } = await boot();
   await waitFor(() => kernel.state.authed && sim.authed, 2000, "auth");
   assert.equal(kernel.state.automation, "stopped");
-  assert.equal(sim.hellos[0].runtime.version, "0.1.0");
+  assert.equal(sim.hellos[0].runtime.version, "0.2.0");
   assert.equal(sim.hellos[0].keyId.length, 16);
 });
 
