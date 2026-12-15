@@ -1,7 +1,7 @@
 # Builds the self-contained SynthNode desktop application and the Windows installer.
 # Requirements: .NET 10 SDK and Inno Setup 6 (iscc.exe on PATH or in its default folder).
-# Usage (repository root):  pwsh packaging/windows/build-installer.ps1 [-Version 0.1.0]
-param([string]$Version = "0.1.0")
+# Usage (repository root):  pwsh packaging/windows/build-installer.ps1 [-Version 0.2.0]
+param([string]$Version = "0.2.0")
 $ErrorActionPreference = "Stop"
 $root = Resolve-Path "$PSScriptRoot\..\.."
 $publish = Join-Path $root "artifacts\publish\win-x64"
