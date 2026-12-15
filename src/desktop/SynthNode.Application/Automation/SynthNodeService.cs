@@ -245,11 +245,11 @@ public sealed class SynthNodeService : IAsyncDisposable
             Game = _game?.Value,
             Network = _network?.Value,
             Resources = resources,
-            HomeFreeRam = homeCap is null ? 0 : Math.Max(0, homeCap.MaxRam - homeCap.UsedAtSnapshot - homeCap.AllocatedSinceSnapshot - homeCap.Reserved),
+            HomeFreeRam = homeCap is null ? 0 : Math.Max(0, homeCap.MaxRam - (homeCap.UsedAtSnapshot - homeCap.EndedSinceSnapshot) - homeCap.AllocatedSinceSnapshot - homeCap.Reserved),
             AutomationRunning = _phase == AutomationPhase.Running,
             ActiveWorkers = workerThreads,
             PanelEnabled = PanelEnabled,
-            PanelRunning = (_session?.LastState?.PanelPid ?? 0) > 0,
+            PanelRunning = _session?.IsAuthenticated == true && (_panelShown || (_session.LastState?.PanelPid ?? 0) > 0),
         };
         var activePairing = _runtime is not null ? Db.ActivePairing(_runtime.GameInstallId) : _lastRuntime is not null ? Db.ActivePairing(_lastRuntime.GameInstallId) : Db.AllPairings().FirstOrDefault(p => p.Status == "active");
         return new AppSnapshot
@@ -454,6 +454,7 @@ public sealed class SynthNodeService : IAsyncDisposable
     private Task OnLostAsync(RuntimeSession s, string why)
     {
         if (s != _session) return Task.CompletedTask;
+        _panelShown = false;
         _session = null;
         _reconciled = false;
         _runtimeState = RuntimeLinkState.Disconnected;
@@ -574,6 +575,7 @@ public sealed class SynthNodeService : IAsyncDisposable
         {
             var r = await s.SendCommandAsync(id, new PanelMessage(id, show)).ConfigureAwait(false);
             _panelStartFailed = show && r.Status != "ok";
+            _panelShown = show && r.Status == "ok";
             if (r.Status == "ok" || !quiet)
                 Log(r.Status == "ok" ? "info" : "warning", "panel", r.Status == "ok" ? (show ? "In-game status panel started." : "In-game status panel closed.") : $"In-game panel: {r.Error?.Message}; SynthNode retries when home has room.");
         }
@@ -584,6 +586,7 @@ public sealed class SynthNodeService : IAsyncDisposable
     private DateTimeOffset _nextPanelCheck;
 
     private bool _panelStartFailed;
+    private bool _panelShown; // last panel command we know succeeded; the periodic state message confirms it
 
     /// <summary>
     /// The panel is enabled, its last start was refused (usually not enough free RAM on home), and the

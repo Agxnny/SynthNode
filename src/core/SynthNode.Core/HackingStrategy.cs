@@ -30,6 +30,12 @@ public sealed record HackingSettings
     public double GrowSecurityPerThread { get; init; } = 0.004;
     public double HackSecurityPerThread { get; init; } = 0.002;
     public double TargetSwitchFactor { get; init; } = 1.5;
+    /// <summary>
+    /// While the primary target is still being prepared (weakened and grown), at most this share of the
+    /// free worker capacity hacks it at its current money, so a fresh save earns income from the start
+    /// instead of only after full preparation.
+    /// </summary>
+    public double EarlyIncomeShare { get; init; } = 0.25;
 }
 
 /// <summary>
@@ -97,6 +103,25 @@ public sealed class HackingPlanner(HackingSettings? settings = null)
             constraints.Add("No free RAM on eligible hosts for another worker.");
 
         string? firstAction = null, firstReason = null;
+
+        // Early income: hack the primary target at its current money while it is being prepared, with a
+        // bounded share of capacity, when no hack is in flight anywhere.
+        var primary = net.Find(targets[0])!;
+        var primaryAnalysis = analysis.GetValueOrDefault(primary.Hostname);
+        var primaryReady = primary.Security - primary.MinSecurity <= Settings.SecurityTolerance && primary.Money >= primary.MaxMoney * Settings.MoneyThreshold;
+        var earlyHack = 0;
+        if (!primaryReady && primary.Money > 0 && inFlight.All(f => f.Op != HackOp.Hack))
+        {
+            var share = (int)Math.Floor(Allocator.CapacityThreads(capacity, ramH, consumed) * Settings.EarlyIncomeShare);
+            // Without the game's analysis yet, the share itself is the bound (on a fresh save one thread
+            // takes well under 1 % of a server's money).
+            var want = primaryAnalysis is { HackFractionPerThread: > 0 }
+                ? Math.Max(1, (int)Math.Floor(Settings.HackFraction / primaryAnalysis.HackFractionPerThread))
+                : share;
+            if (share > 0) earlyHack = AddSteps(steps, capacity, consumed, Scripts.Hack, ramH, Math.Min(share, want), primary.Hostname, HackOp.Hack);
+            if (earlyHack > 0) constraints.Add($"Hacking {primary.Hostname} at its current money with {earlyHack} thread(s) while it is prepared.");
+        }
+
         foreach (var target in targets)
         {
             var h = net.Find(target)!;
@@ -119,7 +144,7 @@ public sealed class HackingPlanner(HackingSettings? settings = null)
                 var growNeed = a is not null ? (int)Math.Ceiling(a.GrowThreadsToMax * 1.1) : int.MaxValue;
                 var budget = Allocator.CapacityThreads(capacity, ramG, consumed);
                 var g = Math.Min(growNeed - Flying(HackOp.Grow), (int)Math.Floor(budget * 0.85));
-                if (g > 0 && Flying(HackOp.Hack) == 0)
+                if (g > 0)
                 {
                     var placed = AddSteps(steps, capacity, consumed, Scripts.Grow, ramG, g, target, HackOp.Grow);
                     var w = (int)Math.Ceiling(placed * Settings.GrowSecurityPerThread / Settings.WeakenPerThread);

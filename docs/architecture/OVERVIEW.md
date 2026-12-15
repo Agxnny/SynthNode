@@ -2,6 +2,8 @@
 
 Status: foundation baseline; transports and framework choices require validation.
 
+The integrated prototype implements this architecture with the owner's 2026-12-14 requirements. The main difference is that disconnected operation is fail-closed. See [INTEGRATED_PROTOTYPE.md](INTEGRATED_PROTOTYPE.md) and [decision 0004](../decisions/0004-integrated-prototype-runtime-model.md) (proposed).
+
 ## Components
 - Desktop: authoritative strategy, user configuration, compute, persistent history and command authorization.
 - Core: planning, optimization, scheduling plans and game-independent algorithms.

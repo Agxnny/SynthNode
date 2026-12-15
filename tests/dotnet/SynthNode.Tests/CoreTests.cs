@@ -243,7 +243,7 @@ public class HackingPlannerTests
     public void Weakens_first_when_security_is_high()
     {
         var n = Net.Snapshot(0, Net.Host("home", 8), Net.Host("n00dles", 16, maxMoney: 70000, money: 70000, minSec: 1, sec: 3));
-        var d = new HackingPlanner().Plan(n, Net.Game(1, "NUKE.exe"), Caps(n), Ram, [], new Dictionary<string, TargetAnalysis>());
+        var d = new HackingPlanner(new HackingSettings { EarlyIncomeShare = 0 }).Plan(n, Net.Game(1, "NUKE.exe"), Caps(n), Ram, [], new Dictionary<string, TargetAnalysis>());
         Assert.All(d.Steps, s => Assert.Equal(HackOp.Weaken, s.Op));
         // (3-1)/0.05 = 40 threads needed; capacity is 9 on n00dles + 2 on home (8 GB minus 4 GB headroom).
         Assert.Equal(11, d.Steps.Sum(s => s.Threads));
@@ -254,7 +254,7 @@ public class HackingPlannerTests
     public void Threads_already_in_flight_are_not_planned_again()
     {
         var n = Net.Snapshot(0, Net.Host("home", 8), Net.Host("big", 1024), Net.Host("n00dles", 4, maxMoney: 70000, money: 70000, minSec: 1, sec: 3));
-        var p = new HackingPlanner();
+        var p = new HackingPlanner(new HackingSettings { EarlyIncomeShare = 0 });
         var first = p.Plan(n, Net.Game(1, "NUKE.exe"), Caps(n), Ram, [], new Dictionary<string, TargetAnalysis>());
         Assert.Equal(40, first.Steps.Sum(s => s.Threads)); // (3 - 1) / 0.05
         var second = p.Plan(n, Net.Game(1, "NUKE.exe"), Caps(n), Ram, [new InFlight("n00dles", HackOp.Weaken, 40)], new Dictionary<string, TargetAnalysis>());
@@ -269,6 +269,20 @@ public class HackingPlannerTests
         var d = new HackingPlanner().Plan(n, Net.Game(1, "NUKE.exe"), Caps(n), Ram, [], analysis);
         Assert.Equal(50, d.Steps.Where(s => s.Op == HackOp.Hack).Sum(s => s.Threads));
         Assert.Equal(2, d.Steps.Where(s => s.Op == HackOp.Weaken).Sum(s => s.Threads));
+    }
+
+    [Fact]
+    public void Early_income_hacks_with_a_bounded_share_while_the_target_is_prepared()
+    {
+        var n = Net.Snapshot(0, Net.Host("home", 8), Net.Host("big", 175), Net.Host("foodnstuff", 0, maxMoney: 50_000_000, money: 2_000_000, minSec: 3, sec: 10));
+        var analysis = new Dictionary<string, TargetAnalysis> { ["foodnstuff"] = new(0, "foodnstuff", 0.001, 500, 50) };
+        var d = new HackingPlanner().Plan(n, Net.Game(1, "NUKE.exe"), Caps(n), Ram, [], analysis);
+        var hack = d.Steps.Where(s => s.Op == HackOp.Hack).Sum(s => s.Threads);
+        Assert.InRange(hack, 1, 102 / 4 + 1);                     // at most 25 % of capacity
+        Assert.True(d.Steps.Where(s => s.Op == HackOp.Weaken).Sum(s => s.Threads) > 0); // preparation continues
+        // Not repeated while a hack is in flight.
+        var again = new HackingPlanner().Plan(n, Net.Game(1, "NUKE.exe"), Caps(n), Ram, [new InFlight("foodnstuff", HackOp.Hack, hack)], analysis);
+        Assert.DoesNotContain(again.Steps, s => s.Op == HackOp.Hack);
     }
 
     [Fact]
