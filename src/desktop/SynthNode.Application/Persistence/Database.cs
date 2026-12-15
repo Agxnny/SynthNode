@@ -17,6 +17,7 @@ public sealed class AppPaths
     public string Database => Path.Combine(Root, "synthnode.db");
     public string Credentials => Path.Combine(Root, "credentials");
     public string Logs => Path.Combine(Root, "logs");
+    public string Updates => Path.Combine(Root, "updates");
 }
 
 public sealed record PairingRecord(long Id, string GameInstallId, string KeyId, string GameSystemId, string Status, DateTimeOffset CreatedAt, DateTimeOffset? LastAuthenticatedAt);

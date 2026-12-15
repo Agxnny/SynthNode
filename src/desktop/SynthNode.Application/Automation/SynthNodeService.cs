@@ -139,6 +139,17 @@ public sealed partial class SynthNodeService : IAsyncDisposable
         set => Db.SetSetting("automation.resume", value ? "true" : "false");
     }
 
+    /// <summary>Which releases a manual update check offers. Pre-releases by default while every release is one.</summary>
+    public Updates.UpdateChannel UpdateChannel
+    {
+        get => Db.GetSetting("updates.channel") == "stable" ? Updates.UpdateChannel.Stable : Updates.UpdateChannel.Prerelease;
+        set => Db.SetSetting("updates.channel", value == Updates.UpdateChannel.Stable ? "stable" : "prerelease");
+    }
+
+    /// <summary>Adds an entry to the activity history from outside the automation loop (for example the updater).</summary>
+    public void RecordActivity(string severity, string category, string message) =>
+        Post(() => { Log(severity, category, message); return Task.CompletedTask; });
+
     public bool OnboardingComplete
     {
         get => Db.GetSetting("onboarding.complete") == "true";

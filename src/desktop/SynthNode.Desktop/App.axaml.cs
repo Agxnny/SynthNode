@@ -3,6 +3,7 @@ using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
 using SynthNode.Application.Automation;
 using SynthNode.Application.Persistence;
+using SynthNode.Application.Updates;
 using SynthNode.Desktop.ViewModels;
 using SynthNode.Desktop.Views;
 
@@ -48,9 +49,25 @@ public partial class App : Avalonia.Application
                     ? $"SynthNode could not open its local ports ({Options().Endpoints.RemoteApiPort}/{Options().Endpoints.RuntimePort}). Is another copy of SynthNode, or another Remote API tool, already running?\n\n" + e.Message
                     : e.Message;
             }
-            var vm = new MainViewModel(service, startupError);
+            var updates = service is null ? null : new UpdateService(new UpdateOptions { DownloadDirectory = service.Paths.Updates });
+            var closing = 0;
+            async Task CloseServiceAsync()
+            {
+                if (Interlocked.Exchange(ref closing, 1) != 0 || service is null) return;
+                await service.DisposeAsync();
+                updates?.Dispose();
+            }
+            // Installing an update: end the runtime session cleanly (the runtime stops SynthNode's workers), then exit
+            // so the installer can replace the application files.
+            async Task CloseForUpdateAsync()
+            {
+                try { await CloseServiceAsync().WaitAsync(TimeSpan.FromSeconds(10)); }
+                catch (TimeoutException) { }
+                desktop.Shutdown();
+            }
+            var vm = new MainViewModel(service, startupError, updates, CloseForUpdateAsync);
             desktop.MainWindow = new MainWindow { DataContext = vm };
-            desktop.ShutdownRequested += async (_, _) => { if (service is not null) await service.DisposeAsync(); };
+            desktop.ShutdownRequested += async (_, _) => await CloseServiceAsync();
         }
         base.OnFrameworkInitializationCompleted();
     }
