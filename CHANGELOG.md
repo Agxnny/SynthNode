@@ -26,3 +26,4 @@
   - Desktop: an Overview strategy card, a Strategy page and module controls on the Automation page.
   - `p-state` also reports hacking experience (RAM unchanged at 2.20 GB). Runtime and desktop version 0.2.0.
 - Proposed decision 0005 (strategic coordination layer).
+- Added a manual in-app update check (Settings → Updates and the sidebar): finds the newest GitHub release (pre-releases included by default, or stable only), downloads the Windows installer over HTTPS from GitHub only, verifies its size and SHA-256 against the release's `.sha256` file and GitHub's digest, re-verifies it before starting it, and closes SynthNode so it can be updated. No background checks. See [UPDATING.md](docs/user/UPDATING.md).

@@ -51,3 +51,8 @@ The setup guide walks you through seven screens:
 - SynthNode only listens on your own computer (127.0.0.1).
 - The pairing key is stored in the game file `synthnode/credential.txt`. Other scripts in your game can read it, and it is included when you export your save. Do not share exported saves with people you don't trust, or run `--new-key` afterwards.
 - On the desktop, the key is encrypted for your Windows user (DPAPI) and never written to logs.
+- SynthNode contacts the internet only when you press *Check for updates*, and then only GitHub. See [UPDATING.md](UPDATING.md).
+
+## 6. Updating
+
+Press **Check for updates** at the bottom of the sidebar (or Settings → Updates). If a newer version exists, SynthNode downloads it, checks its SHA-256 checksum and runs the installer for you. Your data and pairing are kept. Details, including SmartScreen and the pre-release setting, are in [UPDATING.md](UPDATING.md).
