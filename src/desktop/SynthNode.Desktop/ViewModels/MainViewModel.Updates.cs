@@ -146,7 +146,7 @@ public sealed partial class MainViewModel
         {
             await _updates.LaunchAsync(installer);
         }
-        catch (Exception e) when (e is UpdateException or System.ComponentModel.Win32Exception or IOException)
+        catch (Exception e) when (e is UpdateException or System.ComponentModel.Win32Exception or IOException or UnauthorizedAccessException)
         {
             // Win32Exception: the user declined a Windows prompt, or Windows blocked the program.
             _verified = e is UpdateException ? null : _verified;

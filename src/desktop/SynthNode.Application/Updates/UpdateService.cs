@@ -102,6 +102,11 @@ public sealed partial class UpdateService : IDisposable
         {
             return new(UpdateCheckStatus.Failed, CurrentVersion, null, $"Could not reach GitHub: {e.Message}", now);
         }
+        catch (IOException e)
+        {
+            // The connection broke while the release list was being read (HttpIOException).
+            return new(UpdateCheckStatus.Failed, CurrentVersion, null, $"The connection to GitHub broke off: {e.Message}", now);
+        }
     }
 
     /// <summary>Parses GitHub's release list. Entries that are drafts, malformed or point outside this repository are dropped.</summary>
@@ -182,7 +187,11 @@ public sealed partial class UpdateService : IDisposable
             {
                 throw new UpdateException($"The download failed: {e.Message}", e);
             }
-            catch (IOException e)
+            catch (HttpIOException e)
+            {
+                throw new UpdateException($"The download broke off: {e.Message}", e);
+            }
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException)
             {
                 throw new UpdateException($"The installer could not be saved in {Options.DownloadDirectory}: {e.Message}", e);
             }
@@ -286,8 +295,15 @@ public sealed partial class UpdateService : IDisposable
             throw new UpdateException("Refusing to start an installer from outside SynthNode's update folder.");
         if (!File.Exists(full)) throw new UpdateException("The downloaded installer is gone. Download it again.");
         string actual;
-        await using (var file = new FileStream(full, FileMode.Open, FileAccess.Read, FileShare.Read, 81920, useAsync: true))
+        try
+        {
+            await using var file = new FileStream(full, FileMode.Open, FileAccess.Read, FileShare.Read, 81920, useAsync: true);
             actual = Convert.ToHexStringLower(await SHA256.HashDataAsync(file, ct).ConfigureAwait(false));
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+        {
+            throw new UpdateException($"The downloaded installer could not be read: {e.Message}", e);
+        }
         if (!string.Equals(actual, installer.Sha256, StringComparison.Ordinal))
         {
             TryDelete(full);

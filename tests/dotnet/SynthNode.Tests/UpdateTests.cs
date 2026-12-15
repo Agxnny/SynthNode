@@ -278,6 +278,56 @@ public sealed class UpdateTests : IDisposable
     }
 
     [Fact]
+    public async Task Connection_breaking_while_reading_the_list_fails_the_check()
+    {
+        _gh.Routes[Api] = _ => new HttpResponseMessage(HttpStatusCode.OK) { Content = new StreamContent(new BrokenStream()) };
+        using var svc = Service();
+        var r = await svc.CheckAsync(UpdateChannel.Prerelease);
+        Assert.Equal(UpdateCheckStatus.Failed, r.Status);
+        Assert.Contains("broke off", r.Message);
+    }
+
+    [Fact]
+    public async Task Download_broken_mid_stream_is_an_update_error()
+    {
+        var bytes = Publish("v0.2.1");
+        _gh.Routes[$"{Dl}v0.2.1/SynthNode-0.2.1-win-x64-setup.exe"] = _ => new HttpResponseMessage(HttpStatusCode.OK) { Content = new StreamContent(new BrokenStream()) };
+        var (svc, release) = await Offer("v0.2.1", bytes);
+        using var _ = svc;
+        var e = await Assert.ThrowsAsync<UpdateException>(() => svc.DownloadAsync(release));
+        Assert.Contains("broke off", e.Message);
+        Assert.Empty(Directory.EnumerateFiles(Updates));
+    }
+
+    [Fact]
+    public async Task Unwritable_download_folder_is_an_update_error()
+    {
+        var bytes = Publish("v0.2.1");
+        List(Release("v0.2.1", size: bytes.Length));
+        // A file where the folder should be makes CreateDirectory fail on every platform.
+        var blocked = Path.Combine(_dir.Path, "blocked");
+        await File.WriteAllTextAsync(blocked, "");
+        using var svc = new UpdateService(new UpdateOptions { CurrentVersion = SemanticVersion.Parse("0.2.0"), DownloadDirectory = Path.Combine(blocked, "updates"), CanInstall = true }, _gh, _shell);
+        var r = await svc.CheckAsync(UpdateChannel.Prerelease);
+        var e = await Assert.ThrowsAsync<UpdateException>(() => svc.DownloadAsync(r.Latest!));
+        Assert.Contains("could not be saved", e.Message);
+    }
+
+    private sealed class BrokenStream : Stream
+    {
+        public override bool CanRead => true;
+        public override bool CanSeek => false;
+        public override bool CanWrite => false;
+        public override long Length => throw new NotSupportedException();
+        public override long Position { get => 0; set => throw new NotSupportedException(); }
+        public override void Flush() { }
+        public override int Read(byte[] buffer, int offset, int count) => throw new HttpIOException(HttpRequestError.ResponseEnded, "The response ended prematurely.");
+        public override long Seek(long offset, SeekOrigin origin) => throw new NotSupportedException();
+        public override void SetLength(long value) => throw new NotSupportedException();
+        public override void Write(byte[] buffer, int offset, int count) => throw new NotSupportedException();
+    }
+
+    [Fact]
     public async Task Cancelled_check_reports_cancellation()
     {
         List(Release("v0.2.1"));
