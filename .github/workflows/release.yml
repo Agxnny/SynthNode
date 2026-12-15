@@ -1,0 +1,60 @@
+name: Attach installer to release
+
+# Runs when the owner publishes a release or pre-release (for example tag v0.1.0).
+# Builds the unsigned Windows installer from the release's tag and attaches the
+# installer and its SHA-256 file to that release. Nothing is published by CI on
+# its own: the release itself is always created by a person.
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+  DOTNET_NOLOGO: "1"
+  AVALONIA_TELEMETRY_OPTOUT: "1"
+
+jobs:
+  installer:
+    name: Build and attach Windows installer (unsigned)
+    runs-on: windows-latest
+    permissions:
+      contents: write # upload release assets
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.release.tag_name }}
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+      - name: Version from tag
+        id: version
+        shell: pwsh
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          if ($env:TAG -notmatch '^v(\d+\.\d+\.\d+)(-[0-9A-Za-z.-]+)?$') { throw "Tag '$env:TAG' is not of the form vMAJOR.MINOR.PATCH[-suffix]." }
+          "version=$($Matches[1])" >> $env:GITHUB_OUTPUT
+      - name: Install Inno Setup if missing
+        shell: pwsh
+        run: |
+          if (-not (Get-Command iscc.exe -ErrorAction SilentlyContinue) -and -not (Test-Path "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe")) {
+            choco install innosetup -y --no-progress
+          }
+      - name: Desktop tests on Windows
+        run: dotnet test tests/dotnet/SynthNode.Tests/SynthNode.Tests.csproj -c Release
+      - name: Build installer
+        shell: pwsh
+        run: ./packaging/windows/build-installer.ps1 -Version ${{ steps.version.outputs.version }}
+      - name: Attach to release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          $files = Get-ChildItem artifacts/installer -File | Where-Object { $_.Extension -in '.exe', '.sha256' }
+          if ($files.Count -lt 2) { throw "Expected the installer and its .sha256 file." }
+          gh release upload $env:TAG @($files.FullName) --clobber --repo $env:GITHUB_REPOSITORY
