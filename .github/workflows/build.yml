@@ -28,6 +28,8 @@ jobs:
           dotnet-version: "10.0.x"
       - name: Runtime tests (Node, simulated game API)
         run: node --test --test-concurrency=1 tests/runtime/*.test.mjs
+      - name: Release tooling tests
+        run: node --test tests/tools/*.test.mjs
       - name: Protocol vectors are current
         run: |
           node tools/gen-protocol-vectors.mjs > /tmp/vectors.json

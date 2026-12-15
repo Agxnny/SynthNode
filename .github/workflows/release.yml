@@ -1,13 +1,25 @@
 name: Attach installer to release
 
-# Runs when the owner publishes a release or pre-release (for example tag v0.1.0).
-# Builds the unsigned Windows installer from the release's tag and attaches the
-# installer and its SHA-256 file to that release. Nothing is published by CI on
-# its own: the release itself is always created by a person.
+# Builds the unsigned Windows installer and attaches the installer and its SHA-256
+# file to a release. It runs in two ways:
+#   * when a person publishes a release or pre-release by hand (for example tag v0.1.0),
+#     building from that release's tag;
+#   * called by auto-release.yml for every change merged to main, building from the
+#     commit (`ref`) and attaching to the draft release named `tag` before it is published.
 
 on:
   release:
     types: [published]
+  workflow_call:
+    inputs:
+      tag:
+        description: Release tag to attach to, for example v0.2.1. The release may still be a draft.
+        required: true
+        type: string
+      ref:
+        description: Commit to build. Needed while the release is a draft, because its tag does not exist yet.
+        required: true
+        type: string
 
 permissions:
   contents: read
@@ -26,7 +38,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.release.tag_name }}
+          ref: ${{ inputs.ref || github.event.release.tag_name }}
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: "10.0.x"
@@ -34,7 +46,7 @@ jobs:
         id: version
         shell: pwsh
         env:
-          TAG: ${{ github.event.release.tag_name }}
+          TAG: ${{ inputs.tag || github.event.release.tag_name }}
         run: |
           if ($env:TAG -notmatch '^v(\d+\.\d+\.\d+)(-[0-9A-Za-z.-]+)?$') { throw "Tag '$env:TAG' is not of the form vMAJOR.MINOR.PATCH[-suffix]." }
           "version=$($Matches[1])" >> $env:GITHUB_OUTPUT
@@ -53,7 +65,7 @@ jobs:
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ github.event.release.tag_name }}
+          TAG: ${{ inputs.tag || github.event.release.tag_name }}
         run: |
           $files = Get-ChildItem artifacts/installer -File | Where-Object { $_.Extension -in '.exe', '.sha256' }
           if ($files.Count -lt 2) { throw "Expected the installer and its .sha256 file." }
