@@ -1,0 +1,600 @@
+{
+  "strategy": {},
+  "banner": "Bitburner v3.0.2 (5b36fe2)",
+  "ram": {
+    "synthnode/kernel.js": {
+      "measured": 3.4,
+      "expected": 3.4
+    },
+    "synthnode/panel.js": {
+      "measured": 1.6,
+      "expected": 1.6
+    },
+    "synthnode/p-network.js": {
+      "measured": 3,
+      "expected": 3
+    },
+    "synthnode/p-state.js": {
+      "measured": 2.2,
+      "expected": 2.2
+    },
+    "synthnode/p-reset.js": {
+      "measured": 2.6,
+      "expected": 2.6
+    },
+    "synthnode/p-target.js": {
+      "measured": 3.8,
+      "expected": 3.8
+    },
+    "synthnode/a-root.js": {
+      "measured": 2,
+      "expected": 2
+    },
+    "synthnode/w-hack.js": {
+      "measured": 1.7,
+      "expected": 1.7
+    },
+    "synthnode/w-grow.js": {
+      "measured": 1.75,
+      "expected": 1.75
+    },
+    "synthnode/w-weaken.js": {
+      "measured": 1.75,
+      "expected": 1.75
+    }
+  },
+  "memKernel": "[home /]\u003E mem synthnode/kernel.js\nThis script requires 3.40GB of RAM to run for 1 thread(s)\n  1.60GB | baseCost (misc)\n  1.30GB | exec (fn)\n  0.50GB | kill (fn)",
+  "runtime": {
+    "GameInstallId": "aff2b526f58486ea1ba5279dfb0bc330",
+    "GameSystemId": "GAME-AFF2B5",
+    "InstanceId": "df731538602b5bf4e8a7857df35fe77d",
+    "RuntimeVersion": "0.2.0",
+    "GameVersion": "3.0.2",
+    "GamePlatform": "Browser",
+    "Environment": "Browser build (http://127.0.0.1:8017)",
+    "AuthenticatedAt": "2026-12-15T03:20:46.8675194\u002B00:00",
+    "LatencyMs": null,
+    "KernelRam": null,
+    "KeyId": "7f38554d2ec9e152"
+  },
+  "freeAfterKernel": "[home /]\u003E free\nTotal:     8.00GB\nUsed:      5.00GB (62.50%)\nAvailable: 3.00GB",
+  "capabilities": [
+    {
+      "Id": "link.remote-api",
+      "Status": "Active",
+      "Detail": "connected (deployment and RAM measurement)"
+    },
+    {
+      "Id": "game.version",
+      "Status": "Supported",
+      "Detail": "Bitburner 3.0.2 is tested"
+    },
+    {
+      "Id": "runtime.kernel",
+      "Status": "Active",
+      "Detail": "authenticated"
+    },
+    {
+      "Id": "network.discovery",
+      "Status": "Active",
+      "Detail": "70 host(s) reachable"
+    },
+    {
+      "Id": "hacking.root",
+      "Status": "Unlocked",
+      "Detail": "0/5 port openers owned; 7 server(s) can be rooted now"
+    },
+    {
+      "Id": "program.brutessh.exe",
+      "Status": "MissingPrerequisite",
+      "Detail": "create or buy it in game"
+    },
+    {
+      "Id": "program.ftpcrack.exe",
+      "Status": "MissingPrerequisite",
+      "Detail": "create or buy it in game"
+    },
+    {
+      "Id": "program.relaysmtp.exe",
+      "Status": "MissingPrerequisite",
+      "Detail": "create or buy it in game"
+    },
+    {
+      "Id": "program.httpworm.exe",
+      "Status": "MissingPrerequisite",
+      "Detail": "create or buy it in game"
+    },
+    {
+      "Id": "program.sqlinject.exe",
+      "Status": "MissingPrerequisite",
+      "Detail": "create or buy it in game"
+    },
+    {
+      "Id": "hacking.basic",
+      "Status": "MissingPrerequisite",
+      "Detail": "no rooted target within hacking level"
+    },
+    {
+      "Id": "hacking.formulas",
+      "Status": "MissingPrerequisite",
+      "Detail": "not owned"
+    },
+    {
+      "Id": "game.singularity",
+      "Status": "MissingPrerequisite",
+      "Detail": "requires BitNode 4 or Source-File 4"
+    },
+    {
+      "Id": "game.gang",
+      "Status": "MissingPrerequisite",
+      "Detail": "requires BitNode 2 or Source-File 2"
+    },
+    {
+      "Id": "game.corporation",
+      "Status": "MissingPrerequisite",
+      "Detail": "requires BitNode 3 or Source-File 3"
+    },
+    {
+      "Id": "game.bladeburner",
+      "Status": "MissingPrerequisite",
+      "Detail": "requires BitNode 6 or Source-File 7"
+    },
+    {
+      "Id": "game.hacknet-servers",
+      "Status": "MissingPrerequisite",
+      "Detail": "requires BitNode 9 or Source-File 9"
+    },
+    {
+      "Id": "game.sleeves",
+      "Status": "MissingPrerequisite",
+      "Detail": "requires BitNode 10 or Source-File 10"
+    },
+    {
+      "Id": "game.stanek",
+      "Status": "MissingPrerequisite",
+      "Detail": "requires BitNode 13 or Source-File 13"
+    },
+    {
+      "Id": "ui.panel",
+      "Status": "Disabled",
+      "Detail": "off (enable in Settings)"
+    }
+  ],
+  "hogStart": "[foodnstuff /]\u003E run hog.js -t 1\nRunning script with 1 thread, pid 7 and args: [].",
+  "samples": [
+    {
+      "t": 30,
+      "money": 1262,
+      "hacking": 1,
+      "income": null,
+      "hacked": 0,
+      "workers": 50,
+      "hosts": 7,
+      "free": 9.5,
+      "total": 108,
+      "unrelated": 5.200000000000001,
+      "targets": "Weaken foodnstuff: operations in flight"
+    },
+    {
+      "t": 60,
+      "money": 90498.27687500001,
+      "hacking": 5,
+      "income": 1487.2712812500001,
+      "hacked": 89236.27687500001,
+      "workers": 50,
+      "hosts": 7,
+      "free": 9.05,
+      "total": 108,
+      "unrelated": 5.199999999999999,
+      "targets": "Weaken foodnstuff: operations in flight"
+    },
+    {
+      "t": 90,
+      "money": 90498.27687500001,
+      "hacking": 5,
+      "income": 1487.2712812500001,
+      "hacked": 89236.27687500001,
+      "workers": 50,
+      "hosts": 7,
+      "free": 9.05,
+      "total": 108,
+      "unrelated": 5.199999999999999,
+      "targets": "Weaken foodnstuff: operations in flight"
+    },
+    {
+      "t": 120,
+      "money": 111988.6364689869,
+      "hacking": 5,
+      "income": 358.17265989978125,
+      "hacked": 110726.6364689869,
+      "workers": 50,
+      "hosts": 7,
+      "free": 8.9,
+      "total": 108,
+      "unrelated": 5.199999999999999,
+      "targets": "Weaken foodnstuff: operations in flight"
+    },
+    {
+      "t": 150,
+      "money": 111988.6364689869,
+      "hacking": 5,
+      "income": 358.17265989978125,
+      "hacked": 110726.6364689869,
+      "workers": 50,
+      "hosts": 7,
+      "free": 8.9,
+      "total": 108,
+      "unrelated": 5.199999999999999,
+      "targets": "Weaken foodnstuff: operations in flight"
+    },
+    {
+      "t": 180,
+      "money": 111988.6364689869,
+      "hacking": 5,
+      "income": null,
+      "hacked": 110726.6364689869,
+      "workers": 50,
+      "hosts": 7,
+      "free": 8.9,
+      "total": 108,
+      "unrelated": 5.199999999999999,
+      "targets": "Weaken foodnstuff: operations in flight"
+    },
+    {
+      "t": 210,
+      "money": 111988.6364689869,
+      "hacking": 5,
+      "income": null,
+      "hacked": 110726.6364689869,
+      "workers": 50,
+      "hosts": 7,
+      "free": 9.35,
+      "total": 108,
+      "unrelated": 5.200000000000001,
+      "targets": "Weaken foodnstuff: operations in flight"
+    },
+    {
+      "t": 240,
+      "money": 111988.6364689869,
+      "hacking": 15,
+      "income": null,
+      "hacked": 110726.6364689869,
+      "workers": 50,
+      "hosts": 7,
+      "free": 9.35,
+      "total": 108,
+      "unrelated": 5.200000000000001,
+      "targets": "Weaken foodnstuff: operations in flight"
+    },
+    {
+      "t": 270,
+      "money": 111988.6364689869,
+      "hacking": 18,
+      "income": null,
+      "hacked": 110726.6364689869,
+      "workers": 50,
+      "hosts": 7,
+      "free": 9,
+      "total": 108,
+      "unrelated": 5.199999999999999,
+      "targets": "Weaken foodnstuff: operations in flight"
+    },
+    {
+      "t": 300,
+      "money": 126527.87419686459,
+      "hacking": 19,
+      "income": 242.32062879796175,
+      "hacked": 125265.87419686459,
+      "workers": 50,
+      "hosts": 7,
+      "free": 8.9,
+      "total": 108,
+      "unrelated": 5.199999999999999,
+      "targets": "Weaken foodnstuff: operations in flight"
+    },
+    {
+      "t": 330,
+      "money": 126527.87419686459,
+      "hacking": 19,
+      "income": 242.32062879796175,
+      "hacked": 125265.87419686459,
+      "workers": 50,
+      "hosts": 7,
+      "free": 8.9,
+      "total": 108,
+      "unrelated": 5.199999999999999,
+      "targets": "Weaken foodnstuff: operations in flight"
+    },
+    {
+      "t": 360,
+      "money": 126527.87419686459,
+      "hacking": 19,
+      "income": null,
+      "hacked": 125265.87419686459,
+      "workers": 50,
+      "hosts": 7,
+      "free": 8.9,
+      "total": 108,
+      "unrelated": 5.199999999999999,
+      "targets": "Weaken foodnstuff: operations in flight"
+    }
+  ],
+  "shutdownCloseEvent": {
+    "Reason": "socket closed (1006)",
+    "LastRxAt": 1797305232963,
+    "DetectedAt": 1797305233265,
+    "CompletedAt": 1797305233266,
+    "SilenceMs": 302,
+    "ShutdownMs": 1,
+    "AutomationBefore": "running",
+    "Killed": 8,
+    "AlreadyEnded": 0
+  },
+  "shutdownSilent": {
+    "Reason": "heartbeat timeout",
+    "LastRxAt": 1797305249091,
+    "DetectedAt": 1797305254098,
+    "CompletedAt": 1797305254098,
+    "SilenceMs": 5007,
+    "ShutdownMs": 0,
+    "AutomationBefore": "running",
+    "Killed": 8,
+    "AlreadyEnded": 0
+  },
+  "memPanel": "[home /]\u003E mem synthnode/panel.js\nThis script requires 1.60GB of RAM to run for 1 thread(s)\n  1.60GB | baseCost (misc)",
+  "finalSnapshot": {
+    "money": 127124.34172758425,
+    "hacking": 24,
+    "hackedTotal": 0,
+    "rootedHosts": 8,
+    "totalRam": 108
+  },
+  "checks": [
+    {
+      "check": "desktop starts with a generated desktop system ID",
+      "pass": true,
+      "detail": "DESK-DA7136"
+    },
+    {
+      "check": "Remote API connection detected",
+      "pass": true,
+      "detail": "Browser build (http://127.0.0.1:8017)"
+    },
+    {
+      "check": "fresh save: SynthNode not installed",
+      "pass": true,
+      "detail": "SynthNode is not installed in this game."
+    },
+    {
+      "check": "foreign file at a SynthNode path detected as conflict",
+      "pass": true,
+      "detail": "1 file(s) at SynthNode paths were not created by SynthNode. They are left untouched unless you choose to replace them."
+    },
+    {
+      "check": "deployment refuses to overwrite the foreign file",
+      "pass": true,
+      "detail": "Nothing was written: 1 file(s) are not owned by SynthNode: synthnode/w-hack.js. Confirm replacement to continue."
+    },
+    {
+      "check": "automatic deployment of runtime files with SHA-256 verification",
+      "pass": true,
+      "detail": "Deployed runtime 0.2.0 to home: 14 written, 0 already current, all 14 verified by SHA-256."
+    },
+    {
+      "check": "kernel native RAM measured at ~3.40 GB",
+      "pass": true,
+      "detail": "3.40 GB"
+    },
+    {
+      "check": "all executables match their RAM budget",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "installation verified as current",
+      "pass": true,
+      "detail": "SynthNode runtime 0.2.0 is installed and verified (14 files)."
+    },
+    {
+      "check": "modified owned file detected",
+      "pass": true,
+      "detail": "Installation needs repair: 0 missing, 1 modified."
+    },
+    {
+      "check": "repair requires confirmation, then restores the file",
+      "pass": true,
+      "detail": "Deployed runtime 0.2.0 to home: 1 written, 13 already current, all 14 verified by SHA-256."
+    },
+    {
+      "check": "missing file detected and repaired",
+      "pass": true,
+      "detail": "Installation needs repair: 1 missing, 0 modified."
+    },
+    {
+      "check": "runtime prints a pairing code in the Terminal",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "desktop detects the runtime waiting for pairing",
+      "pass": true,
+      "detail": "GAME-AFF2B5"
+    },
+    {
+      "check": "mistyped pairing code is refused",
+      "pass": true,
+      "detail": "This code does not match the runtime that is waiting (expected key id 7f38554d2ec9e152, the code gives ad099c745137978d). Check for typos."
+    },
+    {
+      "check": "no command was executed before authentication",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "pairing code accepted",
+      "pass": true,
+      "detail": "Paired. Waiting for the runtime to authenticate\u2026"
+    },
+    {
+      "check": "mutual authentication succeeds",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "identities exchanged: game and desktop",
+      "pass": true,
+      "detail": "game GAME-AFF2B5 (3.0.2, Browser); desktop Live Test Desk"
+    },
+    {
+      "check": "state reconciled before automation",
+      "pass": true,
+      "detail": "phase Stopped"
+    },
+    {
+      "check": "unauthenticated command rejected and connection closed",
+      "pass": true,
+      "detail": "{\u0022code\u0022:\u0022unauthenticated\u0022,\u0022message\u0022:\u0022authenticate first\u0022,\u0022type\u0022:\u0022error\u0022} / close 4003 4003"
+    },
+    {
+      "check": "capabilities discovered (BitNode, programs, network)",
+      "pass": true,
+      "detail": "link.remote-api=Active; game.version=Supported; runtime.kernel=Active; network.discovery=Active; hacking.root=Unlocked; program.brutessh.exe=MissingPrerequisite; program.ftpcrack.exe=MissingPrerequisite; program.relaysmtp.exe=MissingPrerequisite"
+    },
+    {
+      "check": "automation running",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "root access gained on reachable 0-port servers",
+      "pass": true,
+      "detail": "7 remote host(s) rooted"
+    },
+    {
+      "check": "workers distributed across several rooted hosts",
+      "pass": true,
+      "detail": "harakiri-sushi\u00D79, hong-fang-tea\u00D79, joesguns\u00D79, nectar-net\u00D79, sigma-cosmetics\u00D79, foodnstuff\u00D73, n00dles\u00D72"
+    },
+    {
+      "check": "basic hacking produced money",
+      "pass": true,
+      "detail": "125266 hacked in 6 min"
+    },
+    {
+      "check": "player RAM on a shared host is counted as unrelated",
+      "pass": true,
+      "detail": "foodnstuff unrelated 3.6 GB"
+    },
+    {
+      "check": "pause prevents new operations",
+      "pass": true,
+      "detail": "0 launches during pause"
+    },
+    {
+      "check": "stop terminates owned automation",
+      "pass": true,
+      "detail": "Automation running."
+    },
+    {
+      "check": "unrelated player processes keep running after stop",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "connection loss stops managed automation (no SynthNode workers remain)",
+      "pass": true,
+      "detail": "kernel still running: True"
+    },
+    {
+      "check": "kernel stays alive for reconnection while disconnected",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "no automation is started while disconnected",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "desktop restart: runtime re-authenticates automatically with the stored pairing",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "reported shutdown after connection loss",
+      "pass": true,
+      "detail": "reason socket closed (1006); silence 302 ms; shutdown 1 ms; killed 8"
+    },
+    {
+      "check": "automation resumes only after reconciliation",
+      "pass": true,
+      "detail": "Game state reconciled. | Terminated 0 SynthNode process(es) left from an earlier runtime instance. | The runtime stopped automation after a connection loss (socket closed (1006)): silence 0.3 s before detection, shutdown took 1 ms, 8 job(s) terminated, 0 already ended. | Game state reconciled."
+    },
+    {
+      "check": "silent loss (emulated offline): desktop detects within heartbeat timeout",
+      "pass": true,
+      "detail": "14.3 s incl. checks"
+    },
+    {
+      "check": "runtime-side detection of the silent loss reported",
+      "pass": true,
+      "detail": "reason heartbeat timeout; silence 5007 ms; shutdown 0 ms; killed 8"
+    },
+    {
+      "check": "--new-key rotates the key and exits (not restored with the flag after a reload)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "runtime with a key the desktop does not hold is not authenticated",
+      "pass": true,
+      "detail": "Runtime GAME-AFF2B5 presents a new pairing key (key id d3e4a2d7f4d32296). Enter its pairing code to replace the old pairing."
+    },
+    {
+      "check": "re-pairing with the replacement key authenticates",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "in-game status panel running",
+      "pass": true,
+      "detail": "running (1.60 GB)"
+    },
+    {
+      "check": "closing the panel does not affect automation",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "after reload the restored kernel reconnects as a new instance",
+      "pass": true,
+      "detail": "ff0446f0 \u2192 f1a8584f"
+    },
+    {
+      "check": "automation resumes after reload and reconciliation",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "Remote API reconnected automatically after reload",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "killing the kernel terminates its workers (atExit)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "unrelated player files unchanged",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "unrelated player process still running at the end",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "failures": 0
+}

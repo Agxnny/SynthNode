@@ -25,6 +25,24 @@ Playwright with Chromium must be installed for Node (`require('playwright')`). T
 
 Evidence from the runs for this prototype is in `docs/development/TEST_RESULTS.md`.
 
+## Strategy scenario (0.2.0)
+
+```sh
+DISPLAY=:99 dotnet run --project tests/live/SynthNode.LiveHarness -- --dist /path/to/bitburner-src --out /tmp/live --only strategy \
+  --ui src/desktop/SynthNode.Desktop/bin/Release/net10.0/SynthNode.dll
+```
+
+`--only strategy` runs setup, deployment, pairing and Run. It then runs the strategic coordination phase:
+
+- Autonomous, then Directed money, experience and balanced.
+- An objective queue with completions, a blocked objective and an unsupported one.
+- Module disable and re-enable across mode changes.
+- The financial reserve.
+- Pause and Stop.
+- Desktop exit and restart, with the persistence checks.
+
+`--ui` (optional, needs an X display with `xdotool` and ImageMagick `import`, and no other SynthNode window) then starts the real desktop application on the same data directory and saves screenshots of its pages (`ui-*.png`).
+
 ## What the scenario covers
 
 1. Fresh save; a foreign file at a SynthNode path is refused.

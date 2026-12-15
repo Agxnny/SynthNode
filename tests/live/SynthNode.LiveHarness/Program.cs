@@ -460,7 +460,6 @@ try
         Check("strategy: runtime re-authenticates after desktop restart", await WaitFor(() => svc.Snapshot.Runtime is not null && svc.Snapshot.Strategic?.HasTelemetry == true, TimeSpan.FromSeconds(40), "re-auth"));
         StrategyPersisted(svc);
         strategy["afterRestart"] = Observe(svc, "after-restart");
-        await Drive("screenshot", new { file = Path.Combine(outDir, "game-terminal.png") });
         if (argsMap.TryGetValue("ui", out var uiDll)) await CaptureDesktopUi(uiDll);
         goto Done;
     }
