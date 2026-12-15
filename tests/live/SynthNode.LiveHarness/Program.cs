@@ -290,15 +290,23 @@ async Task CaptureDesktopUi(string dll)
     try
     {
         await Task.Delay(TimeSpan.FromSeconds(10));
-        var win = (await Sh("xdotool search --name SynthNode | head -1"));
+        // The newest visible SynthNode window (run with no other SynthNode window on this display).
+        var win = await Sh($"xdotool search --onlyvisible --name SynthNode | tail -1");
         Note($"desktop UI window {win}");
         await Sh($"xdotool windowmove {win} 0 0 windowsize {win} 1600 1000");
         await Task.Delay(1000);
         await Sh("import -window root " + Path.Combine(outDir, "ui-0-setup.png"));
         await Sh("xdotool mousemove 139 965 click 1"); // Skip setup for now
+        await Task.Delay(1500);
+        win = await Sh($"xdotool search --onlyvisible --name SynthNode | tail -1");
+        await Sh($"xdotool windowmove {win} 0 0 windowsize {win} 1600 1000 windowactivate {win}");
         await Task.Delay(TimeSpan.FromSeconds(60)); // re-authentication, reconciliation, a few strategy evaluations
+        // As a player would after restarting SynthNode (the game's reconnection delay defaults to 0).
+        await Drive("connectRemoteApi", new { port = 12525 });
+        await Task.Delay(TimeSpan.FromSeconds(20));
         async Task Page(int y, string name, int scrolls = 0)
         {
+            await Sh("xdotool mousemove 800 600 " + string.Concat(Enumerable.Repeat("click 4 ", 40))); // back to the top
             await Sh($"xdotool mousemove 60 {y} click 1");
             await Task.Delay(1500);
             await Sh("import -window root " + Path.Combine(outDir, $"ui-{name}.png"));
