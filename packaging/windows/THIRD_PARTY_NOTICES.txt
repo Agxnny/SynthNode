@@ -1,0 +1,25 @@
+SynthNode third-party components
+================================
+
+SynthNode is distributed under the MIT License (LICENSE.txt). The Windows build bundles
+the following third-party components. All are free and open source and permit
+redistribution. This summary is for the prototype; the full license text of every
+component is to be bundled before a public release (tracked in docs/development/KNOWN_ISSUES.md).
+
+Component                                   License        Project
+------------------------------------------  -------------  -----------------------------------------------
+.NET runtime and ASP.NET Core (Kestrel)     MIT            https://github.com/dotnet/runtime, https://github.com/dotnet/aspnetcore
+Microsoft.Data.Sqlite                       MIT            https://github.com/dotnet/efcore
+System.Security.Cryptography.ProtectedData  MIT            https://github.com/dotnet/runtime
+SQLitePCLRaw (core, provider, bundle)       Apache-2.0     https://github.com/ericsink/SQLitePCL.raw
+SQLite (e_sqlite3)                          Public domain  https://sqlite.org
+Avalonia UI 11.3                            MIT            https://github.com/AvaloniaUI/Avalonia
+Inter font (Avalonia.Fonts.Inter)           SIL OFL 1.1    https://github.com/rsms/inter
+ANGLE (Avalonia.Angle.Windows.Natives)      BSD-3-Clause   https://chromium.googlesource.com/angle/angle
+SkiaSharp / Skia                            MIT / BSD-3    https://github.com/mono/SkiaSharp
+HarfBuzzSharp / HarfBuzz                    MIT / MIT-old  https://github.com/mono/SkiaSharp, https://github.com/harfbuzz/harfbuzz
+MicroCom.Runtime                            MIT            https://github.com/kekekeks/MicroCom
+Tmds.DBus.Protocol                          MIT            https://github.com/tmds/Tmds.DBus
+CommunityToolkit.Mvvm                       MIT            https://github.com/CommunityToolkit/dotnet
+
+Bitburner is not bundled. SynthNode is not affiliated with the Bitburner project.

@@ -1,0 +1,28 @@
+{
+  "format": 1,
+  "runtimeVersion": "0.1.0",
+  "protocol": 1,
+  "supportedGameVersions": ["3.0.2"],
+  "files": [
+    { "path": "synthnode/kernel.js", "role": "kernel", "scope": "home", "expectedRam": 3.40 },
+    { "path": "synthnode/lib/kernel-core.js", "role": "library", "scope": "home" },
+    { "path": "synthnode/lib/crypto.js", "role": "library", "scope": "home" },
+    { "path": "synthnode/lib/protocol.js", "role": "library", "scope": "home" },
+    { "path": "synthnode/lib/report.js", "role": "library", "scope": "all" },
+    { "path": "synthnode/panel.js", "role": "panel", "scope": "home", "expectedRam": 1.60 },
+    { "path": "synthnode/p-network.js", "role": "probe", "scope": "all", "scriptId": "p.network", "expectedRam": 3.00 },
+    { "path": "synthnode/p-state.js", "role": "probe", "scope": "all", "scriptId": "p.state", "expectedRam": 2.20 },
+    { "path": "synthnode/p-reset.js", "role": "probe", "scope": "all", "scriptId": "p.reset", "expectedRam": 2.60 },
+    { "path": "synthnode/p-target.js", "role": "probe", "scope": "all", "scriptId": "p.target", "expectedRam": 3.80 },
+    { "path": "synthnode/a-root.js", "role": "agent", "scope": "all", "scriptId": "a.root", "expectedRam": 2.00 },
+    { "path": "synthnode/w-hack.js", "role": "worker", "scope": "all", "scriptId": "w.hack", "expectedRam": 1.70 },
+    { "path": "synthnode/w-grow.js", "role": "worker", "scope": "all", "scriptId": "w.grow", "expectedRam": 1.75 },
+    { "path": "synthnode/w-weaken.js", "role": "worker", "scope": "all", "scriptId": "w.weaken", "expectedRam": 1.75 }
+  ],
+  "generated": [
+    { "path": "synthnode/config.txt", "owner": "desktop", "note": "written by SynthNode Desktop at deployment" },
+    { "path": "synthnode/identity.txt", "owner": "runtime", "note": "game installation identity; created by the kernel" },
+    { "path": "synthnode/credential.txt", "owner": "runtime", "note": "pairing key; created by the kernel; never read by the desktop" },
+    { "path": "synthnode/install.txt", "owner": "desktop", "note": "game-side ownership record of deployed files and hashes" }
+  ]
+}

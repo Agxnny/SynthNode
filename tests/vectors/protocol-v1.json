@@ -1,0 +1,40 @@
+{
+  "note": "Fixed public test vectors for SynthNode protocol v1. Not credentials.",
+  "keyHex": "030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dc",
+  "pairingCode": "AMFB-CGA7-EYWT-IO2C-JFIF-OXTF-NRZX-VAMI-R6LJ-3JFL-WK44-BR6O-2XOA",
+  "keyId": "b70facdc5eac28f1",
+  "fields": {
+    "connectionId": "0123456789abcdef01234567",
+    "serverNonce": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+    "clientNonce": "//79/Pv6+fj39vX08/Lx8O/u7ezr6uno5+bl5OPi4eA=",
+    "desktopInstallId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "gameInstallId": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "instanceId": "cccccccccccccccccccccccccccccccc",
+    "keyId": "b70facdc5eac28f1",
+    "protocol": 1
+  },
+  "runtimeTranscript": "synthnode/auth/runtime/v1\n0123456789abcdef01234567\nAAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=\n//79/Pv6+fj39vX08/Lx8O/u7ezr6uno5+bl5OPi4eA=\naaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\ncccccccccccccccccccccccccccccccc\nb70facdc5eac28f1\n1",
+  "runtimeMac": "Lw3vfVsSB2wurz+IUhiOsBUsVvQtuJ9PJ6WQeJ9WHHw=",
+  "desktopProof": "LG8eFN1LUKO9x4Pd1tamLpXaYOhU2HVOgFF2Y/HrUKI=",
+  "sessionKeyHex": "27803ee56f695aec8a71e1f658286fc4c72350fc38805690f1a8b64f1a317cae",
+  "frame": {
+    "direction": "d2r",
+    "seq": 1,
+    "body": "{\"type\":\"query\",\"id\":\"q-1\"}",
+    "mac": "GthqUQLOLeWE03uZKUqhZW1Idn4/oMmwU6hfCn471Bg="
+  },
+  "base32": [
+    {
+      "hex": "",
+      "text": ""
+    },
+    {
+      "hex": "66",
+      "text": "MY"
+    },
+    {
+      "hex": "666f6f626172",
+      "text": "MZXW6YTBOI"
+    }
+  ]
+}

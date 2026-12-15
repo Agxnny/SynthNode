@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>SynthNode runtime channel protocol v1: messages, validation, pairing keys and authentication.</Description>
+  </PropertyGroup>
+</Project>

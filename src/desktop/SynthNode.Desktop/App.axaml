@@ -1,0 +1,55 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="SynthNode.Desktop.App"
+             RequestedThemeVariant="Dark">
+  <Application.Resources>
+    <!-- Design tokens: docs/design/DESIGN_SYSTEM.md -->
+    <SolidColorBrush x:Key="Bg" Color="#0D1015"/>
+    <SolidColorBrush x:Key="Sidebar" Color="#11151C"/>
+    <SolidColorBrush x:Key="Panel" Color="#161B24"/>
+    <SolidColorBrush x:Key="Elevated" Color="#1C2330"/>
+    <SolidColorBrush x:Key="Border" Color="#2A3341"/>
+    <SolidColorBrush x:Key="Accent" Color="#2DD4BF"/>
+    <SolidColorBrush x:Key="Text" Color="#E8EDF4"/>
+    <SolidColorBrush x:Key="Text2" Color="#9BA7B7"/>
+    <SolidColorBrush x:Key="Muted" Color="#8593A6"/>
+    <SolidColorBrush x:Key="Healthy" Color="#22C55E"/>
+    <SolidColorBrush x:Key="Processing" Color="#38BDF8"/>
+    <SolidColorBrush x:Key="Warning" Color="#F59E0B"/>
+    <SolidColorBrush x:Key="Error" Color="#EF4444"/>
+    <SolidColorBrush x:Key="Suspended" Color="#A78BFA"/>
+    <SolidColorBrush x:Key="Inactive" Color="#64748B"/>
+    <SolidColorBrush x:Key="Gain" Color="#34D399"/>
+    <FontFamily x:Key="Mono">Cascadia Mono, Consolas, JetBrains Mono, DejaVu Sans Mono, monospace</FontFamily>
+  </Application.Resources>
+  <Application.Styles>
+    <FluentTheme>
+      <FluentTheme.Palettes>
+        <ColorPaletteResources x:Key="Dark" Accent="#2DD4BF" AltHigh="#0D1015" RegionColor="#0D1015" BaseHigh="#E8EDF4" ChromeMediumLow="#161B24" ChromeMedium="#1C2330" ChromeLow="#11151C"/>
+      </FluentTheme.Palettes>
+    </FluentTheme>
+    <Style Selector="Window">
+      <Setter Property="Background" Value="{StaticResource Bg}"/>
+      <Setter Property="Foreground" Value="{StaticResource Text}"/>
+      <Setter Property="FontSize" Value="14"/>
+    </Style>
+    <Style Selector="Border.panel">
+      <Setter Property="Background" Value="{StaticResource Panel}"/>
+      <Setter Property="BorderBrush" Value="{StaticResource Border}"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="CornerRadius" Value="6"/>
+      <Setter Property="Padding" Value="16"/>
+    </Style>
+    <Style Selector="TextBlock.h1"><Setter Property="FontSize" Value="24"/><Setter Property="FontWeight" Value="SemiBold"/></Style>
+    <Style Selector="TextBlock.h2"><Setter Property="FontSize" Value="18"/><Setter Property="FontWeight" Value="SemiBold"/></Style>
+    <Style Selector="TextBlock.h3"><Setter Property="FontSize" Value="14"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Foreground" Value="{StaticResource Text2}"/></Style>
+    <Style Selector="TextBlock.label"><Setter Property="FontSize" Value="12"/><Setter Property="Foreground" Value="{StaticResource Text2}"/></Style>
+    <Style Selector="TextBlock.muted"><Setter Property="Foreground" Value="{StaticResource Muted}"/><Setter Property="TextWrapping" Value="Wrap"/></Style>
+    <Style Selector="TextBlock.metric"><Setter Property="FontSize" Value="28"/><Setter Property="FontFamily" Value="{StaticResource Mono}"/></Style>
+    <Style Selector="TextBlock.mono"><Setter Property="FontFamily" Value="{StaticResource Mono}"/></Style>
+    <Style Selector="TextBlock.body"><Setter Property="TextWrapping" Value="Wrap"/></Style>
+    <Style Selector="Button.accent"><Setter Property="Background" Value="{StaticResource Accent}"/><Setter Property="Foreground" Value="#0D1015"/></Style>
+    <Style Selector="ListBox.nav"><Setter Property="Background" Value="Transparent"/></Style>
+    <Style Selector="ListBox.nav ListBoxItem"><Setter Property="Padding" Value="14,9"/><Setter Property="CornerRadius" Value="4"/></Style>
+  </Application.Styles>
+</Application>

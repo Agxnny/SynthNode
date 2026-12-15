@@ -1,0 +1,371 @@
+23:58:24.243 [desktop:system] SynthNode Desktop started. Listening on 127.0.0.1:12525 (Remote API) and 127.0.0.1:12526 (runtime).
+23:58:26.103 game: Bitburner v3.0.2 (5b36fe2)
+23:58:26.104 [PASS] desktop starts with a generated desktop system ID — DESK-423C56
+23:58:26.242 [desktop:identity] Desktop system ID set to Live Test Desk.
+23:58:27.243 [desktop:remote-api] Bitburner Remote API connected (Browser build (http://127.0.0.1:8017)).
+23:58:27.243 [desktop:deployment] SynthNode is not installed in this game.
+23:58:27.831 [PASS] Remote API connection detected — Browser build (http://127.0.0.1:8017)
+23:58:27.831 [PASS] fresh save: SynthNode not installed — SynthNode is not installed in this game.
+23:58:28.677 terminal> run player-script.js
+[home /]> run player-script.js
+Running script with 1 thread, pid 1 and args: [].
+23:58:28.685 [PASS] foreign file at a SynthNode path detected as conflict — 1 file(s) at SynthNode paths were not created by SynthNode. They are left untouched unless you choose to replace them.
+23:58:28.697 [PASS] deployment refuses to overwrite the foreign file — Nothing was written: 1 file(s) are not owned by SynthNode: synthnode/w-hack.js. Confirm replacement to continue.
+23:58:28.744 [desktop:deployment] 1 file(s) at SynthNode paths were not created by SynthNode. They are left untouched unless you choose to replace them.
+23:58:28.744 [desktop:deployment] Deploying the SynthNode runtime to home through the Remote API…
+23:58:28.744 [desktop:deployment] Nothing was written: 1 file(s) are not owned by SynthNode: synthnode/w-hack.js. Confirm replacement to continue.
+23:58:28.916 [PASS] automatic deployment of runtime files with SHA-256 verification — Deployed runtime 0.1.0 to home: 14 written, 0 already current, all 14 verified by SHA-256.
+23:58:28.918 calculateRam synthnode/kernel.js = 3.40 GB (expected 3.40)
+23:58:28.918 calculateRam synthnode/panel.js = 1.60 GB (expected 1.60)
+23:58:28.918 calculateRam synthnode/p-network.js = 3.00 GB (expected 3.00)
+23:58:28.918 calculateRam synthnode/p-state.js = 2.20 GB (expected 2.20)
+23:58:28.918 calculateRam synthnode/p-reset.js = 2.60 GB (expected 2.60)
+23:58:28.918 calculateRam synthnode/p-target.js = 3.80 GB (expected 3.80)
+23:58:28.918 calculateRam synthnode/a-root.js = 2.00 GB (expected 2.00)
+23:58:28.918 calculateRam synthnode/w-hack.js = 1.70 GB (expected 1.70)
+23:58:28.918 calculateRam synthnode/w-grow.js = 1.75 GB (expected 1.75)
+23:58:28.918 calculateRam synthnode/w-weaken.js = 1.75 GB (expected 1.75)
+23:58:28.918 [PASS] kernel native RAM measured at ~3.40 GB — 3.40 GB
+23:58:28.919 [PASS] all executables match their RAM budget
+23:58:28.927 [PASS] installation verified as current — SynthNode runtime 0.1.0 is installed and verified (14 files).
+23:58:28.937 [PASS] modified owned file detected — Installation needs repair: 0 missing, 1 modified.
+23:58:28.991 [PASS] repair requires confirmation, then restores the file — Deployed runtime 0.1.0 to home: 1 written, 13 already current, all 14 verified by SHA-256.
+23:58:29.033 [PASS] missing file detected and repaired — Installation needs repair: 1 missing, 0 modified.
+23:58:29.242 [desktop:deployment] Deploying the SynthNode runtime to home through the Remote API…
+23:58:29.242 [desktop:deployment] Deployed runtime 0.1.0 to home: 14 written, 0 already current, all 14 verified by SHA-256.
+23:58:29.242 [desktop:deployment] SynthNode runtime 0.1.0 is installed and verified (14 files).
+23:58:29.242 [desktop:deployment] Installation needs repair: 0 missing, 1 modified.
+23:58:29.242 [desktop:deployment] Deploying the SynthNode runtime to home through the Remote API…
+23:58:29.242 [desktop:deployment] Nothing was written: 1 file(s) are modified since deployment: synthnode/p-target.js. Confirm replacement to continue.
+23:58:29.242 [desktop:deployment] Deploying the SynthNode runtime to home through the Remote API…
+23:58:29.242 [desktop:deployment] Deployed runtime 0.1.0 to home: 1 written, 13 already current, all 14 verified by SHA-256.
+23:58:29.242 [desktop:deployment] Installation needs repair: 1 missing, 0 modified.
+23:58:29.242 [desktop:deployment] Deploying the SynthNode runtime to home through the Remote API…
+23:58:29.242 [desktop:deployment] Deployed runtime 0.1.0 to home: 1 written, 13 already current, all 14 verified by SHA-256.
+23:58:29.855 terminal> mem synthnode/kernel.js
+[home /]> mem synthnode/kernel.js
+This script requires 3.40GB of RAM to run for 1 thread(s)
+  1.60GB | baseCost (misc)
+  1.30GB | exec (fn)
+  0.50GB | kill (fn)
+23:58:30.245 [desktop:pairing] Runtime GAME-7DCB6D is waiting for pairing (key id d3ac24221aa9d0a5).
+23:58:32.394 terminal> run synthnode/kernel.js
+[home /]> run synthnode/kernel.js
+Running script with 1 thread, pid 2 and args: [].
+synthnode/kernel.js: 
+SynthNode pairing code (enter it in SynthNode Desktop > Connections; keep it private):
+
+    [pairing code redacted]
+
+Game system: GAME-7DCB6D   key id: d3ac24221aa9d0a5
+This code is stored in synthnode/credential.txt on home. Other scripts can read it and it is included in save exports.
+23:58:32.395 [PASS] runtime prints a pairing code in the Terminal
+23:58:32.395 [PASS] desktop detects the runtime waiting for pairing — GAME-7DCB6D
+23:58:32.397 [PASS] mistyped pairing code is refused — This code does not match the runtime that is waiting (expected key id d3ac24221aa9d0a5, the code gives e3e0f7f4cca97ef5). Check for typos.
+23:58:32.398 [PASS] no command was executed before authentication
+23:58:32.404 [PASS] pairing code accepted — Paired. Waiting for the runtime to authenticate…
+23:58:32.742 [desktop:pairing] Paired with game GAME-7DCB6D (key id d3ac24221aa9d0a5). The runtime will authenticate on its next attempt.
+23:58:33.002 [PASS] mutual authentication succeeds
+23:58:33.008 [PASS] identities exchanged: game and desktop — game GAME-7DCB6D (3.0.2, Browser); desktop Live Test Desk
+23:58:33.211 [PASS] state reconciled before automation — phase Stopped
+23:58:33.242 [desktop:auth] Runtime GAME-7DCB6D authenticated (mutual HMAC-SHA256, key id d3ac24221aa9d0a5); Bitburner 3.0.2 (Browser); instance 14deb644.
+23:58:33.242 [desktop:network] Network discovered: 70 reachable host(s), 1 rooted, 8 GB rooted RAM.
+23:58:33.242 [desktop:recovery] Terminated 0 SynthNode process(es) left from an earlier runtime instance.
+23:58:33.242 [desktop:recovery] Game state reconciled.
+23:58:33.242 [desktop:automation] Stopped: the runtime terminated 0 SynthNode job(s). Unrelated scripts were not touched.
+23:58:33.242 [desktop:probe] p.state is waiting for 2.2 GB of free RAM.
+23:58:33.738 terminal> free
+[home /]> free
+Total:     8.00GB
+Used:      5.00GB (62.50%)
+Available: 3.00GB
+23:58:33.775 [PASS] unauthenticated command rejected and connection closed — {"code":"unauthenticated","message":"authenticate first","type":"error"} / close 4003 4003
+23:58:33.779 [PASS] capabilities discovered (BitNode, programs, network) — link.remote-api=Active; game.version=Supported; runtime.kernel=Active; network.discovery=Active; hacking.root=Unlocked; program.brutessh.exe=MissingPrerequisite; program.ftpcrack.exe=MissingPrerequisite; program.relaysmtp.exe=MissingPrerequisite
+23:58:34.304 terminal> scp hog.js foodnstuff
+[home /]> scp hog.js foodnstuff
+hog.js copied to foodnstuff
+23:58:34.829 terminal> connect foodnstuff
+[home /]> connect foodnstuff
+Connected to foodnstuff
+23:58:35.667 terminal> run NUKE.exe
+[foodnstuff /]> run NUKE.exe
+NUKE successful! Gained root access to foodnstuff
+You can now run scripts on this server.
+23:58:36.497 terminal> run hog.js -t 1
+[foodnstuff /]> run hog.js -t 1
+Running script with 1 thread, pid 7 and args: [].
+23:58:37.020 terminal> home
+[foodnstuff /]> home
+Connected to home
+23:58:37.226 [PASS] automation running
+23:58:37.243 [desktop:automation] Run requested.
+23:58:37.243 [desktop:automation] Automation running.
+23:58:37.243 [desktop:hacking] Attempting root access on 7 server(s) with owned programs.
+23:58:37.628 [PASS] root access gained on reachable 0-port servers — 7 remote host(s) rooted
+23:58:37.741 [desktop:hacking] Root access gained on 7 server(s): foodnstuff, harakiri-sushi, hong-fang-tea, joesguns, n00dles, nectar-net, sigma-cosmetics.
+23:58:37.741 [desktop:network] New execution host(s) available: n00dles, foodnstuff, sigma-cosmetics, joesguns, hong-fang-tea, harakiri-sushi, nectar-net.
+23:58:39.633 [PASS] workers distributed across several rooted hosts — harakiri-sushi×9, hong-fang-tea×9, joesguns×9, nectar-net×9, sigma-cosmetics×9, foodnstuff×3, n00dles×2
+23:58:39.634 strategy: Earn money by hacking foodnstuff (+1 more) / Weaken foodnstuff: 50 thread(s) across 7 host(s) / Security 10 is above minimum 3
+23:58:39.634 letting automation run for 10 minute(s)…
+23:58:39.743 [desktop:deployment] Worker files deployed and verified on 7 rooted host(s).
+23:58:39.743 [desktop:hacking] Launched 8 worker(s) on 7 host(s): hack foodnstuff ×12, weaken foodnstuff ×38.
+23:59:09.637 sample {"t":30,"money":1262,"hacking":1,"income":null,"hacked":0,"workers":50,"hosts":7,"free":9.5,"total":108,"unrelated":5.200000000000001,"targets":"Weaken foodnstuff: operations in flight"}
+23:59:31.752 [desktop:hacking] Launched 3 worker(s) on 2 host(s): hack foodnstuff ×3, weaken foodnstuff ×9.
+23:59:39.634 sample {"t":60,"money":1262,"hacking":2,"income":null,"hacked":0,"workers":50,"hosts":7,"free":9.05,"total":108,"unrelated":5.199999999999999,"targets":"Weaken foodnstuff: operations in flight"}
+00:00:09.635 sample {"t":90,"money":1262,"hacking":2,"income":null,"hacked":0,"workers":50,"hosts":7,"free":9.05,"total":108,"unrelated":5.199999999999999,"targets":"Weaken foodnstuff: operations in flight"}
+00:00:24.259 [desktop:hacking] Launched 1 worker(s) on 1 host(s): weaken foodnstuff ×3.
+00:00:39.636 sample {"t":120,"money":23762.000000000004,"hacking":3,"income":375.00000000000006,"hacked":22500.000000000004,"workers":50,"hosts":7,"free":8.9,"total":108,"unrelated":5.199999999999999,"targets":"Weaken foodnstuff: operations in flight"}
+00:01:09.636 sample {"t":150,"money":23762.000000000004,"hacking":3,"income":375.00000000000006,"hacked":22500.000000000004,"workers":50,"hosts":7,"free":8.9,"total":108,"unrelated":5.199999999999999,"targets":"Weaken foodnstuff: operations in flight"}
+00:01:39.635 sample {"t":180,"money":23762.000000000004,"hacking":3,"income":null,"hacked":22500.000000000004,"workers":50,"hosts":7,"free":8.9,"total":108,"unrelated":5.199999999999999,"targets":"Weaken foodnstuff: operations in flight"}
+00:02:06.773 [desktop:hacking] Launched 6 worker(s) on 6 host(s): hack foodnstuff ×9, weaken foodnstuff ×29.
+00:02:09.634 sample {"t":210,"money":23762.000000000004,"hacking":3,"income":null,"hacked":22500.000000000004,"workers":50,"hosts":7,"free":9.35,"total":108,"unrelated":5.200000000000001,"targets":"Weaken foodnstuff: operations in flight"}
+00:02:20.275 [desktop:player] Hacking level 13.
+00:02:39.635 sample {"t":240,"money":23762.000000000004,"hacking":13,"income":null,"hacked":22500.000000000004,"workers":50,"hosts":7,"free":9.35,"total":108,"unrelated":5.200000000000001,"targets":"Weaken foodnstuff: operations in flight"}
+00:02:49.276 [desktop:hacking] Launched 2 worker(s) on 1 host(s): hack foodnstuff ×2, weaken foodnstuff ×7.
+00:02:55.280 [desktop:hacking] Launched 2 worker(s) on 2 host(s): weaken foodnstuff ×9.
+00:03:09.635 sample {"t":270,"money":91928.00082031249,"hacking":17,"income":1136.1000136718749,"hacked":90666.00082031249,"workers":50,"hosts":7,"free":9,"total":108,"unrelated":5.199999999999999,"targets":"Weaken foodnstuff: operations in flight"}
+00:03:29.283 [desktop:hacking] Launched 1 worker(s) on 1 host(s): weaken foodnstuff ×2.
+00:03:39.635 sample {"t":300,"money":106622.57338922839,"hacking":18,"income":1381.00955648714,"hacked":105360.57338922839,"workers":50,"hosts":7,"free":8.9,"total":108,"unrelated":5.199999999999999,"targets":"Weaken foodnstuff: operations in flight"}
+00:03:43.786 [desktop:hacking] Launched 1 worker(s) on 1 host(s): weaken foodnstuff ×3.
+00:04:09.635 sample {"t":330,"money":106622.57338922839,"hacking":18,"income":244.90954281526496,"hacked":105360.57338922839,"workers":50,"hosts":7,"free":8.9,"total":108,"unrelated":5.199999999999999,"targets":"Weaken foodnstuff: operations in flight"}
+00:04:39.635 sample {"t":360,"money":106622.57338922839,"hacking":18,"income":null,"hacked":105360.57338922839,"workers":50,"hosts":7,"free":8.9,"total":108,"unrelated":5.199999999999999,"targets":"Weaken foodnstuff: operations in flight"}
+00:04:52.299 [desktop:hacking] Launched 6 worker(s) on 5 host(s): hack foodnstuff ×7, weaken foodnstuff ×22.
+00:05:06.300 [desktop:player] Hacking level 24.
+00:05:09.633 sample {"t":390,"money":106622.57338922839,"hacking":24,"income":null,"hacked":105360.57338922839,"workers":50,"hosts":7,"free":9.25,"total":108,"unrelated":5.199999999999999,"targets":"Weaken foodnstuff: operations in flight"}
+00:05:28.299 [desktop:hacking] Launched 2 worker(s) on 1 host(s): hack foodnstuff ×1, weaken foodnstuff ×6.
+00:05:30.299 [desktop:hacking] Launched 3 worker(s) on 3 host(s): weaken foodnstuff ×16.
+00:05:39.635 sample {"t":420,"money":158555.25188327784,"hacking":28,"income":865.5446415674907,"hacked":157293.25188327784,"workers":50,"hosts":7,"free":8.950000000000001,"total":108,"unrelated":5.199999999999999,"targets":"Weaken foodnstuff: operations in flight"}
+00:06:02.811 [desktop:hacking] Launched 1 worker(s) on 1 host(s): weaken sigma-cosmetics ×2.
+00:06:04.811 [desktop:hacking] Launched 1 worker(s) on 1 host(s): weaken sigma-cosmetics ×1.
+00:06:09.635 sample {"t":450,"money":165838.8766178625,"hacking":28,"income":986.9383871439017,"hacked":164576.8766178625,"workers":50,"hosts":7,"free":8.9,"total":108,"unrelated":5.199999999999999,"targets":"Weaken foodnstuff: operations in flight"}
+00:06:16.811 [desktop:hacking] Launched 1 worker(s) on 1 host(s): weaken sigma-cosmetics ×3.
+00:06:39.638 sample {"t":480,"money":165838.8766178625,"hacking":29,"income":121.39374557641095,"hacked":164576.8766178625,"workers":50,"hosts":7,"free":8.9,"total":108,"unrelated":5.199999999999999,"targets":"Weaken foodnstuff: operations in flight"}
+00:07:09.639 sample {"t":510,"money":165838.8766178625,"hacking":29,"income":null,"hacked":164576.8766178625,"workers":50,"hosts":7,"free":8.9,"total":108,"unrelated":5.199999999999999,"targets":"Weaken foodnstuff: operations in flight"}
+00:07:13.322 [desktop:hacking] Launched 7 worker(s) on 5 host(s): hack foodnstuff ×5, grow foodnstuff ×14, weaken foodnstuff ×2, weaken sigma-cosmetics ×1.
+00:07:22.321 [desktop:player] Hacking level 32.
+00:07:39.639 sample {"t":540,"money":165838.8766178625,"hacking":32,"income":null,"hacked":164576.8766178625,"workers":50,"hosts":7,"free":9.15,"total":108,"unrelated":5.199999999999999,"targets":"Grow foodnstuff: operations in flight"}
+00:07:43.322 [desktop:hacking] Launched 4 worker(s) on 3 host(s): grow foodnstuff ×13, weaken foodnstuff ×2, weaken sigma-cosmetics ×1.
+00:07:45.325 [desktop:hacking] Launched 3 worker(s) on 1 host(s): hack foodnstuff ×1, grow foodnstuff ×3, weaken foodnstuff ×1.
+00:07:47.326 [desktop:hacking] Launched 2 worker(s) on 1 host(s): grow foodnstuff ×5, weaken foodnstuff ×1.
+00:08:09.640 sample {"t":570,"money":202898.55494776077,"hacking":35,"income":617.6613054983045,"hacked":201636.55494776077,"workers":50,"hosts":7,"free":8.950000000000001,"total":108,"unrelated":5.199999999999999,"targets":"Grow foodnstuff: operations in flight"}
+00:08:17.832 [desktop:hacking] Launched 1 worker(s) on 1 host(s): weaken sigma-cosmetics ×1.
+00:08:39.640 sample {"t":600,"money":210166.94053818024,"hacking":35,"income":738.8010653386289,"hacked":208904.94053818024,"workers":50,"hosts":7,"free":8.9,"total":108,"unrelated":5.199999999999999,"targets":"Grow foodnstuff: operations in flight"}
+00:08:39.640 [PASS] basic hacking produced money — 208905 hacked in 10 min
+00:08:39.640 [PASS] player RAM on a shared host is counted as unrelated — foodnstuff unrelated 3.6 GB
+00:08:39.831 [desktop:automation] Pause requested.
+00:08:39.831 [desktop:automation] Paused: no new operations are started; running workers finish their current operation.
+00:08:54.643 [PASS] pause prevents new operations — 0 launches during pause
+00:08:54.840 [desktop:automation] Run requested.
+00:08:54.840 [desktop:automation] Automation running.
+00:08:54.840 [desktop:automation] Stop requested.
+00:08:54.840 [desktop:automation] Stopped: the runtime terminated 12 SynthNode job(s). Unrelated scripts were not touched.
+00:08:56.436 terminal> ps
+[home /]> ps
+(PID - 1) player-script.js 
+(PID - 2) synthnode/kernel.js
+00:08:56.759 terminal> connect foodnstuff
+[home /]> connect foodnstuff
+Connected to foodnstuff
+00:08:57.283 terminal> ps
+[foodnstuff /]> ps
+(PID - 7) hog.js
+00:08:57.604 terminal> home
+[foodnstuff /]> home
+Connected to home
+00:08:57.604 [PASS] stop terminates owned automation — Automation running.
+00:08:57.604 [PASS] unrelated player processes keep running after stop
+00:08:57.807 disposing the desktop service with 9 worker job(s) running
+00:08:57.839 [desktop:automation] Run requested.
+00:08:57.839 [desktop:automation] Automation running.
+00:08:57.839 [desktop:hacking] Launched 9 worker(s) on 7 host(s): hack foodnstuff ×12, grow foodnstuff ×32, weaken foodnstuff ×3, weaken sigma-cosmetics ×3.
+00:09:03.148 terminal> connect foodnstuff
+[home /]> connect foodnstuff
+Connected to foodnstuff
+00:09:03.669 terminal> ps
+[foodnstuff /]> ps
+(PID - 7) hog.js
+00:09:03.990 terminal> home
+[foodnstuff /]> home
+Connected to home
+00:09:04.512 terminal> ps
+[home /]> ps
+(PID - 1) player-script.js 
+(PID - 2) synthnode/kernel.js
+00:09:04.512 [PASS] connection loss stops managed automation (no SynthNode workers remain) — kernel still running: True
+00:09:04.512 [PASS] kernel stays alive for reconnection while disconnected
+00:09:10.037 terminal> ps
+[home /]> ps
+(PID - 1) player-script.js 
+(PID - 2) synthnode/kernel.js
+00:09:10.037 [PASS] no automation is started while disconnected
+00:09:10.351 [desktop:system] SynthNode Desktop started. Listening on 127.0.0.1:12525 (Remote API) and 127.0.0.1:12526 (runtime).
+00:09:10.351 [desktop:identity] Desktop system ID set to Live Test Desk.
+00:09:10.351 [desktop:remote-api] Bitburner Remote API connected (Browser build (http://127.0.0.1:8017)).
+00:09:10.351 [desktop:deployment] SynthNode is not installed in this game.
+00:09:10.351 [desktop:deployment] 1 file(s) at SynthNode paths were not created by SynthNode. They are left untouched unless you choose to replace them.
+00:09:10.351 [desktop:deployment] Deploying the SynthNode runtime to home through the Remote API…
+00:09:10.351 [desktop:deployment] Nothing was written: 1 file(s) are not owned by SynthNode: synthnode/w-hack.js. Confirm replacement to continue.
+00:09:10.351 [desktop:deployment] Deploying the SynthNode runtime to home through the Remote API…
+00:09:10.351 [desktop:deployment] Deployed runtime 0.1.0 to home: 14 written, 0 already current, all 14 verified by SHA-256.
+00:09:10.351 [desktop:deployment] SynthNode runtime 0.1.0 is installed and verified (14 files).
+00:09:10.351 [desktop:deployment] Installation needs repair: 0 missing, 1 modified.
+00:09:10.351 [desktop:deployment] Deploying the SynthNode runtime to home through the Remote API…
+00:09:10.351 [desktop:deployment] Nothing was written: 1 file(s) are modified since deployment: synthnode/p-target.js. Confirm replacement to continue.
+00:09:10.351 [desktop:deployment] Deploying the SynthNode runtime to home through the Remote API…
+00:09:10.351 [desktop:deployment] Deployed runtime 0.1.0 to home: 1 written, 13 already current, all 14 verified by SHA-256.
+00:09:10.351 [desktop:deployment] Installation needs repair: 1 missing, 0 modified.
+00:09:10.351 [desktop:deployment] Deploying the SynthNode runtime to home through the Remote API…
+00:09:10.351 [desktop:deployment] Deployed runtime 0.1.0 to home: 1 written, 13 already current, all 14 verified by SHA-256.
+00:09:10.351 [desktop:pairing] Runtime GAME-7DCB6D is waiting for pairing (key id d3ac24221aa9d0a5).
+00:09:10.351 [desktop:pairing] Paired with game GAME-7DCB6D (key id d3ac24221aa9d0a5). The runtime will authenticate on its next attempt.
+00:09:10.351 [desktop:auth] Runtime GAME-7DCB6D authenticated (mutual HMAC-SHA256, key id d3ac24221aa9d0a5); Bitburner 3.0.2 (Browser); instance 14deb644.
+00:09:10.351 [desktop:network] Network discovered: 70 reachable host(s), 1 rooted, 8 GB rooted RAM.
+00:09:10.351 [desktop:recovery] Terminated 0 SynthNode process(es) left from an earlier runtime instance.
+00:09:10.351 [desktop:recovery] Game state reconciled.
+00:09:10.351 [desktop:automation] Stopped: the runtime terminated 0 SynthNode job(s). Unrelated scripts were not touched.
+00:09:10.351 [desktop:probe] p.state is waiting for 2.2 GB of free RAM.
+00:09:10.351 [desktop:automation] Run requested.
+00:09:10.351 [desktop:automation] Automation running.
+00:09:10.351 [desktop:hacking] Attempting root access on 7 server(s) with owned programs.
+00:09:10.351 [desktop:hacking] Root access gained on 7 server(s): foodnstuff, harakiri-sushi, hong-fang-tea, joesguns, n00dles, nectar-net, sigma-cosmetics.
+00:09:10.351 [desktop:network] New execution host(s) available: n00dles, foodnstuff, sigma-cosmetics, joesguns, hong-fang-tea, harakiri-sushi, nectar-net.
+00:09:10.351 [desktop:deployment] Worker files deployed and verified on 7 rooted host(s).
+00:09:10.351 [desktop:hacking] Launched 8 worker(s) on 7 host(s): hack foodnstuff ×12, weaken foodnstuff ×38.
+00:09:10.351 [desktop:hacking] Launched 3 worker(s) on 2 host(s): hack foodnstuff ×3, weaken foodnstuff ×9.
+00:09:10.351 [desktop:hacking] Launched 1 worker(s) on 1 host(s): weaken foodnstuff ×3.
+00:09:10.351 [desktop:hacking] Launched 6 worker(s) on 6 host(s): hack foodnstuff ×9, weaken foodnstuff ×29.
+00:09:10.351 [desktop:player] Hacking level 13.
+00:09:10.351 [desktop:hacking] Launched 2 worker(s) on 1 host(s): hack foodnstuff ×2, weaken foodnstuff ×7.
+00:09:10.351 [desktop:hacking] Launched 2 worker(s) on 2 host(s): weaken foodnstuff ×9.
+00:09:10.351 [desktop:hacking] Launched 1 worker(s) on 1 host(s): weaken foodnstuff ×2.
+00:09:10.351 [desktop:hacking] Launched 1 worker(s) on 1 host(s): weaken foodnstuff ×3.
+00:09:10.351 [desktop:hacking] Launched 6 worker(s) on 5 host(s): hack foodnstuff ×7, weaken foodnstuff ×22.
+00:09:10.351 [desktop:player] Hacking level 24.
+00:09:10.351 [desktop:hacking] Launched 2 worker(s) on 1 host(s): hack foodnstuff ×1, weaken foodnstuff ×6.
+00:09:10.351 [desktop:hacking] Launched 3 worker(s) on 3 host(s): weaken foodnstuff ×16.
+00:09:10.351 [desktop:hacking] Launched 1 worker(s) on 1 host(s): weaken sigma-cosmetics ×2.
+00:09:10.351 [desktop:hacking] Launched 1 worker(s) on 1 host(s): weaken sigma-cosmetics ×1.
+00:09:10.351 [desktop:hacking] Launched 1 worker(s) on 1 host(s): weaken sigma-cosmetics ×3.
+00:09:10.351 [desktop:hacking] Launched 7 worker(s) on 5 host(s): hack foodnstuff ×5, grow foodnstuff ×14, weaken foodnstuff ×2, weaken sigma-cosmetics ×1.
+00:09:10.351 [desktop:player] Hacking level 32.
+00:09:10.351 [desktop:hacking] Launched 4 worker(s) on 3 host(s): grow foodnstuff ×13, weaken foodnstuff ×2, weaken sigma-cosmetics ×1.
+00:09:10.351 [desktop:hacking] Launched 3 worker(s) on 1 host(s): hack foodnstuff ×1, grow foodnstuff ×3, weaken foodnstuff ×1.
+00:09:10.351 [desktop:hacking] Launched 2 worker(s) on 1 host(s): grow foodnstuff ×5, weaken foodnstuff ×1.
+00:09:10.351 [desktop:hacking] Launched 1 worker(s) on 1 host(s): weaken sigma-cosmetics ×1.
+00:09:10.351 [desktop:automation] Pause requested.
+00:09:10.351 [desktop:automation] Paused: no new operations are started; running workers finish their current operation.
+00:09:10.351 [desktop:automation] Run requested.
+00:09:10.351 [desktop:automation] Automation running.
+00:09:10.351 [desktop:automation] Stop requested.
+00:09:10.351 [desktop:automation] Stopped: the runtime terminated 12 SynthNode job(s). Unrelated scripts were not touched.
+00:09:10.351 [desktop:automation] Run requested.
+00:09:10.351 [desktop:automation] Automation running.
+00:09:10.351 [desktop:hacking] Launched 9 worker(s) on 7 host(s): hack foodnstuff ×12, grow foodnstuff ×32, weaken foodnstuff ×3, weaken sigma-cosmetics ×3.
+00:09:10.351 [desktop:system] SynthNode Desktop started. Listening on 127.0.0.1:12525 (Remote API) and 127.0.0.1:12526 (runtime).
+00:09:12.463 [PASS] desktop restart: runtime re-authenticates automatically with the stored pairing
+00:09:12.463 [PASS] reported shutdown after connection loss — reason socket closed (1006); silence 845 ms; shutdown 0 ms; killed 9
+00:09:12.465 [PASS] automation resumes only after reconciliation — Game state reconciled. | Terminated 0 SynthNode process(es) left from an earlier runtime instance. | The runtime stopped automation after a connection loss (socket closed (1006)): silence 0.8 s before detection, shutdown took 0 ms, 9 job(s) terminated, 0 already ended. | Game state reconciled.
+00:09:12.850 [desktop:auth] Runtime GAME-7DCB6D authenticated (mutual HMAC-SHA256, key id d3ac24221aa9d0a5); Bitburner 3.0.2 (Browser); instance 14deb644.
+00:09:12.850 [desktop:recovery] The runtime stopped automation after a connection loss (socket closed (1006)): silence 0.8 s before detection, shutdown took 0 ms, 9 job(s) terminated, 0 already ended.
+00:09:12.850 [desktop:network] Network discovered: 70 reachable host(s), 8 rooted, 108 GB rooted RAM.
+00:09:12.850 [desktop:recovery] Terminated 0 SynthNode process(es) left from an earlier runtime instance.
+00:09:12.850 [desktop:recovery] Game state reconciled.
+00:09:12.850 [desktop:automation] Automation running.
+00:09:12.850 [desktop:probe] p.state is waiting for 2.2 GB of free RAM.
+00:09:13.350 [desktop:remote-api] Bitburner Remote API connected (Browser build (http://127.0.0.1:8017)).
+00:09:13.350 [desktop:deployment] SynthNode runtime 0.1.0 is installed and verified (14 files).
+00:09:14.850 [desktop:deployment] Worker files deployed and verified on 7 rooted host(s).
+00:09:14.850 [desktop:hacking] Launched 8 worker(s) on 7 host(s): hack sigma-cosmetics ×12, weaken sigma-cosmetics ×38.
+00:09:20.351 [desktop:automation] Plan plan-10-ad234e was not confirmed (runtime connection closed (heartbeat timeout)); its reservations were released.
+00:09:20.532 desktop noticed loss after 5.8 s (lost=True)
+00:09:29.057 terminal> ps
+[home /]> ps
+(PID - 1) player-script.js 
+(PID - 2) synthnode/kernel.js
+00:09:29.059 [PASS] silent loss (emulated offline): desktop detects within heartbeat timeout — 14.3 s incl. checks
+00:09:29.351 [desktop:connection] Runtime connection lost (heartbeat timeout). Pending plans were invalidated.
+00:09:30.350 [desktop:auth] Runtime GAME-7DCB6D authenticated (mutual HMAC-SHA256, key id d3ac24221aa9d0a5); Bitburner 3.0.2 (Browser); instance 14deb644.
+00:09:30.350 [desktop:recovery] The runtime stopped automation after a connection loss (heartbeat timeout): silence 5.0 s before detection, shutdown took 0 ms, 8 job(s) terminated, 0 already ended.
+00:09:30.350 [desktop:recovery] Terminated 0 SynthNode process(es) left from an earlier runtime instance.
+00:09:30.350 [desktop:recovery] Game state reconciled.
+00:09:30.350 [desktop:automation] Automation running.
+00:09:30.459 [PASS] runtime-side detection of the silent loss reported — reason heartbeat timeout; silence 5006 ms; shutdown 0 ms; killed 8
+00:09:30.851 [desktop:deployment] Worker files deployed and verified on 7 rooted host(s).
+00:09:30.851 [desktop:automation] Plan plan-8-7ef9d4 was not confirmed (runtime session is not authenticated); its reservations were released.
+00:09:30.851 [desktop:automation] Plan plan-9-d56b83 was not confirmed (runtime session is not authenticated); its reservations were released.
+00:09:30.851 [desktop:connection] Runtime connection lost (closed (1000 runtime exiting)). Pending plans were invalidated.
+00:09:31.484 terminal> kill synthnode/kernel.js
+[home /]> kill synthnode/kernel.js
+Killing synthnode/kernel.js with pid 2
+00:09:34.508 terminal> run synthnode/kernel.js --new-key
+[home /]> run synthnode/kernel.js --new-key
+Running script with 1 thread, pid 206 and args: ["--new-key"].
+synthnode/kernel.js: 
+SynthNode pairing code (enter it in SynthNode Desktop > Connections; keep it private):
+
+    [pairing code redacted]
+
+Game system: GAME-7DCB6D   key id: 5e7e444ed64186f2
+This code is stored in synthnode/credential.txt on home. Other scripts can read it and it is included in save exports.
+synthnode/kernel.js: SynthNode: a new pairing key was generated. Enter the code above in SynthNode Desktop, then start the runtime with: run synthnode/kernel.js
+00:09:34.508 [PASS] --new-key rotates the key and exits (not restored with the flag after a reload)
+00:09:34.851 [desktop:pairing] Runtime GAME-7DCB6D presents a new pairing key (key id 5e7e444ed64186f2). Enter its pairing code to replace the old pairing.
+00:09:36.035 terminal> run synthnode/kernel.js
+[home /]> run synthnode/kernel.js
+Running script with 1 thread, pid 207 and args: [].
+00:09:40.035 [PASS] runtime with a key the desktop does not hold is not authenticated — Runtime GAME-7DCB6D presents a new pairing key (key id 5e7e444ed64186f2). Enter its pairing code to replace the old pairing.
+00:09:40.350 [desktop:pairing] Paired with game GAME-7DCB6D (key id 5e7e444ed64186f2). The runtime will authenticate on its next attempt.
+00:09:40.639 [PASS] re-pairing with the replacement key authenticates
+00:09:40.850 [desktop:auth] Runtime GAME-7DCB6D authenticated (mutual HMAC-SHA256, key id 5e7e444ed64186f2); Bitburner 3.0.2 (Browser); instance 7cd80b89.
+00:09:40.850 [desktop:recovery] Terminated 0 SynthNode process(es) left from an earlier runtime instance.
+00:09:40.850 [desktop:recovery] Game state reconciled.
+00:09:40.850 [desktop:automation] Automation running.
+00:09:40.850 [desktop:panel] In-game status panel started.
+00:09:40.850 [desktop:probe] p.network could not start on home: launch refused by the game (insufficient RAM, missing file or no root access)
+00:09:40.850 [desktop:deployment] Worker files deployed and verified on 7 rooted host(s).
+00:09:40.850 [desktop:hacking] Launched 8 worker(s) on 7 host(s): hack sigma-cosmetics ×12, weaken sigma-cosmetics ×38.
+00:09:45.447 terminal> mem synthnode/panel.js
+[home /]> mem synthnode/panel.js
+This script requires 1.60GB of RAM to run for 1 thread(s)
+  1.60GB | baseCost (misc)
+00:09:45.448 [PASS] in-game status panel running — running (1.60 GB)
+00:09:46.271 terminal> kill synthnode/panel.js
+[home /]> kill synthnode/panel.js
+No such script is running. Nothing to kill
+00:09:49.271 [PASS] closing the panel does not affect automation
+00:09:49.354 [desktop:panel] In-game status panel closed.
+00:09:51.854 [desktop:remote-api] Bitburner Remote API disconnected. Deployment and new hosts are unavailable until it reconnects.
+00:09:51.854 [desktop:connection] Runtime connection lost (closed (1001)). Pending plans were invalidated.
+00:09:52.776 [PASS] after reload the restored kernel reconnects as a new instance — 7cd80b89 → ec39c164
+00:09:52.776 [PASS] automation resumes after reload and reconciliation
+00:09:52.856 [desktop:auth] Runtime GAME-7DCB6D authenticated (mutual HMAC-SHA256, key id 5e7e444ed64186f2); Bitburner 3.0.2 (Browser); instance ec39c164.
+00:09:52.856 [desktop:recovery] Terminated 0 SynthNode process(es) left from an earlier runtime instance.
+00:09:52.856 [desktop:recovery] Game state reconciled.
+00:09:52.856 [desktop:automation] Automation running.
+00:09:54.356 [desktop:remote-api] Bitburner Remote API connected (Browser build (http://127.0.0.1:8017)).
+00:09:54.356 [desktop:deployment] SynthNode runtime 0.1.0 is installed and verified (14 files).
+00:09:54.376 [PASS] Remote API reconnected automatically after reload
+00:09:54.856 [desktop:deployment] Worker files deployed and verified on 7 rooted host(s).
+00:09:54.856 [desktop:hacking] Launched 8 worker(s) on 7 host(s): hack sigma-cosmetics ×12, weaken sigma-cosmetics ×38.
+00:09:55.355 [desktop:connection] Runtime connection lost (closed (1000 runtime exiting)). Pending plans were invalidated.
+00:09:56.739 terminal> kill synthnode/kernel.js
+[home /]> kill synthnode/kernel.js
+Killing synthnode/kernel.js with pid 2
+00:09:57.258 terminal> ps
+[home /]> ps
+(PID - 1) player-script.js
+00:09:57.578 terminal> connect foodnstuff
+[home /]> connect foodnstuff
+Connected to foodnstuff
+00:09:58.101 terminal> ps
+[foodnstuff /]> ps
+(PID - 3) hog.js
+00:09:58.421 terminal> home
+[foodnstuff /]> home
+Connected to home
+00:09:58.421 [PASS] killing the kernel terminates its workers (atExit)
+00:09:58.942 terminal> ps
+[home /]> ps
+(PID - 1) player-script.js
+00:09:58.943 [PASS] unrelated player files unchanged
+00:09:58.943 [PASS] unrelated player process still running at the end

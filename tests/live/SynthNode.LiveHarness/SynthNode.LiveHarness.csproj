@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+    <Description>Live integrated test: real SynthNode services against a local browser build of Bitburner (disposable save).</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\src\desktop\SynthNode.Application\SynthNode.Application.csproj" />
+  </ItemGroup>
+</Project>
